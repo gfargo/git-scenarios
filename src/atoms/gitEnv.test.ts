@@ -4,9 +4,11 @@
  * and empirically reproduced before the fix.
  */
 
+import { execFileSync } from 'child_process'
 import { existsSync, readFileSync, rmSync } from 'fs'
 import { join } from 'path'
 
+import { HERMETIC_USER_NAME, useHermeticGitConfig } from '../hermetic'
 import { createTempGitRepo, type TempGitRepo } from '../tempGitRepo'
 import { chain } from './chain'
 import { addCommit } from './addCommit'
@@ -21,6 +23,7 @@ import { switchToBranch } from './branches'
 import { startRebase } from './rebase'
 import { stashChanges } from './stash'
 import { addNote } from './notes'
+import { datePin, gitEnvForRepo, gitForRepo } from './gitEnv'
 
 jest.setTimeout(60_000)
 
@@ -310,3 +313,58 @@ describe('gitEnv: ambient variables in the contributor\'s shell do not break ato
     }
   })
 })
+
+describe('gitEnv: hermetic global config', () => {
+  const ifConfigGlobal = gitSupportsConfigGlobal() ? it : it.skip
+  let repo: TempGitRepo | undefined
+  afterEach(async () => {
+    await repo?.cleanup()
+    repo = undefined
+  })
+
+  ifConfigGlobal('passes the hermetic GIT_CONFIG_GLOBAL to the library’s own git calls', async () => {
+    const hermetic = useHermeticGitConfig({ config: { 'gitscenarios.probe': 'hermetic' } })
+    try {
+      repo = await createTempGitRepo()
+      const viaGitForRepo = await gitForRepo(repo, datePin('2020-01-01T00:00:00Z')).raw([
+        'config',
+        '--get',
+        'gitscenarios.probe',
+      ])
+      expect(viaGitForRepo.trim()).toBe('hermetic')
+      expect(gitEnvForRepo(repo).GIT_CONFIG_GLOBAL).toBe(hermetic.configPath)
+
+      // A date-pinned commit and a fast-import run both read the file:
+      // an unset user.name in the repo would fall back to it.
+      await gitForRepo(repo).raw(['config', '--unset', 'user.name'])
+      await addCommit({ message: 'pinned', files: { 'a.txt': 'a\n' }, date: '2020-01-02T00:00:00Z' })(repo)
+      await bulkCommits([{ message: 'bulk', files: { 'b.txt': 'b\n' } }])(repo)
+      const authors = await repo.git.raw(['log', '--format=%an'])
+      expect(authors.trim().split('\n')).toEqual([HERMETIC_USER_NAME, HERMETIC_USER_NAME])
+    } finally {
+      hermetic.restore()
+    }
+  })
+
+  it('still drops a GIT_CONFIG_GLOBAL the hermetic setup did not create', async () => {
+    const saved = process.env.GIT_CONFIG_GLOBAL
+    process.env.GIT_CONFIG_GLOBAL = join(__dirname, 'not-a-hermetic-config')
+    try {
+      repo = await createTempGitRepo()
+      expect(gitEnvForRepo(repo)).not.toHaveProperty('GIT_CONFIG_GLOBAL')
+      // simple-git would refuse the variable outright if it got through.
+      await expect(gitForRepo(repo).raw(['status'])).resolves.toBeDefined()
+    } finally {
+      if (saved === undefined) delete process.env.GIT_CONFIG_GLOBAL
+      else process.env.GIT_CONFIG_GLOBAL = saved
+    }
+  })
+})
+
+/** GIT_CONFIG_GLOBAL arrived in git 2.32. */
+function gitSupportsConfigGlobal(): boolean {
+  const m = /(\d+)\.(\d+)/.exec(execFileSync('git', ['--version'], { encoding: 'utf8' }))
+  if (!m) return false
+  const [major, minor] = [Number(m[1]), Number(m[2])]
+  return major > 2 || (major === 2 && minor >= 32)
+}

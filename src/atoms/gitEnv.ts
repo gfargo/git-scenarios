@@ -39,6 +39,7 @@
 
 import { simpleGit, type SimpleGit, type SimpleGitOptions } from 'simple-git'
 
+import { HERMETIC_MARKER_ENV } from '../hermetic'
 import type { TempGitRepo } from '../tempGitRepo'
 
 /** Extra environment variables layered onto a git invocation. */
@@ -96,7 +97,10 @@ const UNSAFE_ENV_KEYS = new Set([
  * local widening instead of an object literal that would fail the excess-
  * property check when compiled against v3.
  */
-type SimpleGitOptionsCompat = Partial<SimpleGitOptions> & { allowEnvironment?: string[] }
+type SimpleGitOptionsCompat = Partial<SimpleGitOptions> & {
+  allowEnvironment?: string[]
+  unsafe?: { allowUnsafeConfigPaths?: boolean }
+}
 
 /** The names simple-git 4's environment guard watches that this module may pass. */
 const GUARDED_ENV_PREFIX = /^GIT_/i
@@ -107,12 +111,27 @@ const GUARDED_ENV_PREFIX = /^GIT_/i
  */
 function inheritableProcessEnv(): GitEnv {
   const out: GitEnv = {}
+  const hermeticConfig = hermeticConfigPath()
   for (const [key, value] of Object.entries(process.env)) {
     if (value === undefined) continue
     if (UNSAFE_ENV_KEYS.has(key.toUpperCase())) continue
     out[key] = value
   }
+  if (hermeticConfig) out.GIT_CONFIG_GLOBAL = hermeticConfig
   return out
+}
+
+/**
+ * The `GIT_CONFIG_GLOBAL` to keep, if any: only the file a hermetic
+ * setup ({@link useHermeticGitConfig} or `@gfargo/git-scenarios/setup`)
+ * created, recognised by its marker variable. Any other value is
+ * dropped with the rest of {@link UNSAFE_ENV_KEYS}, so git falls back
+ * to `~/.gitconfig` as before.
+ */
+function hermeticConfigPath(): string | undefined {
+  const global = process.env.GIT_CONFIG_GLOBAL
+  const marker = process.env[HERMETIC_MARKER_ENV]
+  return global && global === marker ? global : undefined
 }
 
 /**
@@ -156,6 +175,9 @@ export function gitAt(path: string, extra: GitEnv = {}, inherited: GitEnv = {}):
     baseDir: path,
     allowEnvironment: Object.keys(env).filter((key) => GUARDED_ENV_PREFIX.test(key)),
   }
+  // simple-git refuses GIT_CONFIG_GLOBAL unless config paths are allowed.
+  // The env only carries it when it is the hermetic file (see above).
+  if (env.GIT_CONFIG_GLOBAL !== undefined) options.unsafe = { allowUnsafeConfigPaths: true }
   return simpleGit(options).env(env)
 }
 
