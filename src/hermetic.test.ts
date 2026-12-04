@@ -2,7 +2,7 @@ import { execFileSync } from 'child_process'
 import { existsSync, readFileSync } from 'fs'
 import { mkdtemp, rm } from 'fs/promises'
 import { tmpdir } from 'os'
-import { join } from 'path'
+import { basename, dirname, join } from 'path'
 
 import { DEFAULT_HERMETIC_CONFIG, useHermeticGitConfig } from './hermetic'
 
@@ -124,20 +124,23 @@ describe('useHermeticGitConfig', () => {
       // init.defaultBranch takes effect.
       const head = execFileSync('git', ['symbolic-ref', 'HEAD'], { cwd: dir, env, encoding: 'utf8' })
       expect(head.trim()).toBe('refs/heads/main')
-      // Only the hermetic file is read at global/system scope.
-      const origins = execFileSync('git', ['config', '--list', '--show-origin'], {
+      // Nothing at system scope, and every global entry comes from the
+      // hermetic file. --show-scope needs git 2.26; this test needs 2.32.
+      const lines = execFileSync('git', ['config', '--list', '--show-scope', '--show-origin'], {
         cwd: dir,
         env,
         encoding: 'utf8',
       })
-      for (const line of origins.split('\n').filter(Boolean)) {
-        const origin = line.split('\t')[0]
-        expect(
-          origin.includes(hermetic.configPath.replace(/\\/g, '/')) ||
-            origin.includes(hermetic.configPath) ||
-            origin.includes('.git/config') ||
-            origin.startsWith('command line'),
-        ).toBe(true)
+        .split('\n')
+        .filter(Boolean)
+      const scopes = lines.map((line) => line.split('\t')[0])
+      expect(lines.filter((line) => line.startsWith('system\t'))).toEqual([])
+      expect(scopes.every((scope) => ['global', 'local', 'command'].includes(scope))).toBe(true)
+      const globalEntries = lines.filter((line) => line.startsWith('global\t'))
+      expect(globalEntries.length).toBe(Object.keys(DEFAULT_HERMETIC_CONFIG).length + 1)
+      for (const line of globalEntries) {
+        expect(line).toMatch(/gitconfig\t/)
+        expect(line).toContain(basename(dirname(hermetic.configPath)))
       }
     } finally {
       hermetic.restore()
