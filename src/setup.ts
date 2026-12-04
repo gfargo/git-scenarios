@@ -26,20 +26,14 @@
 
 import { existsSync } from 'fs'
 
-import { useHermeticGitConfig } from './hermetic'
-
-/** Set to the hermetic config path once applied; children inherit it. */
-const MARKER = 'GITSCENARIOS_HERMETIC_CONFIG'
+import { HERMETIC_MARKER_ENV as MARKER, useHermeticGitConfig } from './hermetic'
 
 function ensureHermeticGitConfig(): void {
   const applied = process.env[MARKER]
   if (applied && process.env.GIT_CONFIG_GLOBAL === applied && existsSync(applied)) return
+  // useHermeticGitConfig sets MARKER; restore puts it back.
   const hermetic = useHermeticGitConfig()
-  process.env[MARKER] = hermetic.configPath
-  process.once('exit', () => {
-    hermetic.restore()
-    delete process.env[MARKER]
-  })
+  process.once('exit', () => hermetic.restore())
 }
 
 ensureHermeticGitConfig()

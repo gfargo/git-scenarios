@@ -87,4 +87,4 @@ export default async function globalSetup() {
 ## Limits
 
 - `GIT_CONFIG_GLOBAL` needs **git 2.32 or later**. Older git ignores it and still reads `~/.gitconfig`. The system-file skip and the cleared variables work on every version.
-- Git calls the library makes itself go through simple-git, which refuses `GIT_CONFIG_GLOBAL` as unsafe. Repos the library builds get their identity and signing settings from the repo-local `.git/config` that `createTempGitRepo` writes. The setup is for **your code under test** and any repos you build by hand.
+- The setup applies to your code under test, any repos you build by hand and the git calls the library makes itself. The library passes `GIT_CONFIG_GLOBAL` through only when it is the file the hermetic setup created. Any other `GIT_CONFIG_GLOBAL` is dropped, as before, so git reads `~/.gitconfig`.

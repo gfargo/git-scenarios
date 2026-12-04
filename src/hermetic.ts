@@ -35,6 +35,14 @@ export const HERMETIC_USER_NAME = 'Git Scenarios Test'
 export const HERMETIC_USER_EMAIL = 'test@git-scenarios.dev'
 
 /**
+ * Set to the config path while a hermetic config is applied. The
+ * library's own git calls pass `GIT_CONFIG_GLOBAL` through only when it
+ * matches this value, so a config file the library created is honored
+ * and any other one is still refused. Child processes inherit it.
+ */
+export const HERMETIC_MARKER_ENV = 'GITSCENARIOS_HERMETIC_CONFIG'
+
+/**
  * Config written to the hermetic global file, as `section.key → value`.
  * Callers can add to or override it through `config`.
  */
@@ -156,6 +164,7 @@ export function useHermeticGitConfig(options: HermeticGitConfigOptions = {}): He
   }
   set('GIT_CONFIG_GLOBAL', configPath)
   set('GIT_CONFIG_NOSYSTEM', '1')
+  set(HERMETIC_MARKER_ENV, configPath)
   // GIT_CONFIG_GLOBAL replaces both ~/.gitconfig and
   // $XDG_CONFIG_HOME/git/config (git 2.32+), so neither is read.
 
