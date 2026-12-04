@@ -117,3 +117,43 @@ describe('createTempGitRepo race conditions', () => {
     }
   })
 })
+
+describe('createTempGitRepo initial state', () => {
+  let repo: TempGitRepo
+
+  beforeAll(async () => {
+    repo = await createTempGitRepo()
+  })
+
+  afterAll(async () => {
+    await repo.cleanup()
+  })
+
+  it('starts on an unborn main branch', async () => {
+    expect((await repo.git.raw(['symbolic-ref', 'HEAD'])).trim()).toBe('refs/heads/main')
+  })
+
+  it.each([
+    ['user.name', 'Git Scenarios Test'],
+    ['user.email', 'test@git-scenarios.dev'],
+    ['commit.gpgsign', 'false'],
+    ['tag.gpgsign', 'false'],
+  ])('sets %s in the local config', async (key, value) => {
+    const out = await repo.git.raw(['config', '--local', '--get', key])
+    expect(out.trim()).toBe(value)
+  })
+
+  it('keeps a config file git can parse and rewrite', async () => {
+    await repo.git.addConfig('core.autocrlf', 'false')
+    const list = await repo.git.raw(['config', '--local', '--list'])
+    expect(list).toContain('user.name=Git Scenarios Test')
+    expect(list).toContain('core.autocrlf=false')
+  })
+
+  it('commits on main with the configured identity', async () => {
+    await repo.writeFile('a.txt', 'a\n')
+    await repo.commitAll('init')
+    const log = await repo.git.raw(['log', '-1', '--format=%an <%ae>|%D'])
+    expect(log.trim()).toBe('Git Scenarios Test <test@git-scenarios.dev>|HEAD -> main')
+  })
+})
