@@ -16,6 +16,7 @@ export function describeWithScenario(scenarioName: string, fn: (getRepo: () => T
 export type DescribeWithScenarioOptions = {
     timeout?: number;
     extraSteps?: Step[];
+    readOnly?: boolean;
 };
 
 // @public

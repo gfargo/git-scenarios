@@ -40,6 +40,7 @@ import type { Step } from './atoms/types'
 import { createTempGitRepo } from './tempGitRepo'
 import { resolveScenario } from './resolveScenario'
 import { chain } from './atoms/chain'
+import { createReadOnlyGuard, type ReadOnlyGuard } from './readOnlyGuard'
 
 export type DescribeWithScenarioOptions = {
   /**
@@ -52,6 +53,16 @@ export type DescribeWithScenarioOptions = {
    * Useful for extending a base scenario with test-specific state.
    */
   extraSteps?: Step[]
+  /**
+   * Declare that tests in this block only read the repo. The scenario
+   * is always built once and shared by every test in the block; with
+   * `readOnly: true` each test is also checked against a
+   * {@link snapshotRepo} baseline afterwards, and a test that changed
+   * HEAD, branches, tags, the work tree, index, stash or an in-progress
+   * operation fails with the fields it changed. Costs a few read-only
+   * git processes per test. Default: false.
+   */
+  readOnly?: boolean
 }
 
 /**
@@ -68,10 +79,11 @@ export function describeWithScenario(
   fn: (getRepo: () => TempGitRepo) => void,
   options: DescribeWithScenarioOptions = {},
 ): void {
-  const { timeout = 30_000, extraSteps } = options
+  const { timeout = 30_000, extraSteps, readOnly = false } = options
 
   describe(`scenario: ${scenarioName}`, () => {
     let repo: TempGitRepo
+    let guard: ReadOnlyGuard | undefined
 
     beforeAll(async () => {
       const scenario = resolveScenario(scenarioName, 'describeWithScenario')
@@ -82,7 +94,15 @@ export function describeWithScenario(
       if (extraSteps && extraSteps.length > 0) {
         await chain(...extraSteps)(repo)
       }
+
+      if (readOnly) guard = await createReadOnlyGuard(repo, 'describeWithScenario')
     }, timeout)
+
+    if (readOnly) {
+      afterEach(async () => {
+        await guard?.verify(expect.getState().currentTestName)
+      }, timeout)
+    }
 
     afterAll(async () => {
       await repo?.cleanup()
