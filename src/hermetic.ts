@@ -31,6 +31,9 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 
 /** Identity written to the hermetic global config. Matches `createTempGitRepo`. */
+export const HERMETIC_USER_NAME = 'Git Scenarios Test'
+export const HERMETIC_USER_EMAIL = 'test@git-scenarios.dev'
+
 /**
  * Set to the config path while a hermetic config is applied. The
  * library's own git calls pass `GIT_CONFIG_GLOBAL` through only when it
@@ -38,9 +41,6 @@ import { join } from 'path'
  * and any other one is still refused. Child processes inherit it.
  */
 export const HERMETIC_MARKER_ENV = 'GITSCENARIOS_HERMETIC_CONFIG'
-
-export const HERMETIC_USER_NAME = 'Git Scenarios Test'
-export const HERMETIC_USER_EMAIL = 'test@git-scenarios.dev'
 
 /**
  * Config written to the hermetic global file, as `section.key → value`.
