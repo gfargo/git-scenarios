@@ -475,7 +475,7 @@ Fixture cost is mostly process cost. One git process takes about 10 ms on an idl
 | `bulkCommits(specs)` | 6 for any number of commits: 4 parallel reads, 1 `git fast-import`, 1 `git update-index` |
 | `bulkCommits(specs, { hooks: true })` | 2 per commit (`git add`, `git commit`) |
 | `addCommit`, `commit`, `repo.commitAll` | 2 per commit |
-| `spinUpScenario(name)` | whatever its atoms cost; most built-in scenarios use `addCommit`, so 2 per commit |
+| `spinUpScenario(name)` | whatever its atoms cost; `large-repo` and `shallow-clone` use `bulkCommits`, most others `addCommit` (2 per commit) |
 | `spinUpScenario(name, { cache: true })` | 0 after the first build (a directory copy), however long the history |
 
 Measured with `npm run bench:fixtures` (macOS, git 2.39, Node 26; medians of 7 runs):
@@ -485,7 +485,7 @@ Measured with `npm run bench:fixtures` (macOS, git 2.39, Node 26; medians of 7 r
 | `createTempGitRepo()` | 418 ms | 57 ms | 5 → 1 |
 | `createTempGitRepo()` + `bulkCommits` (25 commits) | 5090 ms | 236 ms | 55 → 7 |
 | 8 of those at once (wall clock) | 7280 ms | 502 ms | |
-| `spinUpScenario('large-repo')`, replayed | 23127 ms | 23438 ms | 244 → 240 |
+| `spinUpScenario('large-repo')`, replayed | 23127 ms | 2293 ms | 244 → 46 |
 | `spinUpScenario('large-repo', { cache: true })` | 194 ms | 213 ms | 0 |
 | `spinUpScenario('feature-pr-ready')`, replayed | 1890 ms | 1524 ms | 21 → 17 |
 | `spinUpScenario('feature-pr-ready', { cache: true })` | 28 ms | 27 ms | 0 |
