@@ -13,9 +13,10 @@ Faster fixtures and hermetic test runs. Git spawn count drives fixture cost unde
 
 - **`bulkCommits` writes through one `git fast-import`.** 25 commits drop from 55 git processes to 7 (5.1 s → 0.24 s locally), with byte-identical SHAs. It falls back to per-commit `git commit` when hooks, signing, attributes or a dirty tree could change the result. New `{ hooks }` option.
 - **`createTempGitRepo` spawns one process instead of five** (418 ms → 57 ms). It also sets `tag.gpgsign=false`.
-- **`@gfargo/git-scenarios/setup`**: a hermetic git config for test runs (temp `GIT_CONFIG_GLOBAL`, `GIT_CONFIG_NOSYSTEM=1`, hook variables cleared), plus `useHermeticGitConfig()`. [Guide →](/docs/guides/hermetic-setup/)
+- **`large-repo` and `shallow-clone` build about 10× faster** (21.9 s → 2.0 s and 2.0 s → 0.36 s). They write their commit runs with `bulkCommits` and produce identical SHAs.
+- **`@gfargo/git-scenarios/setup`**: a hermetic git config for test runs (temp `GIT_CONFIG_GLOBAL`, `GIT_CONFIG_NOSYSTEM=1`, hook variables cleared), plus `useHermeticGitConfig()`. The library's own git calls read it too. [Guide →](/docs/guides/hermetic-setup/)
 - **`describeWithScenario(..., { readOnly: true })`** fails any test that modifies the shared fixture. Available in the Jest, Vitest, node:test and Mocha adapters.
-- **Fixture benchmark** (`npm run bench:fixtures`) tracked in CI, and a [Performance guide](/docs/guides/performance/).
+- **Fixture benchmark** (`npm run bench:fixtures`) tracked in CI, and a [Performance guide](/docs/guides/performance/). Values under 25 ms are reported at a 25 ms floor, so jitter on the fastest cases no longer fails CI.
 
 ### Fixes
 
