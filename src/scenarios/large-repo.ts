@@ -15,28 +15,32 @@
  */
 
 import {
-    addCommit,
+    bulkCommits,
     chain,
     checkoutBranch,
     createTag,
     defineScenario,
-    repeat,
     switchToBranch,
 } from '../atoms'
-import type { Step } from '../atoms/types'
+import type { BulkCommitSpec } from '../atoms/bulkCommits'
 
 const FILE_PREFIXES = ['src', 'tests', 'docs', 'lib', 'config']
 const COMMIT_TYPES = ['feat', 'fix', 'chore', 'docs', 'refactor', 'test', 'perf', 'ci']
 
-function makeCommit(index: number): Step {
+function makeCommit(index: number): BulkCommitSpec {
   const type = COMMIT_TYPES[index % COMMIT_TYPES.length]
   const dir = FILE_PREFIXES[index % FILE_PREFIXES.length]
   const fileName = `${dir}/module-${index}.ts`
   const content = `// Module ${index}\nexport const module${index} = {\n  id: ${index},\n  type: '${type}',\n}\n`
-  return addCommit({
+  return {
     message: `${type}: implement module ${index}`,
     files: { [fileName]: content },
-  })
+  }
+}
+
+/** `count` specs from `factory`, written as one `bulkCommits` run. */
+function commits(count: number, factory: (index: number) => BulkCommitSpec) {
+  return bulkCommits(Array.from({ length: count }, (_, i) => factory(i)))
 }
 
 export const largeRepoScenario = defineScenario({
@@ -73,37 +77,37 @@ export const largeRepoScenario = defineScenario({
   ],
   setup: chain(
     // First 20 commits on main
-    repeat(20, (i) => makeCommit(i)),
+    commits(20, (i) => makeCommit(i)),
     // Tag v0.1.0
     createTag('v0.1.0', { message: 'Release v0.1.0' }),
 
     // Next 20 commits on main (20-39)
-    repeat(20, (i) => makeCommit(i + 20)),
+    commits(20, (i) => makeCommit(i + 20)),
 
     // Branch feat/large-feature from here (main at commit 40)
     switchToBranch('feat/large-feature'),
-    repeat(25, (i) => addCommit({
+    commits(25, (i) => ({
       message: `feat: large-feature step ${i + 1}`,
       files: { [`src/feature/step-${i + 1}.ts`]: `export const step${i + 1} = true\n` },
     })),
 
     // Back to main, continue to commit 60
     checkoutBranch('main'),
-    repeat(20, (i) => makeCommit(i + 40)),
+    commits(20, (i) => makeCommit(i + 40)),
 
     // Tag v0.5.0 at commit 60 (index 50 in makeCommit but 60th commit)
     createTag('v0.5.0', { message: 'Release v0.5.0' }),
 
     // Branch develop from here (main at commit 60)
     switchToBranch('develop'),
-    repeat(10, (i) => addCommit({
+    commits(10, (i) => ({
       message: `feat: develop iteration ${i + 1}`,
       files: { [`src/develop/iter-${i + 1}.ts`]: `export const iter${i + 1} = true\n` },
     })),
 
     // Back to main, final 20 commits (60-79)
     checkoutBranch('main'),
-    repeat(20, (i) => makeCommit(i + 60)),
+    commits(20, (i) => makeCommit(i + 60)),
 
     // Tag v1.0.0 at the tip
     createTag('v1.0.0', { message: 'Release v1.0.0' }),
