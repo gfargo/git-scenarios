@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796426545957,
+  "lastUpdate": 1796428732633,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -4151,6 +4151,112 @@ window.BENCHMARK_DATA = {
             "value": 2073.61,
             "unit": "ms",
             "extra": "median 2073.61 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "41898282+github-actions[bot]@users.noreply.github.com",
+            "name": "github-actions[bot]",
+            "username": "github-actions[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "7e7d45096c35d1f420abc7decd71b849da7617a8",
+          "message": "chore(main): release 1.6.0 (#160)\n\nCo-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-04T18:57:06-05:00",
+          "tree_id": "b5de1b4a078399df9d8ac60a870a5e0d0e19f566",
+          "url": "https://github.com/gfargo/git-scenarios/commit/7e7d45096c35d1f420abc7decd71b849da7617a8"
+        },
+        "date": 1796428732179,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 4.74 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 778.97,
+            "unit": "ms",
+            "extra": "median 778.97 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 375.73,
+            "unit": "ms",
+            "extra": "median 375.73 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2177.51,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 883.51,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 4.58 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 22.65 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1570.12,
+            "unit": "ms",
+            "extra": "median 1570.12 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 370.25,
+            "unit": "ms",
+            "extra": "median 370.25 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 158.74,
+            "unit": "ms",
+            "extra": "median 158.74 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 432.58,
+            "unit": "ms",
+            "extra": "median 432.58 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 26.46 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 104.21,
+            "unit": "ms",
+            "extra": "median 104.21 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 1976.62,
+            "unit": "ms",
+            "extra": "median 1976.62 ms"
           }
         ]
       }
