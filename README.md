@@ -69,6 +69,7 @@ state every run), so the tests built on top are deterministic too.
 - [Quick start](#quick-start)
 - [Framework adapters](#framework-adapters-jest-vitest-nodetest-mocha-ava-playwright-cypress)
 - [Hermetic git config](#hermetic-git-config)
+- [Performance](#performance)
 - [Common patterns (cookbook)](#common-patterns-cookbook)
 - [Available scenarios](#available-scenarios)
 - [GitHub Action](#github-action)
@@ -463,6 +464,40 @@ export default async function globalSetup() {
 `GIT_CONFIG_GLOBAL` needs git 2.32 or later. Older git ignores it and still reads `~/.gitconfig`. The system-file skip and the cleared variables work on every version.
 
 The setup covers the code under test and any repos you build by hand. Git calls the library makes itself don't pass `GIT_CONFIG_GLOBAL` through, because simple-git refuses it as unsafe. Repos the library builds instead get identity and signing from their own `.git/config`, which `createTempGitRepo` writes.
+
+## Performance
+
+Fixture cost is mostly process cost. One git process takes about 10 ms on an idle Linux machine, and often several times that on macOS and Windows. Under a parallel test runner (jest or vitest with one worker per core, every worker spawning git) the same process can take 100–200 ms. So what makes a fixture fast is **how many git processes it starts**, not how much work they do.
+
+| Building block | git processes |
+|---|---|
+| `createTempGitRepo()` | 1 (`git init`; branch and config are written to `.git/` directly) |
+| `bulkCommits(specs)` | 6 for any number of commits: 4 parallel reads, 1 `git fast-import`, 1 `git update-index` |
+| `bulkCommits(specs, { hooks: true })` | 2 per commit (`git add`, `git commit`) |
+| `addCommit`, `commit`, `repo.commitAll` | 2 per commit |
+| `spinUpScenario(name)` | whatever its atoms cost; most built-in scenarios use `addCommit`, so 2 per commit |
+| `spinUpScenario(name, { cache: true })` | 0 after the first build (a directory copy), however long the history |
+
+Measured with `npm run bench:fixtures` (macOS, git 2.39, Node 26; medians of 7 runs):
+
+| Case | 1.5.1 | now | git processes (1.5.1 → now) |
+|---|---|---|---|
+| `createTempGitRepo()` | 418 ms | 57 ms | 5 → 1 |
+| `createTempGitRepo()` + `bulkCommits` (25 commits) | 5090 ms | 236 ms | 55 → 7 |
+| 8 of those at once (wall clock) | 7280 ms | 502 ms | |
+| `spinUpScenario('large-repo')`, replayed | 23127 ms | 23438 ms | 244 → 240 |
+| `spinUpScenario('large-repo', { cache: true })` | 194 ms | 213 ms | 0 |
+| `spinUpScenario('feature-pr-ready')`, replayed | 1890 ms | 1524 ms | 21 → 17 |
+| `spinUpScenario('feature-pr-ready', { cache: true })` | 28 ms | 27 ms | 0 |
+
+Run `npm run bench:fixtures` to reproduce these on your machine. `BENCH_DIST=path/to/dist` benchmarks another build for comparison.
+
+**Guidelines**
+
+- **Use `bulkCommits` for any run of more than a few commits.** It writes the whole run through one `git fast-import`, with the same SHAs as committing one by one. It falls back to `git commit` per spec when that could change the result (dirty work tree, installed hooks, signing, attributes). Pass `{ hooks: true }` when a test needs its hooks to fire.
+- **Share one repo across read-only tests.** `describeWithScenario` builds its scenario once per `describe` block. Add `readOnly: true` and each test is checked against a snapshot of the repo, so a test that writes fails right away instead of breaking later tests. Give tests that mutate the repo their own block, or a per-test fixture such as Vitest's `scenarioTest`.
+- **Cache scenarios you spin up often.** `{ cache: true }` builds a scenario once per library version and copies the template after that.
+- **Make git hermetic.** Load `@gfargo/git-scenarios/setup` as your runner's `globalSetup` (see [Hermetic git config](#hermetic-git-config)). Without it, a developer with `commit.gpgsign=true` runs gpg on every commit the code under test makes. That shows up as local timeouts while CI passes.
 
 ## Common patterns (cookbook)
 
