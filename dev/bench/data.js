@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1793383668295,
+  "lastUpdate": 1796412866957,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3183,6 +3183,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "spinUpAll-parallel-8",
             "value": 1245.9,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "14436a8f20372f9af439ec593b1d2cd827cb5516",
+          "message": "fix: keep the node: prefix so the node-test adapter loads (#159)\n\ntsup strips node: prefixes by default, turning node:test into a bare\ntest import. That builtin only exists with the prefix, so importing\n@gfargo/git-scenarios/node-test failed with ERR_MODULE_NOT_FOUND (the\npublished 1.5.1 is affected). Set removeNodeProtocol: false and add a\ntest that checks dist/ for the prefix.",
+          "timestamp": "2026-12-04T14:32:09-05:00",
+          "tree_id": "d5fcbad3dc9f8f37c45b5eb4606741e2cfd46074",
+          "url": "https://github.com/gfargo/git-scenarios/commit/14436a8f20372f9af439ec593b1d2cd827cb5516"
+        },
+        "date": 1796412866586,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 170.8,
+            "unit": "ms"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 967.19,
+            "unit": "ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 7527.68,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 3435.44,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 1252.83,
             "unit": "ms"
           }
         ]
