@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796417103060,
+  "lastUpdate": 1796422003874,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3617,6 +3617,114 @@ window.BENCHMARK_DATA = {
             "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
             "value": 2294.04,
             "unit": "ms"
+          }
+        ]
+      }
+    ],
+    "git-scenarios benchmarks": [
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "86dd8ee981e16723d3182963acb6ca09595766fa",
+          "message": "ci: stop benchmark alerts on millisecond jitter (#163)\n\nThe benchmark fails CI when a value exceeds 1.5x its stored baseline.\nSince createTempGitRepo went to one git spawn, empty-repo takes about\n4 ms on CI, so a few milliseconds of runner jitter tripped the ratio\n(on a docs-only PR it read 17 ms against 3.6 ms).\n\nValues under 25 ms are now reported at that floor, with the measured\nmedian kept in the entry's extra field. A fast case alerts once it\npasses 37.5 ms. The series gets a new name so the floored values are\nnot compared against the old unfloored baseline.",
+          "timestamp": "2026-12-04T17:03:30-05:00",
+          "tree_id": "54ead7104ce7d7a52342ec02170504efb468a745",
+          "url": "https://github.com/gfargo/git-scenarios/commit/86dd8ee981e16723d3182963acb6ca09595766fa"
+        },
+        "date": 1796422003176,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 5.4 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 775.09,
+            "unit": "ms",
+            "extra": "median 775.09 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 7348.14,
+            "unit": "ms",
+            "extra": "median 7348.14 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2084.04,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 884.27,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 4.65 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 22.6 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1518.48,
+            "unit": "ms",
+            "extra": "median 1518.48 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 7238.21,
+            "unit": "ms",
+            "extra": "median 7238.21 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 178.5,
+            "unit": "ms",
+            "extra": "median 178.5 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 439.01,
+            "unit": "ms",
+            "extra": "median 439.01 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 25.05,
+            "unit": "ms",
+            "extra": "median 25.05 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 104.75,
+            "unit": "ms",
+            "extra": "median 104.75 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 2012.35,
+            "unit": "ms",
+            "extra": "median 2012.35 ms"
           }
         ]
       }
