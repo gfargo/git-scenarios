@@ -1,4 +1,4 @@
-import { access, mkdir, mkdtemp, readFile as readFileFs, rm, writeFile as writeFileContent } from 'fs/promises'
+import { access, appendFile, mkdir, mkdtemp, readFile as readFileFs, rm, writeFile as writeFileContent } from 'fs/promises'
 import { constants, rmSync } from 'fs'
 import { tmpdir } from 'os'
 import { dirname, join } from 'path'
@@ -104,6 +104,25 @@ function registerExitHook(): void {
 const DEFAULT_USER_NAME = 'Git Scenarios Test'
 const DEFAULT_USER_EMAIL = 'test@git-scenarios.dev'
 
+/**
+ * Appended to the `.git/config` that `git init` writes, in the same
+ * format `git config` itself uses. Equivalent to running
+ * `git config user.name …`, `user.email …`, `commit.gpgsign false` and
+ * `tag.gpgsign false`, without four extra processes. Signing is off
+ * for tags as well as commits so a developer's global
+ * `tag.gpgsign=true` can't make an annotated-tag atom call gpg.
+ */
+const REPO_CONFIG = [
+  '[user]',
+  `\tname = ${DEFAULT_USER_NAME}`,
+  `\temail = ${DEFAULT_USER_EMAIL}`,
+  '[commit]',
+  '\tgpgsign = false',
+  '[tag]',
+  '\tgpgsign = false',
+  '',
+].join('\n')
+
 /** Build a TempGitRepo handle for an already-configured git directory. */
 function makeRepoHandle(
   repoPath: string,
@@ -163,7 +182,10 @@ function makeRepoHandle(
  * The repo is initialized with:
  * - Branch: `main`
  * - Identity: `Git Scenarios Test <test@git-scenarios.dev>`
- * - GPG signing: disabled (`commit.gpgsign=false`)
+ * - GPG signing: disabled (`commit.gpgsign=false`, `tag.gpgsign=false`)
+ *
+ * Costs a single git process (`git init`); the branch and config are
+ * written to `.git/` directly.
  *
  * @param options - Configuration options
  * @returns A TempGitRepo handle with path, git instance, and helpers
@@ -175,11 +197,19 @@ export async function createTempGitRepo(
   const repoPath = await mkdtemp(join(tmpdir(), TEMP_PREFIX))
   const git = simpleGit(repoPath)
 
+  // One git process. `git init` still does the platform probing
+  // (core.ignorecase, core.precomposeunicode, core.filemode, symlinks)
+  // that a hand-built `.git` would miss. Everything after that is plain
+  // file writes: under a parallel test runner each extra git spawn
+  // costs far more than the write it replaces.
+  //
+  // `git init -b main` would set the branch too, but it needs git 2.28
+  // and the library supports 2.25, so HEAD is written directly. That is
+  // exactly what `git checkout -b main` does on an unborn branch.
   await git.init()
-  await git.addConfig('user.name', DEFAULT_USER_NAME)
-  await git.addConfig('user.email', DEFAULT_USER_EMAIL)
-  await git.addConfig('commit.gpgsign', 'false')
-  await git.raw(['checkout', '-b', 'main'])
+  const gitDir = join(repoPath, '.git')
+  await writeFileContent(join(gitDir, 'HEAD'), 'ref: refs/heads/main\n')
+  await appendFile(join(gitDir, 'config'), REPO_CONFIG)
 
   return makeRepoHandle(repoPath, git, options)
 }
