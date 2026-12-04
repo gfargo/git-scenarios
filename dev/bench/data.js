@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796422019864,
+  "lastUpdate": 1796422361670,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3831,6 +3831,112 @@ window.BENCHMARK_DATA = {
             "value": 2137.5,
             "unit": "ms",
             "extra": "median 2137.5 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "ce1e1dad37e1cfa5aacd5f8d526c26473f4e0b9a",
+          "message": "perf: build large-repo and shallow-clone with bulkCommits (#164)\n\nBoth scenarios commit long runs one addCommit at a time, two git\nprocesses per commit. Writing each run through bulkCommits produces the\nsame repo (commits, SHAs, refs, tags, .git/shallow, index) in a\nfraction of the time:\n\n  large-repo     21.9 s -> 2.0 s\n  shallow-clone   2.0 s -> 0.36 s\n\nlarge-repo was the source of the Windows determinism timeouts. Both\nscenarios now run under the strict hash-equality check rather than the\nstructural one: the commit clock already made them deterministic.",
+          "timestamp": "2026-12-04T17:11:23-05:00",
+          "tree_id": "e5f5c06ffbddaaba1f2ce0ca31c81f82047a50ae",
+          "url": "https://github.com/gfargo/git-scenarios/commit/ce1e1dad37e1cfa5aacd5f8d526c26473f4e0b9a"
+        },
+        "date": 1796422360753,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 4.61 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 778.43,
+            "unit": "ms",
+            "extra": "median 778.43 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 359.93,
+            "unit": "ms",
+            "extra": "median 359.93 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2061.8,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 872.61,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 4.34 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 21.46 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1508.63,
+            "unit": "ms",
+            "extra": "median 1508.63 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 352.86,
+            "unit": "ms",
+            "extra": "median 352.86 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 147.11,
+            "unit": "ms",
+            "extra": "median 147.11 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 430.69,
+            "unit": "ms",
+            "extra": "median 430.69 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 24.33 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 107.33,
+            "unit": "ms",
+            "extra": "median 107.33 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 1938.04,
+            "unit": "ms",
+            "extra": "median 1938.04 ms"
           }
         ]
       }
