@@ -7,9 +7,12 @@
  * case that takes 4 ms trips that ratio on noise alone. Values below
  * NOISE_FLOOR_MS are reported as the floor; the measured median stays
  * in `extra`, which the benchmark chart shows on hover. A case only
- * alerts once it is slower than 1.5x the floor (37.5 ms).
+ * alerts once it is slower than 1.5x the floor (150 ms).
+ *
+ * 25 ms was too low: on shared runners bulkCommits(25) varies between
+ * about 20 and 45 ms, which still tripped the ratio on a docs-only PR.
  */
-export const NOISE_FLOOR_MS = 25
+export const NOISE_FLOOR_MS = 100
 
 export function benchEntry(name, ms) {
   const measured = Number(ms.toFixed(2))
