@@ -71,15 +71,23 @@ describe('describeWithScenario readOnly (jest, end to end)', () => {
         '--no-watchman',
         '--ci',
         '--coverage=false',
+        '--json',
       ],
       { cwd: root, encoding: 'utf8', env: { ...process.env, FORCE_COLOR: '0' } },
     )
-    const output = result.stdout + result.stderr
     expect(result.status).not.toBe(0)
-    expect(output).toMatch(/✓ reads the log/)
-    expect(output).toMatch(/✕ writes a file/)
-    expect(output).toMatch(/✓ still reads after the failure/)
-    expect(output).toMatch(/changed the shared read-only repo/)
-    expect(output).toMatch(/Tests: +1 failed, 2 passed, 3 total/)
+    const report = JSON.parse(result.stdout) as {
+      numFailedTests: number
+      numPassedTests: number
+      testResults: { assertionResults: { title: string; status: string; failureMessages: string[] }[] }[]
+    }
+    const byTitle = Object.fromEntries(
+      report.testResults[0].assertionResults.map((a) => [a.title, a]),
+    )
+    expect(byTitle['reads the log'].status).toBe('passed')
+    expect(byTitle['writes a file'].status).toBe('failed')
+    expect(byTitle['writes a file'].failureMessages.join('\n')).toMatch(/changed the shared read-only repo/)
+    expect(byTitle['still reads after the failure'].status).toBe('passed')
+    expect([report.numFailedTests, report.numPassedTests]).toEqual([1, 2])
   }, 120_000)
 })
