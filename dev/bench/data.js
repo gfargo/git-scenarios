@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796422003874,
+  "lastUpdate": 1796422019864,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3725,6 +3725,112 @@ window.BENCHMARK_DATA = {
             "value": 2012.35,
             "unit": "ms",
             "extra": "median 2012.35 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "6566e195aa4963fa010dbc5e539541c69230905c",
+          "message": "feat: honor the hermetic git config in the library's own git calls (#165)\n\n* feat: honor the hermetic git config in the library's own git calls\n\nCommit atoms, scopes and the fast-import path build their environment\nfrom process.env minus the variables simple-git treats as unsafe, so\nGIT_CONFIG_GLOBAL was dropped and those calls read ~/.gitconfig even\nunder @gfargo/git-scenarios/setup.\n\nuseHermeticGitConfig now also sets GITSCENARIOS_HERMETIC_CONFIG to the\nfile it created. The library keeps GIT_CONFIG_GLOBAL only when it\nmatches that marker, and enables simple-git's allowUnsafeConfigPaths\nfor those calls alone. Any other GIT_CONFIG_GLOBAL is still dropped.\n\n* fix: keep HERMETIC_USER_NAME's doc comment on its declaration",
+          "timestamp": "2026-12-04T17:03:42-05:00",
+          "tree_id": "18498a9c934f17cc7b8e90f9d9d6a0ddf45fef4f",
+          "url": "https://github.com/gfargo/git-scenarios/commit/6566e195aa4963fa010dbc5e539541c69230905c"
+        },
+        "date": 1796422019448,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 5.59 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 789.6,
+            "unit": "ms",
+            "extra": "median 789.6 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 7352.4,
+            "unit": "ms",
+            "extra": "median 7352.4 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2126.65,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 942.33,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 25,
+            "unit": "ms",
+            "extra": "median 5.75 ms (reported at the 25 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 28.78,
+            "unit": "ms",
+            "extra": "median 28.78 ms"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1554.91,
+            "unit": "ms",
+            "extra": "median 1554.91 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 7233.78,
+            "unit": "ms",
+            "extra": "median 7233.78 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 249.9,
+            "unit": "ms",
+            "extra": "median 249.9 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 439.81,
+            "unit": "ms",
+            "extra": "median 439.81 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 36.65,
+            "unit": "ms",
+            "extra": "median 36.65 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 131.44,
+            "unit": "ms",
+            "extra": "median 131.44 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 2137.5,
+            "unit": "ms",
+            "extra": "median 2137.5 ms"
           }
         ]
       }
