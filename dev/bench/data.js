@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796414543558,
+  "lastUpdate": 1796415927883,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3428,6 +3428,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "spinUpAll-parallel-8",
             "value": 826.68,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "8c574a95ed567f1b602ec9b3059f4573853c45f0",
+          "message": "perf: add a fixture benchmark and a README performance section (#161)\n\nbench/fixtures.mjs measures createTempGitRepo, bulkCommits (fast and\nper-commit paths), cached vs replayed spinUpScenario and a concurrent\nbuild, with git process counts. npm run bench runs it and records\nfixtures/* entries for CI regression tracking. The README gains a\nPerformance section with per-atom process costs, measured numbers and\nguidance.\n\nRefs #154",
+          "timestamp": "2026-12-04T15:22:09-05:00",
+          "tree_id": "4989e46463bf57b43587fe045bf4dc40934109d5",
+          "url": "https://github.com/gfargo/git-scenarios/commit/8c574a95ed567f1b602ec9b3059f4573853c45f0"
+        },
+        "date": 1796415927462,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 5.31,
+            "unit": "ms"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 790.13,
+            "unit": "ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 7344.61,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2102.31,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 940.36,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 5.16,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 27.27,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1539.74,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 7244.89,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 253.05,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 442.17,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 36.84,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 131.02,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 2114.63,
             "unit": "ms"
           }
         ]
