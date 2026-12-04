@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796413902791,
+  "lastUpdate": 1796414543558,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3379,6 +3379,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "spinUpAll-parallel-8",
             "value": 897.95,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "da21be22ce1baab6ad28db35a5457b1ef4711778",
+          "message": "feat: add a hermetic git config setup entry point (#157)\n\n* feat: add a hermetic git config setup entry point\n\n@gfargo/git-scenarios/setup points GIT_CONFIG_GLOBAL at a temp file\n(identity, commit/tag gpgsign off, init.defaultBranch=main), sets\nGIT_CONFIG_NOSYSTEM=1 and clears the variables that redirect git or\ninject config (GIT_DIR, GIT_INDEX_FILE, GIT_CONFIG_PARAMETERS, ...).\nuseHermeticGitConfig() is the function form with restore().\n\nDocumented for jest (globalSetup: jest sandboxes process.env in\nsetupFiles, so spawned processes never see it), vitest and node:test.\n\nRefs #154\n\n* test: check hermetic config scopes portably\n\n* test: allow a quoted origin path on Windows",
+          "timestamp": "2026-12-04T15:00:50-05:00",
+          "tree_id": "1716fc38faf8b612575c4b3ac6128e52b806f044",
+          "url": "https://github.com/gfargo/git-scenarios/commit/da21be22ce1baab6ad28db35a5457b1ef4711778"
+        },
+        "date": 1796414543238,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 3.57,
+            "unit": "ms"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 775.8,
+            "unit": "ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 6966.99,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 1972.89,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 826.68,
             "unit": "ms"
           }
         ]
