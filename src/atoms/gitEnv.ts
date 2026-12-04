@@ -177,6 +177,15 @@ export function gitForRepo(repo: TempGitRepo, extra: GitEnv = {}): SimpleGit {
 }
 
 /**
+ * The full environment `gitForRepo(repo, extra)` would run git with,
+ * for code that spawns git directly (e.g. to feed `git fast-import` on
+ * stdin, which `simple-git` can't do).
+ */
+export function gitEnvForRepo(repo: TempGitRepo, extra: GitEnv = {}): GitEnv {
+  return { ...inheritableProcessEnv(), ...getScopedEnv(repo), ...extra }
+}
+
+/**
  * Convenience for the overwhelmingly common case: pin author and
  * committer date to the same value.
  */

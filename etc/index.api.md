@@ -99,7 +99,12 @@ export const branchSyncShowcaseScenario: Scenario;
 export const branchTrackingUpstreamScenario: Scenario;
 
 // @public
-export function bulkCommits(specs: BulkCommitSpec[]): Step;
+export function bulkCommits(specs: BulkCommitSpec[], options?: BulkCommitsOptions): Step;
+
+// @public
+export type BulkCommitsOptions = {
+    hooks?: boolean;
+};
 
 // @public
 export type BulkCommitSpec = {
