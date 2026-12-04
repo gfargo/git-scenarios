@@ -139,7 +139,7 @@ describe('useHermeticGitConfig', () => {
       const globalEntries = lines.filter((line) => line.startsWith('global\t'))
       expect(globalEntries.length).toBe(Object.keys(DEFAULT_HERMETIC_CONFIG).length + 1)
       for (const line of globalEntries) {
-        expect(line).toMatch(/gitconfig\t/)
+        expect(line).toMatch(/gitconfig"?\t/) // Windows quotes the path
         expect(line).toContain(basename(dirname(hermetic.configPath)))
       }
     } finally {
