@@ -4,6 +4,34 @@ All notable changes to `@gfargo/git-scenarios` are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [semver](https://semver.org/).
 
+## [1.6.0](https://github.com/gfargo/git-scenarios/compare/v1.5.1...v1.6.0) (2026-12-04)
+
+
+### Features
+
+* add a hermetic git config setup entry point ([#157](https://github.com/gfargo/git-scenarios/issues/157)) ([da21be2](https://github.com/gfargo/git-scenarios/commit/da21be22ce1baab6ad28db35a5457b1ef4711778))
+* add a readOnly guard for shared describeWithScenario fixtures ([#158](https://github.com/gfargo/git-scenarios/issues/158)) ([81283b1](https://github.com/gfargo/git-scenarios/commit/81283b18c2a132fecf39c159c364774074af8055))
+* honor the hermetic git config in the library's own git calls ([#165](https://github.com/gfargo/git-scenarios/issues/165)) ([6566e19](https://github.com/gfargo/git-scenarios/commit/6566e195aa4963fa010dbc5e539541c69230905c))
+
+
+### Bug Fixes
+
+* keep the node: prefix so the node-test adapter loads ([#159](https://github.com/gfargo/git-scenarios/issues/159)) ([14436a8](https://github.com/gfargo/git-scenarios/commit/14436a8f20372f9af439ec593b1d2cd827cb5516))
+
+
+### Performance
+
+* add a fixture benchmark and a README performance section ([#161](https://github.com/gfargo/git-scenarios/issues/161)) ([8c574a9](https://github.com/gfargo/git-scenarios/commit/8c574a95ed567f1b602ec9b3059f4573853c45f0)), closes [#154](https://github.com/gfargo/git-scenarios/issues/154)
+* build large-repo and shallow-clone with bulkCommits ([#164](https://github.com/gfargo/git-scenarios/issues/164)) ([ce1e1da](https://github.com/gfargo/git-scenarios/commit/ce1e1dad37e1cfa5aacd5f8d526c26473f4e0b9a))
+* create temp repos with a single git spawn ([#155](https://github.com/gfargo/git-scenarios/issues/155)) ([401b925](https://github.com/gfargo/git-scenarios/commit/401b925cb90036dcf7b49ae5932f1a89b15427fa)), closes [#154](https://github.com/gfargo/git-scenarios/issues/154)
+* write bulkCommits through a single git fast-import ([#156](https://github.com/gfargo/git-scenarios/issues/156)) ([19e987d](https://github.com/gfargo/git-scenarios/commit/19e987d4a3a4714c581f73f6d5bcd1e578c261e5)), closes [#154](https://github.com/gfargo/git-scenarios/issues/154)
+
+
+### Documentation
+
+* cover the 1.6 follow-ups in the README and docs site ([#166](https://github.com/gfargo/git-scenarios/issues/166)) ([fb6b395](https://github.com/gfargo/git-scenarios/commit/fb6b3953a58bf3578e3edce982b0a68f27a28c6c))
+* **www:** document fast fixtures, hermetic setup and readOnly, and polish the landing page ([#162](https://github.com/gfargo/git-scenarios/issues/162)) ([2ff31e7](https://github.com/gfargo/git-scenarios/commit/2ff31e707000a0a93ff1613c881cd0f592c91f7f))
+
 ## [1.5.1](https://github.com/gfargo/git-scenarios/compare/v1.5.0...v1.5.1) (2026-10-30)
 
 
