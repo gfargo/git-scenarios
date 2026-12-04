@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796412866957,
+  "lastUpdate": 1796413024268,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3232,6 +3232,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "spinUpAll-parallel-8",
             "value": 1252.83,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "401b925cb90036dcf7b49ae5932f1a89b15427fa",
+          "message": "perf: create temp repos with a single git spawn (#155)\n\ncreateTempGitRepo ran git init, three git config calls and\ngit checkout -b main: five processes per repo, paid in every\nbeforeEach. It now runs git init once and writes HEAD and the\nidentity/signing config into .git directly. git init -b main is not\nused because the library supports git 2.25.\n\nAlso sets tag.gpgsign=false so a global tag.gpgsign=true can't make\nannotated-tag atoms call gpg.\n\nRefs #154",
+          "timestamp": "2026-12-04T14:32:12-05:00",
+          "tree_id": "dfb54325983095885dbb9303f717437a059fabb0",
+          "url": "https://github.com/gfargo/git-scenarios/commit/401b925cb90036dcf7b49ae5932f1a89b15427fa"
+        },
+        "date": 1796413023822,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 6.09,
+            "unit": "ms"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 798.05,
+            "unit": "ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 7409.38,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2148.25,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 954.47,
             "unit": "ms"
           }
         ]
