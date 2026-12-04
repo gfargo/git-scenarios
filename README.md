@@ -1187,7 +1187,7 @@ The atom signature is uniform: every atom returns a `Step`,
 | `addCommit({ message, files?, date? })` | Workhorse: write + stage all + commit. |
 | `emptyCommit(message, { date? })` | `--allow-empty` commit. |
 | `amendCommit({ message? })` | `--amend` the last commit. |
-| `bulkCommits(specs)` | Fast-path for N commits. ~30% faster than `chain(...specs.map(addCommit))` for 50+ commit scenarios. Specs without `files` are committed `--allow-empty`. |
+| `bulkCommits(specs, opts?)` | N commits through one `git fast-import` process, with the same SHAs as `chain(...specs.map(addCommit))`. Falls back to one `git commit` per spec when output could differ (dirty work tree, installed commit hooks, signing, attributes). `{ hooks: true }` always commits one by one so hooks fire; `{ hooks: false }` skips installed hooks. Specs without `files` are committed `--allow-empty`. |
 
 Every commit-producing atom accepts an optional `date` (any
 `GIT_AUTHOR_DATE`-compatible ISO string). Pair with `daysAgo(n)` for

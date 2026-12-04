@@ -161,6 +161,7 @@ export {
   type AuthorIdentity,
   type GitHookName,
   type BulkCommitSpec,
+  type BulkCommitsOptions,
 } from './atoms'
 
 export {
