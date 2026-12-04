@@ -187,6 +187,9 @@ export const danglingCommitScenario: Scenario;
 export function daysAgo(n: number): string;
 
 // @public
+export const DEFAULT_HERMETIC_CONFIG: Readonly<Record<string, string>>;
+
+// @public
 export function defineScenario(scenario: Scenario): Scenario;
 
 // @public
@@ -297,6 +300,28 @@ export type HeadSnapshot = {
     branch: string | null;
     detached: boolean;
     sha: string | null;
+};
+
+// @public
+export const HERMETIC_CLEARED_ENV: readonly string[];
+
+// @public (undocumented)
+export const HERMETIC_USER_EMAIL = "test@git-scenarios.dev";
+
+// @public
+export const HERMETIC_USER_NAME = "Git Scenarios Test";
+
+// @public (undocumented)
+export type HermeticGitConfig = {
+    configPath: string;
+    restore: () => void;
+};
+
+// @public (undocumented)
+export type HermeticGitConfigOptions = {
+    config?: Record<string, string>;
+    clearEnv?: boolean;
+    env?: NodeJS.ProcessEnv;
 };
 
 // @public
@@ -672,6 +697,9 @@ export function unshallow(): Step;
 
 // @public
 export function unstageFiles(...paths: string[]): Step;
+
+// @public
+export function useHermeticGitConfig(options?: HermeticGitConfigOptions): HermeticGitConfig;
 
 // @public
 export function verifyContracts(repo: TempGitRepo | {

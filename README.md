@@ -68,6 +68,7 @@ state every run), so the tests built on top are deterministic too.
 - [Prerequisites](#prerequisites)
 - [Quick start](#quick-start)
 - [Framework adapters](#framework-adapters-jest-vitest-nodetest-mocha-ava-playwright-cypress)
+- [Hermetic git config](#hermetic-git-config)
 - [Common patterns (cookbook)](#common-patterns-cookbook)
 - [Available scenarios](#available-scenarios)
 - [GitHub Action](#github-action)
@@ -195,6 +196,7 @@ Each provides zero-boilerplate scenario setup with automatic cleanup.
 | Playwright | `@gfargo/git-scenarios/playwright` | `test.extend` fixture |
 | Cypress | `@gfargo/git-scenarios/cypress` | `cy.task` registration |
 | Mock Factories | `@gfargo/git-scenarios/mocks` | `mockStatus`, `mockSimpleGit` |
+| Hermetic setup | `@gfargo/git-scenarios/setup` | runner `globalSetup` / `--import` ([details](#hermetic-git-config)) |
 
 ```ts
 // Jest:
@@ -406,6 +408,61 @@ describe('git tool E2E', () => {
   })
 })
 ```
+
+## Hermetic git config
+
+Your global and system git config apply to every repo a test suite creates, and so do some environment variables. `commit.gpgsign=true` runs gpg on every commit the code under test makes, which shows up as local timeouts while CI passes. `init.defaultBranch`, `core.hooksPath`, `merge.conflictStyle` and `core.autocrlf` change what tests see. When the suite runs from a git hook, `GIT_DIR` and `GIT_INDEX_FILE` send every git call to the hook's repository.
+
+`@gfargo/git-scenarios/setup` makes the test run hermetic:
+
+- `GIT_CONFIG_GLOBAL` points at a fresh temp file with `user.name`, `user.email`, `commit.gpgsign=false`, `tag.gpgsign=false` and `init.defaultBranch=main`.
+- `GIT_CONFIG_NOSYSTEM=1` skips the system file.
+- The variables that redirect git or inject config and identity are cleared: `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_OBJECT_DIRECTORY`, `GIT_CONFIG_PARAMETERS`, `GIT_CONFIG_COUNT`/`KEY_n`/`VALUE_n`, `GIT_AUTHOR_*`, `GIT_COMMITTER_*`, and others.
+- The temp file is removed when the process exits.
+
+Load it where the environment reaches the processes that run git:
+
+```js
+// jest.config.js
+module.exports = {
+  // globalSetup, not setupFiles: jest sandboxes process.env inside
+  // setupFiles, so processes your tests spawn never see the change.
+  globalSetup: '@gfargo/git-scenarios/setup',
+}
+```
+
+```ts
+// vitest.config.ts
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: { globalSetup: ['@gfargo/git-scenarios/setup'] },
+})
+```
+
+```sh
+# node:test
+node --import @gfargo/git-scenarios/setup --test
+```
+
+Mocha can load it with `--require @gfargo/git-scenarios/setup` (or `require` in `.mocharc`). AVA can list it under `require`.
+
+If you already have a global setup file, call the function form instead:
+
+```ts
+import { useHermeticGitConfig } from '@gfargo/git-scenarios'
+
+export default async function globalSetup() {
+  const hermetic = useHermeticGitConfig({
+    config: { 'merge.conflictStyle': 'merge' }, // extra or overridden entries
+  })
+  return () => hermetic.restore() // vitest teardown; for jest, call restore in globalTeardown
+}
+```
+
+`GIT_CONFIG_GLOBAL` needs git 2.32 or later. Older git ignores it and still reads `~/.gitconfig`. The system-file skip and the cleared variables work on every version.
+
+The setup covers the code under test and any repos you build by hand. Git calls the library makes itself don't pass `GIT_CONFIG_GLOBAL` through, because simple-git refuses it as unsafe. Repos the library builds instead get identity and signing from their own `.git/config`, which `createTempGitRepo` writes.
 
 ## Common patterns (cookbook)
 

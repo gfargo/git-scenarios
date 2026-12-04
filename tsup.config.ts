@@ -19,6 +19,7 @@ export default defineConfig([
       'cypress': 'src/cypress.ts',
       'mcp': 'src/mcp.ts',
       'mocks/index': 'src/mocks/index.ts',
+      'setup': 'src/setup.ts',
     },
     format: ['cjs', 'esm'],
     dts: true,

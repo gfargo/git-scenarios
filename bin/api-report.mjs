@@ -35,6 +35,7 @@ const ENTRIES = [
   'playwright',
   'cypress',
   'mcp',
+  'setup',
 ]
 
 const etcDir = resolve(rootDir, 'etc')
