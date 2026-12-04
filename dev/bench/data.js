@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796413024268,
+  "lastUpdate": 1796413072989,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3281,6 +3281,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "spinUpAll-parallel-8",
             "value": 954.47,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "19e987d4a3a4714c581f73f6d5bcd1e578c261e5",
+          "message": "perf: write bulkCommits through a single git fast-import (#156)\n\nbulkCommits ran git add and git commit per spec: 50 processes for 25\ncommits. It now writes every commit in one git fast-import stream,\nafter a round of parallel read-only checks, and brings the index level\nwith one git update-index. Trees, messages, identities and dates match\nwhat git commit produces, so the SHAs are unchanged.\n\nIt falls back to committing one by one whenever fast-import could\nproduce different bytes (dirty work tree, detached HEAD, operations in\nprogress, commit hooks, signing, attributes, CR in content, ignored\npaths, dates without a timezone). New option { hooks } forces either\npath.\n\nRefs #154",
+          "timestamp": "2026-12-04T14:32:16-05:00",
+          "tree_id": "fafa241eb641877c5690b7c95c6b8e975c5dc3da",
+          "url": "https://github.com/gfargo/git-scenarios/commit/19e987d4a3a4714c581f73f6d5bcd1e578c261e5"
+        },
+        "date": 1796413072376,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 6.27,
+            "unit": "ms"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 796.61,
+            "unit": "ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 7423.65,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2173.19,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 962.45,
             "unit": "ms"
           }
         ]
