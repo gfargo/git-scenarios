@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796413072989,
+  "lastUpdate": 1796413902791,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3330,6 +3330,55 @@ window.BENCHMARK_DATA = {
           {
             "name": "spinUpAll-parallel-8",
             "value": 962.45,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "81283b18c2a132fecf39c159c364774074af8055",
+          "message": "feat: add a readOnly guard for shared describeWithScenario fixtures (#158)\n\n* feat: add a readOnly guard for shared describeWithScenario fixtures\n\ndescribeWithScenario builds its scenario once per describe block and\nshares it across tests. readOnly: true checks after each test that the\nrepo is unchanged (status + for-each-ref fingerprint, snapshotRepo diff\non mismatch) and fails the test that mutated it. Supported in the jest,\nvitest, node:test and mocha adapters.\n\nRefs #154\n\n* test: read the child jest run as JSON so it passes on Windows",
+          "timestamp": "2026-12-04T14:50:04-05:00",
+          "tree_id": "9649c4c07fa9091c3c08dadc9814a151109ec1d6",
+          "url": "https://github.com/gfargo/git-scenarios/commit/81283b18c2a132fecf39c159c364774074af8055"
+        },
+        "date": 1796413902361,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 6.25,
+            "unit": "ms"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 799.43,
+            "unit": "ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 7610.79,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2160.24,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 897.95,
             "unit": "ms"
           }
         ]
