@@ -59,7 +59,7 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
       </div>
       <div class="dr-titleblock__cell">
         <span class="dr-label">{t('hero.labelPeerDep')}</span>
-        <span class="dr-value">simple-git ^3</span>
+        <span class="dr-value">simple-git 3–4</span>
       </div>
       <div class="dr-titleblock__cell dr-titleblock__cell--scale">
         <span class="dr-label">{t('hero.labelAuthor')}</span>
@@ -394,10 +394,10 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
 
   .dr-label {
     font-family: var(--gs-mono);
-    font-size: 0.58rem;
+    font-size: 0.66rem;
     font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     color: var(--gs-graphite);
   }
 
@@ -448,6 +448,7 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
 
   .dr-headline {
     padding: 2.5rem 2rem 2.5rem 1.75rem;
+    min-width: 0;
     border-right: 1px solid var(--gs-rule);
     position: relative;
     display: flex;
@@ -477,10 +478,11 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
   .dr-display {
     font-family: var(--gs-display);
     font-variation-settings: 'opsz' 96, 'wdth' 88, 'wght' 700;
-    font-size: clamp(2.2rem, 4.8vw, 3.4rem);
-    line-height: 1.05;
+    /* !important: Starlight's markdown h2 rules otherwise win. */
+    font-size: clamp(2.4rem, 4.6vw, 4rem) !important;
+    line-height: 1.02 !important;
     letter-spacing: -0.04em;
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.25rem !important;
     margin-left: -0.04em; /* optical alignment — compensate for letter-spacing indent */
     color: var(--gs-ink);
   }
@@ -582,6 +584,7 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
     font-family: var(--gs-mono);
     font-size: 0.83rem;
     max-width: 100%;
+    min-width: 0;
   }
 
   .dr-install__prompt {
@@ -599,6 +602,7 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
     font-family: inherit;
     overflow-x: auto;
     white-space: nowrap;
+    min-width: 0;
   }
 
   .dr-install__copy {
@@ -783,15 +787,15 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
 
   .dr-spec__lbl {
     font-family: var(--gs-mono);
-    font-size: 0.62rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.13em;
     color: var(--gs-graphite);
   }
 
   @media (max-width: 800px) {
     .dr-drawing {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .dr-headline {
       border-right: 0;

@@ -196,6 +196,8 @@ export default defineConfig({
           items: [
             { label: 'Choosing a Scenario', slug: 'docs/guides/choosing-a-scenario' },
             { label: 'Test Runner Adapters', slug: 'docs/guides/jest-adapter' },
+            { label: 'Hermetic Git Config', slug: 'docs/guides/hermetic-setup' },
+            { label: 'Performance', slug: 'docs/guides/performance' },
             { label: 'Testing Recipes', slug: 'docs/guides/recipes' },
             { label: 'Mock Factories', slug: 'docs/guides/mock-factories' },
             { label: 'Custom Scenarios', slug: 'docs/guides/custom-scenarios' },

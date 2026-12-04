@@ -104,6 +104,9 @@ Every scenario produces byte-identical state every run. Tests built on top are d
   <Card title="Dual CJS / ESM" icon="setting">
     Ships both formats. Use `import` or `require` — both work. TypeScript-first with full type declarations. [Install →](/docs/installation)
   </Card>
+  <Card title="Fast, hermetic fixtures" icon="rocket">
+    A temp repo costs one git process; `bulkCommits` writes any number of commits through one `git fast-import`. `@gfargo/git-scenarios/setup` keeps your gpg signing and global config out of the run. [Performance →](/docs/guides/performance)
+  </Card>
 </CardGrid>
 
 <DiagramConflicts />
@@ -153,8 +156,8 @@ Originally extracted from [coco](https://github.com/gfargo/coco), an AI-powered 
 
 Now it stands alone — for anyone building git tools, IDE extensions, CLI utilities, linters, formatters, AI assistants, or any program that reads repo state.
 
-:::tip[Stable · v1.1.0]
-v1 is about trust: a typed error hierarchy (`GitScenariosError` and friends), precondition guards, byte-identical commit hashes across all 46 scenarios, and a 3-OS × 2-Node CI matrix plus a git-version compatibility job. v1.1 adds the `inspect` and `capture` CLI commands. Five test-runner adapters — Jest, Vitest, node:test, Mocha, AVA — share one consistent API. [Read the release notes →](/docs/changelog)
+:::tip[New in v1.6 · fast fixtures]
+`createTempGitRepo` drops from five git processes to one, and `bulkCommits` writes 25 commits in about 0.2 s instead of 5 s, with the same SHAs. Add `readOnly: true` to share one scenario across a `describe` block safely, and load `@gfargo/git-scenarios/setup` to make git hermetic. v1 still means trust: typed errors, precondition guards, byte-identical commit hashes across all 46 scenarios and a 3-OS × 2-Node CI matrix. [Read the release notes →](/docs/changelog)
 :::
 
 ## §07 · Notes
@@ -163,15 +166,15 @@ v1 is about trust: a typed error hierarchy (`GitScenariosError` and friends), pr
 
 <CardGrid>
   <Card title="Get started" icon="open-book">
-    [The quick-start guide →](/docs/quick-start)
+    Install, spin up your first scenario and assert against it in five minutes. [The quick-start guide →](/docs/quick-start)
   </Card>
   <Card title="Browse scenarios" icon="list-format">
-    [Filter & search the catalogue →](/docs/scenarios/browse)
+    All 46 states with their commit graphs, branches and contracts, filterable by kind and tag. [Filter & search the catalogue →](/docs/scenarios/browse)
+  </Card>
+  <Card title="Make tests fast" icon="rocket">
+    How many git processes each building block costs, and what to reach for when a suite slows down. [Performance guide →](/docs/guides/performance)
   </Card>
   <Card title="Architecture" icon="setting">
-    [How it's layered →](/docs/architecture)
-  </Card>
-  <Card title="Source" icon="github">
-    [GitHub →](https://github.com/gfargo/git-scenarios)
+    Atoms, scenarios, adapters and the CLI, and how each layer builds on the one below. [How it's layered →](/docs/architecture)
   </Card>
 </CardGrid>
