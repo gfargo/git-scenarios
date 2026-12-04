@@ -14,7 +14,7 @@
  */
 
 import {
-    addCommit,
+    bulkCommits,
     chain,
     defineScenario,
     shallowAt,
@@ -44,16 +44,18 @@ export const shallowCloneScenario = defineScenario({
     'only 3 commits are reachable from HEAD',
   ],
   setup: chain(
-    addCommit({ message: 'chore: initial scaffold', files: { 'README.md': '# Project\n' } }),
-    addCommit({ message: 'feat: add config', files: { 'src/config.ts': 'export const config = {}\n' } }),
-    addCommit({ message: 'feat: add utils', files: { 'src/utils.ts': 'export const utils = {}\n' } }),
-    addCommit({ message: 'feat: add models', files: { 'src/models.ts': 'export const models = {}\n' } }),
-    addCommit({ message: 'feat: add routes', files: { 'src/routes.ts': 'export const routes = {}\n' } }),
-    addCommit({ message: 'feat: add middleware', files: { 'src/middleware.ts': 'export const mw = {}\n' } }),
-    addCommit({ message: 'feat: add auth', files: { 'src/auth.ts': 'export const auth = {}\n' } }),
-    addCommit({ message: 'test: add test suite', files: { 'tests/index.test.ts': 'describe("app", () => {})\n' } }),
-    addCommit({ message: 'docs: update readme', files: { 'README.md': '# Project\n\nFull-featured app.\n' } }),
-    addCommit({ message: 'chore: release v1.0.0', files: { 'package.json': '{"version":"1.0.0"}\n' } }),
+    bulkCommits([
+      { message: 'chore: initial scaffold', files: { 'README.md': '# Project\n' } },
+      { message: 'feat: add config', files: { 'src/config.ts': 'export const config = {}\n' } },
+      { message: 'feat: add utils', files: { 'src/utils.ts': 'export const utils = {}\n' } },
+      { message: 'feat: add models', files: { 'src/models.ts': 'export const models = {}\n' } },
+      { message: 'feat: add routes', files: { 'src/routes.ts': 'export const routes = {}\n' } },
+      { message: 'feat: add middleware', files: { 'src/middleware.ts': 'export const mw = {}\n' } },
+      { message: 'feat: add auth', files: { 'src/auth.ts': 'export const auth = {}\n' } },
+      { message: 'test: add test suite', files: { 'tests/index.test.ts': 'describe("app", () => {})\n' } },
+      { message: 'docs: update readme', files: { 'README.md': '# Project\n\nFull-featured app.\n' } },
+      { message: 'chore: release v1.0.0', files: { 'package.json': '{"version":"1.0.0"}\n' } },
+    ]),
     // Make it shallow at depth 3 — only last 3 commits reachable
     shallowAt(3),
   ),

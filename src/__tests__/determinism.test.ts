@@ -38,8 +38,6 @@
  * - mid-revert-conflict
  * - merge-no-conflict
  * - chip-rendering-showcase
- * - shallow-clone
- * - large-repo
  * - stashed-changes
  * - stash-with-untracked
  * - partial-stage
@@ -52,6 +50,7 @@
  * - empty-repo (no commits — trivially deterministic)
  * - rich-history-graph (uses `daysAgo` for all commits)
  * - single-staged-file (single commit, fast enough to share timestamp)
+ * - large-repo, shallow-clone (commit clock; written with bulkCommits)
  */
 
 import { listRegistered } from '../registry'
@@ -84,8 +83,6 @@ const NON_DETERMINISTIC_SCENARIOS = new Set([
   'mid-revert-conflict',
   'merge-no-conflict',
   'chip-rendering-showcase',
-  'shallow-clone',
-  'large-repo',
   'stashed-changes',
   'stash-with-untracked',
   'single-staged-file',
