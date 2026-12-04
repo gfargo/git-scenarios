@@ -61,7 +61,7 @@
         "refs": "HEAD -> feat/widget-v2",
         "subject": "docs: document widget-v2 API and migration path",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:06:00Z"
+        "date": "2020-01-01T00:06:00+00:00"
       },
       {
         "hash": "7e06c32b61ab90d187cdb63e3a18b1ffa1ac9b6e",
@@ -72,7 +72,7 @@
         "refs": "",
         "subject": "test: cover widget-v2 happy path and edge cases",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:05:00Z"
+        "date": "2020-01-01T00:05:00+00:00"
       },
       {
         "hash": "4a4ba62014055bd99851661fa7c7f032f046f361",
@@ -83,7 +83,7 @@
         "refs": "",
         "subject": "feat: expose widget-v2 from public index",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:04:00Z"
+        "date": "2020-01-01T00:04:00+00:00"
       },
       {
         "hash": "7ef2a30563e4d0d50197d355f32a940f358d9776",
@@ -94,7 +94,7 @@
         "refs": "",
         "subject": "feat: add widget-v2 entry point and types",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "8f8c1d3fcc19b37e4e204ad0bdc7a19487f00c1c",
@@ -105,7 +105,7 @@
         "refs": "main",
         "subject": "test: add baseline widget tests",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "337797845ca856bde87fe41eac619c8129c19a8e",
@@ -116,7 +116,7 @@
         "refs": "",
         "subject": "feat: scaffold widget module",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "51d305ea771ce702e02d9fe93d7af69f43963786",
@@ -125,7 +125,7 @@
         "refs": "",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -164,7 +164,7 @@
         "refs": "HEAD -> feat/x",
         "subject": "feat: add feature module",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "26c2b1edb232a538ee12c33944346e53448a2fb5",
@@ -173,7 +173,7 @@
         "refs": "main",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -219,7 +219,7 @@
         "refs": "HEAD -> feat/dashboard",
         "subject": "feat: add dashboard export-to-csv action",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:09:00Z"
+        "date": "2020-01-01T00:09:00+00:00"
       },
       {
         "hash": "8dc878e63e3630eca87f575b5886d317c73f9437",
@@ -230,7 +230,7 @@
         "refs": "",
         "subject": "chore: bump dev dependencies",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:08:00Z"
+        "date": "2020-01-01T00:08:00+00:00"
       },
       {
         "hash": "e65142a06d608c7cc3a746b617c7efaf43d09681",
@@ -241,7 +241,7 @@
         "refs": "",
         "subject": "docs: document dashboard configuration",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:07:00Z"
+        "date": "2020-01-01T00:07:00+00:00"
       },
       {
         "hash": "a1f5fd4edaa8acf390dfbc553699ec1290559d6e",
@@ -252,7 +252,7 @@
         "refs": "",
         "subject": "refactor: extract dashboard data-fetch into hook",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:06:00Z"
+        "date": "2020-01-01T00:06:00+00:00"
       },
       {
         "hash": "d1545d76800ad58bae0aad550984c355cf1801ee",
@@ -263,7 +263,7 @@
         "refs": "",
         "subject": "fix: dashboard refresh interval respects user setting",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:05:00Z"
+        "date": "2020-01-01T00:05:00+00:00"
       },
       {
         "hash": "0448e2b791eac3203dd49888b3a8f4c7df6752bd",
@@ -274,7 +274,7 @@
         "refs": "",
         "subject": "test: cover dashboard reducer",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:04:00Z"
+        "date": "2020-01-01T00:04:00+00:00"
       },
       {
         "hash": "60ff18b8c8edbd7ccbd124ad1094f78efd6e3d84",
@@ -285,7 +285,7 @@
         "refs": "",
         "subject": "feat: wire dashboard to data source",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "a6e44d1edb4411b8554d6ed8c2755d8484540812",
@@ -296,7 +296,7 @@
         "refs": "",
         "subject": "feat: add dashboard layout",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "5c57eab768ae7a37a68f54e777244e9439c9a865",
@@ -307,7 +307,7 @@
         "refs": "main",
         "subject": "chore: baseline app shell",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "36b092a68754fb8ac897a40d66c8f467b85a6559",
@@ -316,7 +316,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -353,7 +353,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: add feature module",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "26c2b1edb232a538ee12c33944346e53448a2fb5",
@@ -362,7 +362,7 @@
         "refs": "",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -399,7 +399,7 @@
         "refs": "HEAD -> gh-pages",
         "subject": "docs: scaffold gh-pages site",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "d0a705b5e71dbbd1471b581262110e94bb4eb14d",
@@ -410,7 +410,7 @@
         "refs": "main",
         "subject": "feat: add module",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "3e7cbf7715d2b0c1bf05e7b000fe24292c91ecfd",
@@ -419,7 +419,7 @@
         "refs": "",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -460,7 +460,7 @@
         "refs": "HEAD -> main, origin/main",
         "subject": "feat: two",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "c9e8aeaf0260c09fd11d8c5aa60e46606fb83418",
@@ -471,7 +471,7 @@
         "refs": "",
         "subject": "feat: one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -480,7 +480,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -523,7 +523,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: ahead three",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:05:00Z"
+        "date": "2020-01-01T00:05:00+00:00"
       },
       {
         "hash": "afb7f7169e7ffabfa505768ec96685524ef0c5c1",
@@ -534,7 +534,7 @@
         "refs": "",
         "subject": "feat: ahead two",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:04:00Z"
+        "date": "2020-01-01T00:04:00+00:00"
       },
       {
         "hash": "a2b606681186d94d9d613bda7602d58c4aa11bf4",
@@ -545,7 +545,7 @@
         "refs": "",
         "subject": "feat: ahead one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "0d8eaf9df298b48c7506a44afe6d7c114e05ff7e",
@@ -556,7 +556,7 @@
         "refs": "origin/main",
         "subject": "feat: baseline two",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "f2690692fe96f66898c8f04cc16b18e98bd9ca5f",
@@ -567,7 +567,7 @@
         "refs": "",
         "subject": "feat: baseline one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -576,7 +576,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -619,7 +619,7 @@
         "refs": "origin/main",
         "subject": "upstream feat three",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "0890736b2e64e9b24eecba56e40d12a30133d0e7",
@@ -630,7 +630,7 @@
         "refs": "",
         "subject": "upstream feat two",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "4fe142e1ddda15da1bdf2df4b0b52f287ff395c1",
@@ -641,7 +641,7 @@
         "refs": "",
         "subject": "upstream feat one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "e657666dd93064ea57ef6577c179b5889a02a805",
@@ -652,7 +652,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: shared baseline",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -661,7 +661,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -705,7 +705,7 @@
         "refs": "HEAD -> main",
         "subject": "local N",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "3d6bc88d89792840c0eee4010c2ce9665b2c140f",
@@ -716,7 +716,7 @@
         "refs": "",
         "subject": "local M",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "6b28d74199cb1e82ead9189176f83fbd7fe59063",
@@ -727,7 +727,7 @@
         "refs": "origin/main",
         "subject": "upstream Y",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "2b2b35691370326e020d9d09a26528381b57f81a",
@@ -738,7 +738,7 @@
         "refs": "",
         "subject": "upstream X",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "e657666dd93064ea57ef6577c179b5889a02a805",
@@ -749,7 +749,7 @@
         "refs": "",
         "subject": "feat: shared baseline",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -758,7 +758,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -820,7 +820,7 @@
         "refs": "local-only",
         "subject": "wip: local-only experiment",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:08:00Z"
+        "date": "2020-01-01T00:08:00+00:00"
       },
       {
         "hash": "a0d340ec0d8c4b2c6a7b56007b01fae74d396a8c",
@@ -831,7 +831,7 @@
         "refs": "feat/diverged",
         "subject": "local: diverged 2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:07:00Z"
+        "date": "2020-01-01T00:07:00+00:00"
       },
       {
         "hash": "a3e16ed021073ba2ad5abc7929285a70c632dab0",
@@ -842,7 +842,7 @@
         "refs": "",
         "subject": "local: diverged 1",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:06:00Z"
+        "date": "2020-01-01T00:06:00+00:00"
       },
       {
         "hash": "9899a934739179d8436bfaf6516ad24d648e07ae",
@@ -853,7 +853,7 @@
         "refs": "feat/ahead-only",
         "subject": "feat: ahead three",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:05:00Z"
+        "date": "2020-01-01T00:05:00+00:00"
       },
       {
         "hash": "1fb5f8ecbbc93ce5a532cb70af2d0e57aa76a2c8",
@@ -864,7 +864,7 @@
         "refs": "",
         "subject": "feat: ahead two",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:04:00Z"
+        "date": "2020-01-01T00:04:00+00:00"
       },
       {
         "hash": "c7736d0d988bc4ef72692dcc5b5d256650e68cea",
@@ -875,7 +875,7 @@
         "refs": "origin/main",
         "subject": "upstream: main 2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "9f3f5cc6408f46abd422da6d84eebd02f19b03ee",
@@ -886,7 +886,7 @@
         "refs": "",
         "subject": "feat: ahead one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "e334429d84affb19c0896a6200b291eba4261799",
@@ -897,7 +897,7 @@
         "refs": "origin/feat/synced, feat/synced",
         "subject": "feat: synced-branch work",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "867156f2dbd608ee1b556a66568aa57cdce6976f",
@@ -908,7 +908,7 @@
         "refs": "",
         "subject": "upstream: main 1",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "bd9cfd50f594062c0dee2718e831e1b536991e57",
@@ -919,7 +919,7 @@
         "refs": "origin/feat/diverged",
         "subject": "upstream: diverged 2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "6a8b3926f6e073aa19dd02220bcb962057954aae",
@@ -930,7 +930,7 @@
         "refs": "",
         "subject": "upstream: diverged 1",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "7443f6e4644e494eb536e4a6d126a33af2b4666b",
@@ -941,7 +941,7 @@
         "refs": "HEAD -> main, origin/feat/ahead-only",
         "subject": "feat: shared baseline module",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "3657d811c244c685eaf1f6d01411873a76d8d938",
@@ -950,7 +950,7 @@
         "refs": "",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -995,7 +995,7 @@
         "refs": "HEAD -> feat/fork-work",
         "subject": "feat: fork work two",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:04:00Z"
+        "date": "2020-01-01T00:04:00+00:00"
       },
       {
         "hash": "6ba3e46afc27d406155483c193e91fad7e344800",
@@ -1006,7 +1006,7 @@
         "refs": "",
         "subject": "feat: fork work one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "59f2ca6b138b24240b6fa7273e975d4658ff89b3",
@@ -1017,7 +1017,7 @@
         "refs": "origin/feat/fork-work",
         "subject": "feat: scaffold fork work",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "a0dbf3bf0e4055dbcd1c89cee6384f21547c1479",
@@ -1028,7 +1028,7 @@
         "refs": "upstream/main, main",
         "subject": "feat: baseline",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "5eb70f18f8d739e534311933bf0e58772f0da5f1",
@@ -1037,7 +1037,107 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
+      }
+    ]
+  },
+  {
+    "name": "multi-remote-fetch-conflict",
+    "summary": "two remotes with diverged main branches — origin/main and upstream/main conflict",
+    "description": "A repo cloned from `origin` where `upstream` (the source project)\nhas also advanced. Both `origin/main` and `upstream/main` have\ncommits not present in the other, creating a divergence that tools\nneed to surface and help the user resolve.\n\nThis differs from `multi-remote-with-tracking` (which is a clean\nfork workflow) by introducing actual remote-to-remote divergence\nthat requires the user to decide which remote is authoritative.\n\nUseful for testing:\n  - per-remote divergence indicators in branch views\n  - \"fetch all remotes\" + merge/rebase decision flows\n  - remote comparison / diff views\n  - pull strategy selection (rebase vs merge vs fast-forward)",
+    "kind": "branch",
+    "tags": [
+      "multi-remote",
+      "diverged",
+      "fetch",
+      "remote"
+    ],
+    "contracts": [
+      "main is checked out",
+      "main has 3 commits",
+      "origin and upstream remotes are configured",
+      "main tracks origin/main",
+      "main is 2 commits behind origin/main",
+      "upstream/main is 1 commit ahead of local main",
+      "origin/main and upstream/main have diverged (different tips)",
+      "worktree is clean"
+    ],
+    "graph": [
+      "* 3d57787 (upstream/main) fix(upstream): patch security vulnerability",
+      "| * 674669c (origin/main) feat(origin): add analytics",
+      "| * f1eac90 feat(origin): add dashboard module",
+      "|/  ",
+      "* 2c6e322 (HEAD -> main) feat: add helpers",
+      "* 655d8f2 feat: add core module",
+      "* 7a82dfe chore: initial scaffold"
+    ],
+    "branches": [
+      "main"
+    ],
+    "commits": [
+      {
+        "hash": "3d57787f48e92ac0c19ebed3d01d99a540acc83c",
+        "short": "3d57787",
+        "parents": [
+          "2c6e322a91f6a367a7d14b8c645e5c593babff3a"
+        ],
+        "refs": "upstream/main",
+        "subject": "fix(upstream): patch security vulnerability",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:02:00+00:00"
+      },
+      {
+        "hash": "674669cd1ba1bf5bd06294bf390285922a2af0b4",
+        "short": "674669c",
+        "parents": [
+          "f1eac9020be3a712a179841e1c336d29291b65f0"
+        ],
+        "refs": "origin/main",
+        "subject": "feat(origin): add analytics",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:01:00+00:00"
+      },
+      {
+        "hash": "f1eac9020be3a712a179841e1c336d29291b65f0",
+        "short": "f1eac90",
+        "parents": [
+          "2c6e322a91f6a367a7d14b8c645e5c593babff3a"
+        ],
+        "refs": "",
+        "subject": "feat(origin): add dashboard module",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:00:00+00:00"
+      },
+      {
+        "hash": "2c6e322a91f6a367a7d14b8c645e5c593babff3a",
+        "short": "2c6e322",
+        "parents": [
+          "655d8f2dda5124896693ab18a4b29a351da8ca47"
+        ],
+        "refs": "HEAD -> main",
+        "subject": "feat: add helpers",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:02:00+00:00"
+      },
+      {
+        "hash": "655d8f2dda5124896693ab18a4b29a351da8ca47",
+        "short": "655d8f2",
+        "parents": [
+          "7a82dfe186608a5462ed84611430d58db9e0b8c9"
+        ],
+        "refs": "",
+        "subject": "feat: add core module",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:01:00+00:00"
+      },
+      {
+        "hash": "7a82dfe186608a5462ed84611430d58db9e0b8c9",
+        "short": "7a82dfe",
+        "parents": [],
+        "refs": "",
+        "subject": "chore: initial scaffold",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1077,7 +1177,7 @@
         "refs": "main",
         "subject": "feat: three",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "3c9536f4a38c5ba594900897dadc9c95779cfd92",
@@ -1088,7 +1188,7 @@
         "refs": "",
         "subject": "feat: two",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "1ab1c9c1283ce4bf855b9d09328e40941b849169",
@@ -1099,7 +1199,7 @@
         "refs": "HEAD",
         "subject": "feat: one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -1108,7 +1208,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1147,7 +1247,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: two",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "1ab1c9c1283ce4bf855b9d09328e40941b849169",
@@ -1158,7 +1258,7 @@
         "refs": "",
         "subject": "feat: one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -1167,7 +1267,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1204,7 +1304,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: keep this",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -1213,7 +1313,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1250,7 +1350,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: one",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -1259,7 +1359,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1314,7 +1414,7 @@
         "refs": "main",
         "subject": "feat: step 19",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:19:00Z"
+        "date": "2020-01-01T00:19:00+00:00"
       },
       {
         "hash": "776dd30708576c4ad3fdfd37e3c1bfda1a429d69",
@@ -1325,7 +1425,7 @@
         "refs": "",
         "subject": "feat: step 18",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:18:00Z"
+        "date": "2020-01-01T00:18:00+00:00"
       },
       {
         "hash": "a99fde75263806a76008be56f11e230859a08ba4",
@@ -1336,7 +1436,7 @@
         "refs": "",
         "subject": "feat: step 17",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:17:00Z"
+        "date": "2020-01-01T00:17:00+00:00"
       },
       {
         "hash": "8bd95f67cd818a0d6df20a20e688764d2faf0aca",
@@ -1347,7 +1447,7 @@
         "refs": "",
         "subject": "feat: step 16",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:16:00Z"
+        "date": "2020-01-01T00:16:00+00:00"
       },
       {
         "hash": "0355588eca37b75594f49e38265387a63342fca7",
@@ -1358,7 +1458,7 @@
         "refs": "",
         "subject": "feat: step 15",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:15:00Z"
+        "date": "2020-01-01T00:15:00+00:00"
       },
       {
         "hash": "9158a8dd69c5adfc7f4fbddfe0bd1dacf4169f88",
@@ -1369,7 +1469,7 @@
         "refs": "",
         "subject": "feat: step 14",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:14:00Z"
+        "date": "2020-01-01T00:14:00+00:00"
       },
       {
         "hash": "4f6883e6464cde1facd78d8d5164f3d7ac598d78",
@@ -1380,7 +1480,7 @@
         "refs": "",
         "subject": "feat: step 13",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:13:00Z"
+        "date": "2020-01-01T00:13:00+00:00"
       },
       {
         "hash": "a47e02bbc605bcc56d84e3c5b5b5c53628f176f1",
@@ -1391,7 +1491,7 @@
         "refs": "",
         "subject": "feat: step 12",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:12:00Z"
+        "date": "2020-01-01T00:12:00+00:00"
       },
       {
         "hash": "254b819e13057297d2188e780133379d7ed287e1",
@@ -1402,7 +1502,7 @@
         "refs": "",
         "subject": "feat: step 11",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:11:00Z"
+        "date": "2020-01-01T00:11:00+00:00"
       },
       {
         "hash": "5bc0d0506eb4c84b3a392111abd43b85558e427a",
@@ -1413,7 +1513,7 @@
         "refs": "",
         "subject": "feat: step 10",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:10:00Z"
+        "date": "2020-01-01T00:10:00+00:00"
       },
       {
         "hash": "7f298e075f9d4ba1afb81e8ee23c0f4e28b22ffc",
@@ -1424,7 +1524,7 @@
         "refs": "HEAD",
         "subject": "feat: step 9",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:09:00Z"
+        "date": "2020-01-01T00:09:00+00:00"
       },
       {
         "hash": "b3adf88eab5f1a2b816c07fe9aeac1cfb138d0e6",
@@ -1435,7 +1535,7 @@
         "refs": "",
         "subject": "feat: step 8",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:08:00Z"
+        "date": "2020-01-01T00:08:00+00:00"
       },
       {
         "hash": "feb4808c271c016ba74f571b3e8814ead7c3ac3c",
@@ -1446,7 +1546,7 @@
         "refs": "",
         "subject": "feat: step 7",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:07:00Z"
+        "date": "2020-01-01T00:07:00+00:00"
       },
       {
         "hash": "6bdf65e4e3978e503883fa36877c29d394caa85b",
@@ -1457,7 +1557,7 @@
         "refs": "",
         "subject": "feat: step 6",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:06:00Z"
+        "date": "2020-01-01T00:06:00+00:00"
       },
       {
         "hash": "533991da8b2beff4cecbb1ecf1a38ab7f0c5b9c0",
@@ -1468,7 +1568,7 @@
         "refs": "",
         "subject": "feat: step 5",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:05:00Z"
+        "date": "2020-01-01T00:05:00+00:00"
       },
       {
         "hash": "7f97f0cd584e4227366158c579509c55f83247b1",
@@ -1479,7 +1579,7 @@
         "refs": "",
         "subject": "feat: step 4",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:04:00Z"
+        "date": "2020-01-01T00:04:00+00:00"
       },
       {
         "hash": "e368ff3ec21a39b0eabc5cb0498b517a00bf8a66",
@@ -1490,7 +1590,7 @@
         "refs": "",
         "subject": "feat: step 3",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "de6b63bec4e508f522ac073eeef308fb85a9dffd",
@@ -1501,7 +1601,7 @@
         "refs": "",
         "subject": "feat: step 2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "92f90a25dc17d78ce9d7045957e11528ab773d27",
@@ -1512,7 +1612,7 @@
         "refs": "",
         "subject": "feat: step 1",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "06a10b743a7af6a10953ba916724b8f78aa97de7",
@@ -1521,7 +1621,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1561,7 +1661,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: rename widget on main",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "4be74e362b8480b2d4ad683d74927c89df6e97fb",
@@ -1572,7 +1672,7 @@
         "refs": "feat/x",
         "subject": "feat: rename widget on feat/x",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "43bb961797b7e78b55bbca746e33c0d99a93cda6",
@@ -1583,7 +1683,7 @@
         "refs": "",
         "subject": "feat: baseline widget",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "f1f17934f033b1df75056fb86c4f9d040160c8b7",
@@ -1592,7 +1692,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1633,7 +1733,7 @@
         "refs": "HEAD, main",
         "subject": "feat: switch to production env",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "fb0615bf82090150a85f9e96c663619c2a922d93",
@@ -1644,7 +1744,7 @@
         "refs": "feat/refactor",
         "subject": "refactor: use staging env",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "2de6c56524d7ec72a32c8b4b3537de8da3489d9d",
@@ -1655,7 +1755,7 @@
         "refs": "",
         "subject": "feat: baseline config",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "8b3fa173b957bb481a24f99e67cca714e9c40e9a",
@@ -1664,7 +1764,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1704,7 +1804,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: use UTC string for dates",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "04126d9fffdb44289236e8c3d4be92a147fde536",
@@ -1715,7 +1815,7 @@
         "refs": "feat/hotfix",
         "subject": "fix: use locale string for dates",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "ebd06d33c972a1863c8b63f7d406f381be7978fd",
@@ -1726,7 +1826,7 @@
         "refs": "",
         "subject": "feat: baseline utils",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "1e9b280e623c56b8ef2556d1e3bd36dd74c93385",
@@ -1735,7 +1835,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1772,7 +1872,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: add role field and deleteUser method",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "16aeb7fd2f6c751acdcc99c9bb6da3b21ea2761f",
@@ -1783,7 +1883,7 @@
         "refs": "",
         "subject": "feat: add email field and listUsers method",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "44eebf1b48ea2f0e2072f3cbe3c1dc6b896f6850",
@@ -1792,7 +1892,7 @@
         "refs": "",
         "subject": "feat: add user service",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1835,7 +1935,7 @@
         "refs": "HEAD -> main",
         "subject": "refactor: rename orig.txt to main-name.txt",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "78644df5e38193db5987cd45aaec729fc6a3973f",
@@ -1846,7 +1946,7 @@
         "refs": "feat/x",
         "subject": "refactor: rename orig.txt to feat-name.txt",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "740a739afb2765ad6a77b714551812a4fb2c8a4f",
@@ -1857,7 +1957,7 @@
         "refs": "",
         "subject": "chore: add shared file",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "f4ee0a95f2ebbabe7158248b6083cf26d2d9443b",
@@ -1866,7 +1966,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1908,7 +2008,7 @@
         "refs": "feat/x",
         "subject": "feat: update component to v2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "da99c48232fb4c2bbe5a5ea0b757f5cf6f6d34cc",
@@ -1919,7 +2019,7 @@
         "refs": "HEAD -> main",
         "subject": "refactor: remove component",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "6626e4211d6b02c1727ae4e466af256b8225498e",
@@ -1930,7 +2030,7 @@
         "refs": "",
         "subject": "feat: add component",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "f4ee0a95f2ebbabe7158248b6083cf26d2d9443b",
@@ -1939,7 +2039,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -1980,7 +2080,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: add config for production",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "d9e1e2e30b6b85d53af15cb97e4aec0c65aaa5ca",
@@ -1991,7 +2091,7 @@
         "refs": "feat/x",
         "subject": "feat: add config for development",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "f4ee0a95f2ebbabe7158248b6083cf26d2d9443b",
@@ -2000,7 +2100,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -2040,7 +2140,7 @@
         "refs": "main",
         "subject": "feat: add module c",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "895b0266e2965c240f9e8d278c7a9e3c068c97c7",
@@ -2051,7 +2151,7 @@
         "refs": "",
         "subject": "feat: add module b",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "8c990003c76c0c305047320f6cd7d9331fea5a63",
@@ -2062,7 +2162,7 @@
         "refs": "HEAD",
         "subject": "feat: add module a",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "f4ee0a95f2ebbabe7158248b6083cf26d2d9443b",
@@ -2071,7 +2171,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -2115,7 +2215,7 @@
         "refs": "HEAD -> main",
         "subject": "Merge branch feat/x",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "ad8c9b143078fa2144970ce9a748a30e5ece2497",
@@ -2126,7 +2226,7 @@
         "refs": "feat/x",
         "subject": "feat: add x",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "d37e34b82f846630d850aa3eb8f3fdb2bb1cf235",
@@ -2137,7 +2237,7 @@
         "refs": "",
         "subject": "feat: baseline a",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -2146,7 +2246,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -2170,34 +2270,34 @@
       "commit messages cover feat / fix / chore / docs / refactor / test / perf / revert and a breaking-change `!:`"
     ],
     "graph": [
-      "* 9109b4b (HEAD -> main) feat(search): trigram-based subject filter",
-      "* 25ced15 revert: temporary rollback of v1-shim removal",
-      "* 7f089dd chore: tidy imports",
-      "* 069596f fix!: drop deprecated v1 endpoints",
-      "| * 8fba97e (feat/wip) chore(search): prototype lookup cache",
-      "| * e8cee63 feat(search): experimental trigram backend",
+      "* eb792db (HEAD -> main) feat(search): trigram-based subject filter",
+      "* 44255be revert: temporary rollback of v1-shim removal",
+      "* 5fa2c72 chore: tidy imports",
+      "* fbe8686 fix!: drop deprecated v1 endpoints",
+      "| * cbf35cc (feat/wip) chore(search): prototype lookup cache",
+      "| * e42f2f1 feat(search): experimental trigram backend",
       "|/  ",
-      "* 3e8e574 perf(db): index user_id on sessions",
-      "* b8a15ab fix(db): retry on transient timeout",
-      "* 86bab4d perf(api): cache compiled route matcher",
-      "*   7a4ec73 Merge branch 'feat/payments'",
+      "* 79ab580 perf(db): index user_id on sessions",
+      "* 7835e49 fix(db): retry on transient timeout",
+      "* a472cb3 perf(api): cache compiled route matcher",
+      "*   3a73151 Merge branch 'feat/payments'",
       "|\\  ",
-      "| * d8ef61a (feat/payments) test: cover stripe checkout flow",
-      "| * 2d6e7f2 fix(payments): handle 3D-secure redirect",
-      "| * f79b8c7 feat(payments): stripe checkout adapter",
+      "| * 5398dec (feat/payments) test: cover stripe checkout flow",
+      "| * 3b946a3 fix(payments): handle 3D-secure redirect",
+      "| * 996a1e1 feat(payments): stripe checkout adapter",
       "|/  ",
-      "* 0e4d041 docs: contributor guide",
-      "* 12d70a4 chore(deps): bump simple-git to 4.x",
-      "* c36d837 fix(api): route precedence for catch-all",
-      "* 1b20d70 refactor(api): centralise error shapes",
-      "*   93086cc Merge branch 'feat/auth'",
+      "* ab8cc75 docs: contributor guide",
+      "* cd71e4e chore(deps): bump simple-git to 4.x",
+      "* 2ef3d56 fix(api): route precedence for catch-all",
+      "* a103e30 refactor(api): centralise error shapes",
+      "*   7a451bd Merge branch 'feat/auth'",
       "|\\  ",
-      "| * 8e0a6d9 (feat/auth) test: cover session edge cases",
-      "| * cb2679f feat(auth): session middleware",
+      "| * b1a0658 (feat/auth) test: cover session edge cases",
+      "| * ab08495 feat(auth): session middleware",
       "|/  ",
-      "* c0321ac docs: project README and contributor guide",
-      "* d079bc9 feat(api): public router skeleton",
-      "* 80328cd Initial scaffold"
+      "* 4e69b2d docs: project README and contributor guide",
+      "* 46b2602 feat(api): public router skeleton",
+      "* 4ee3e01 Initial scaffold"
     ],
     "branches": [
       "feat/auth",
@@ -2207,257 +2307,257 @@
     ],
     "commits": [
       {
-        "hash": "9109b4b3cf4aa1b3120093c17ab29d71309e9ee2",
-        "short": "9109b4b",
+        "hash": "eb792db0001fa1966057c26ba1b7315e6e3fedf4",
+        "short": "eb792db",
         "parents": [
-          "25ced1519061a62ea4e5d22a8ec39a2f6c1a7f37"
+          "44255be4bd6e6ae0c2a1c3c298d07f7288320b33"
         ],
         "refs": "HEAD -> main",
         "subject": "feat(search): trigram-based subject filter",
         "author": "Git Scenarios Test",
-        "date": "2026-07-05T12:00:00Z"
+        "date": "2026-12-04T12:00:00+00:00"
       },
       {
-        "hash": "25ced1519061a62ea4e5d22a8ec39a2f6c1a7f37",
-        "short": "25ced15",
+        "hash": "44255be4bd6e6ae0c2a1c3c298d07f7288320b33",
+        "short": "44255be",
         "parents": [
-          "7f089ddd297fbeef105dc18077b16bac369eb542"
+          "5fa2c728f2db0afebd74ad7882d609ac55370f64"
         ],
         "refs": "",
         "subject": "revert: temporary rollback of v1-shim removal",
         "author": "Git Scenarios Test",
-        "date": "2026-07-05T12:00:00Z"
+        "date": "2026-12-04T12:00:00+00:00"
       },
       {
-        "hash": "7f089ddd297fbeef105dc18077b16bac369eb542",
-        "short": "7f089dd",
+        "hash": "5fa2c728f2db0afebd74ad7882d609ac55370f64",
+        "short": "5fa2c72",
         "parents": [
-          "069596f2e1d42e0eccc68a2da320d3a6dca61e27"
+          "fbe86869e4c09b7ccc1bf0c16e5c5238f42d7116"
         ],
         "refs": "",
         "subject": "chore: tidy imports",
         "author": "Git Scenarios Test",
-        "date": "2026-07-05T12:00:00Z"
+        "date": "2026-12-04T12:00:00+00:00"
       },
       {
-        "hash": "069596f2e1d42e0eccc68a2da320d3a6dca61e27",
-        "short": "069596f",
+        "hash": "fbe86869e4c09b7ccc1bf0c16e5c5238f42d7116",
+        "short": "fbe8686",
         "parents": [
-          "3e8e57460cf56383d2d8c6ed9074da7dcafb7f48"
+          "79ab580ae8444eb25fbcf05c1efcdcaf9789c20f"
         ],
         "refs": "",
         "subject": "fix!: drop deprecated v1 endpoints",
         "author": "Git Scenarios Test",
-        "date": "2026-07-04T12:00:00Z"
+        "date": "2026-12-03T12:00:00+00:00"
       },
       {
-        "hash": "8fba97e1e0c26bcd37c776e6e47b91066432cd58",
-        "short": "8fba97e",
+        "hash": "cbf35cc65dcfb68929eb43c3ca78cf8d75f9a9d9",
+        "short": "cbf35cc",
         "parents": [
-          "e8cee635f3898ac31a9ee7be935d65b0a3ca0dd7"
+          "e42f2f15fcdf31baa3907611f7378f9149057238"
         ],
         "refs": "feat/wip",
         "subject": "chore(search): prototype lookup cache",
         "author": "Git Scenarios Test",
-        "date": "2026-07-03T12:00:00Z"
+        "date": "2026-12-02T12:00:00+00:00"
       },
       {
-        "hash": "e8cee635f3898ac31a9ee7be935d65b0a3ca0dd7",
-        "short": "e8cee63",
+        "hash": "e42f2f15fcdf31baa3907611f7378f9149057238",
+        "short": "e42f2f1",
         "parents": [
-          "3e8e57460cf56383d2d8c6ed9074da7dcafb7f48"
+          "79ab580ae8444eb25fbcf05c1efcdcaf9789c20f"
         ],
         "refs": "",
         "subject": "feat(search): experimental trigram backend",
         "author": "Git Scenarios Test",
-        "date": "2026-07-02T12:00:00Z"
+        "date": "2026-12-01T12:00:00+00:00"
       },
       {
-        "hash": "3e8e57460cf56383d2d8c6ed9074da7dcafb7f48",
-        "short": "3e8e574",
+        "hash": "79ab580ae8444eb25fbcf05c1efcdcaf9789c20f",
+        "short": "79ab580",
         "parents": [
-          "b8a15ab983643709f19788afb85cf31e2e35c2ff"
+          "7835e491b49186e35ee412ec07f830e1ca226fc4"
         ],
         "refs": "",
         "subject": "perf(db): index user_id on sessions",
         "author": "Git Scenarios Test",
-        "date": "2026-07-01T12:00:00Z"
+        "date": "2026-11-30T12:00:00+00:00"
       },
       {
-        "hash": "b8a15ab983643709f19788afb85cf31e2e35c2ff",
-        "short": "b8a15ab",
+        "hash": "7835e491b49186e35ee412ec07f830e1ca226fc4",
+        "short": "7835e49",
         "parents": [
-          "86bab4d80cbe5b53f7fe3d6a3529a72b123e2e11"
+          "a472cb392fab5e088f0c61f0cca852e4f5b1195e"
         ],
         "refs": "",
         "subject": "fix(db): retry on transient timeout",
         "author": "Git Scenarios Test",
-        "date": "2026-06-30T12:00:00Z"
+        "date": "2026-11-29T12:00:00+00:00"
       },
       {
-        "hash": "86bab4d80cbe5b53f7fe3d6a3529a72b123e2e11",
-        "short": "86bab4d",
+        "hash": "a472cb392fab5e088f0c61f0cca852e4f5b1195e",
+        "short": "a472cb3",
         "parents": [
-          "7a4ec73f775467e1ab8ca529f5857684e691cda6"
+          "3a731510f7f463367409a1fe6179456ee2688335"
         ],
         "refs": "",
         "subject": "perf(api): cache compiled route matcher",
         "author": "Git Scenarios Test",
-        "date": "2026-06-29T12:00:00Z"
+        "date": "2026-11-28T12:00:00+00:00"
       },
       {
-        "hash": "7a4ec73f775467e1ab8ca529f5857684e691cda6",
-        "short": "7a4ec73",
+        "hash": "3a731510f7f463367409a1fe6179456ee2688335",
+        "short": "3a73151",
         "parents": [
-          "0e4d041c19251f9eaca786430fe2a552db82eb88",
-          "d8ef61a07a18be52f91a8f3c74f35725432fed31"
+          "ab8cc7583ec99037e7267d3cbbaab7622d11cda2",
+          "5398dec9df86d545a392de7a0fc2a3af96619d33"
         ],
         "refs": "",
         "subject": "Merge branch 'feat/payments'",
         "author": "Git Scenarios Test",
-        "date": "2026-06-28T12:00:00Z"
+        "date": "2026-11-27T12:00:00+00:00"
       },
       {
-        "hash": "d8ef61a07a18be52f91a8f3c74f35725432fed31",
-        "short": "d8ef61a",
+        "hash": "5398dec9df86d545a392de7a0fc2a3af96619d33",
+        "short": "5398dec",
         "parents": [
-          "2d6e7f2349a6ef0f6494dee21fceb405b57f0af1"
+          "3b946a399f082b29d2c22d1072997c3d57f628b5"
         ],
         "refs": "feat/payments",
         "subject": "test: cover stripe checkout flow",
         "author": "Git Scenarios Test",
-        "date": "2026-06-26T12:00:00Z"
+        "date": "2026-11-25T12:00:00+00:00"
       },
       {
-        "hash": "2d6e7f2349a6ef0f6494dee21fceb405b57f0af1",
-        "short": "2d6e7f2",
+        "hash": "3b946a399f082b29d2c22d1072997c3d57f628b5",
+        "short": "3b946a3",
         "parents": [
-          "f79b8c75433544b240417aaec5e76e06dad1f806"
+          "996a1e1267ce2ad44df5ce144cca8b153c65d1ac"
         ],
         "refs": "",
         "subject": "fix(payments): handle 3D-secure redirect",
         "author": "Git Scenarios Test",
-        "date": "2026-06-25T12:00:00Z"
+        "date": "2026-11-24T12:00:00+00:00"
       },
       {
-        "hash": "f79b8c75433544b240417aaec5e76e06dad1f806",
-        "short": "f79b8c7",
+        "hash": "996a1e1267ce2ad44df5ce144cca8b153c65d1ac",
+        "short": "996a1e1",
         "parents": [
-          "0e4d041c19251f9eaca786430fe2a552db82eb88"
+          "ab8cc7583ec99037e7267d3cbbaab7622d11cda2"
         ],
         "refs": "",
         "subject": "feat(payments): stripe checkout adapter",
         "author": "Git Scenarios Test",
-        "date": "2026-06-24T12:00:00Z"
+        "date": "2026-11-23T12:00:00+00:00"
       },
       {
-        "hash": "0e4d041c19251f9eaca786430fe2a552db82eb88",
-        "short": "0e4d041",
+        "hash": "ab8cc7583ec99037e7267d3cbbaab7622d11cda2",
+        "short": "ab8cc75",
         "parents": [
-          "12d70a4f67141413d7b46d1b7233eb4865c969ed"
+          "cd71e4ee3744caa6597627f748c7be1aedb4b5c9"
         ],
         "refs": "",
         "subject": "docs: contributor guide",
         "author": "Git Scenarios Test",
-        "date": "2026-06-23T12:00:00Z"
+        "date": "2026-11-22T12:00:00+00:00"
       },
       {
-        "hash": "12d70a4f67141413d7b46d1b7233eb4865c969ed",
-        "short": "12d70a4",
+        "hash": "cd71e4ee3744caa6597627f748c7be1aedb4b5c9",
+        "short": "cd71e4e",
         "parents": [
-          "c36d8379bd7fb549522592e3fbbb4fcf30f16546"
+          "2ef3d5645ed2c375feebf218cfddfc99bc39012e"
         ],
         "refs": "",
         "subject": "chore(deps): bump simple-git to 4.x",
         "author": "Git Scenarios Test",
-        "date": "2026-06-22T12:00:00Z"
+        "date": "2026-11-21T12:00:00+00:00"
       },
       {
-        "hash": "c36d8379bd7fb549522592e3fbbb4fcf30f16546",
-        "short": "c36d837",
+        "hash": "2ef3d5645ed2c375feebf218cfddfc99bc39012e",
+        "short": "2ef3d56",
         "parents": [
-          "1b20d7052ed72c5348a3e5477c741a403465c945"
+          "a103e307b67644a97aa813cf0b41463820e87236"
         ],
         "refs": "",
         "subject": "fix(api): route precedence for catch-all",
         "author": "Git Scenarios Test",
-        "date": "2026-06-19T12:00:00Z"
+        "date": "2026-11-18T12:00:00+00:00"
       },
       {
-        "hash": "1b20d7052ed72c5348a3e5477c741a403465c945",
-        "short": "1b20d70",
+        "hash": "a103e307b67644a97aa813cf0b41463820e87236",
+        "short": "a103e30",
         "parents": [
-          "93086cc20356d24a35f69222a19072310aa8facb"
+          "7a451bd396e9e40e63ea09c4eaecdbe79ccecfc9"
         ],
         "refs": "",
         "subject": "refactor(api): centralise error shapes",
         "author": "Git Scenarios Test",
-        "date": "2026-06-15T12:00:00Z"
+        "date": "2026-11-14T12:00:00+00:00"
       },
       {
-        "hash": "93086cc20356d24a35f69222a19072310aa8facb",
-        "short": "93086cc",
+        "hash": "7a451bd396e9e40e63ea09c4eaecdbe79ccecfc9",
+        "short": "7a451bd",
         "parents": [
-          "c0321ac2e7cf280342f0181c18bb51d60d8d312d",
-          "8e0a6d911915c8386e1af8a7504e7fd73ca25ddd"
+          "4e69b2d6fb3549ec95f8b7688b5dbf36ad164029",
+          "b1a0658f09e85d1ee57a14657c5865eaa2fb4470"
         ],
         "refs": "",
         "subject": "Merge branch 'feat/auth'",
         "author": "Git Scenarios Test",
-        "date": "2026-06-13T12:00:00Z"
+        "date": "2026-11-12T12:00:00+00:00"
       },
       {
-        "hash": "8e0a6d911915c8386e1af8a7504e7fd73ca25ddd",
-        "short": "8e0a6d9",
+        "hash": "b1a0658f09e85d1ee57a14657c5865eaa2fb4470",
+        "short": "b1a0658",
         "parents": [
-          "cb2679f535d60595ace5f44cc690e39fbe1ea327"
+          "ab08495321e91ac62cca6c5674b364b868054c17"
         ],
         "refs": "feat/auth",
         "subject": "test: cover session edge cases",
         "author": "Git Scenarios Test",
-        "date": "2026-06-12T12:00:00Z"
+        "date": "2026-11-11T12:00:00+00:00"
       },
       {
-        "hash": "cb2679f535d60595ace5f44cc690e39fbe1ea327",
-        "short": "cb2679f",
+        "hash": "ab08495321e91ac62cca6c5674b364b868054c17",
+        "short": "ab08495",
         "parents": [
-          "c0321ac2e7cf280342f0181c18bb51d60d8d312d"
+          "4e69b2d6fb3549ec95f8b7688b5dbf36ad164029"
         ],
         "refs": "",
         "subject": "feat(auth): session middleware",
         "author": "Git Scenarios Test",
-        "date": "2026-06-10T12:00:00Z"
+        "date": "2026-11-09T12:00:00+00:00"
       },
       {
-        "hash": "c0321ac2e7cf280342f0181c18bb51d60d8d312d",
-        "short": "c0321ac",
+        "hash": "4e69b2d6fb3549ec95f8b7688b5dbf36ad164029",
+        "short": "4e69b2d",
         "parents": [
-          "d079bc9f98ae5b0524f47c6985db5b8024bbd6ea"
+          "46b26029dd33f3e9e68c69eba2c499fd19487d9b"
         ],
         "refs": "",
         "subject": "docs: project README and contributor guide",
         "author": "Git Scenarios Test",
-        "date": "2026-06-05T12:00:00Z"
+        "date": "2026-11-04T12:00:00+00:00"
       },
       {
-        "hash": "d079bc9f98ae5b0524f47c6985db5b8024bbd6ea",
-        "short": "d079bc9",
+        "hash": "46b26029dd33f3e9e68c69eba2c499fd19487d9b",
+        "short": "46b2602",
         "parents": [
-          "80328cd5ec94c750648b83c3941bbe873372a0b6"
+          "4ee3e010da1eaafe76d23520f43eb57920edb607"
         ],
         "refs": "",
         "subject": "feat(api): public router skeleton",
         "author": "Git Scenarios Test",
-        "date": "2026-05-21T12:00:00Z"
+        "date": "2026-10-20T12:00:00+00:00"
       },
       {
-        "hash": "80328cd5ec94c750648b83c3941bbe873372a0b6",
-        "short": "80328cd",
+        "hash": "4ee3e010da1eaafe76d23520f43eb57920edb607",
+        "short": "4ee3e01",
         "parents": [],
         "refs": "",
         "subject": "Initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2026-05-06T12:00:00Z"
+        "date": "2026-10-05T12:00:00+00:00"
       }
     ]
   },
@@ -2507,7 +2607,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: widget tests",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:05:00Z"
+        "date": "2020-01-01T00:05:00+00:00"
       },
       {
         "hash": "0ca3242fe74d671d83a991dae7bbaf5f22e51479",
@@ -2518,7 +2618,7 @@
         "refs": "origin/main",
         "subject": "feat: widget interactions",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:04:00Z"
+        "date": "2020-01-01T00:04:00+00:00"
       },
       {
         "hash": "7f6d04de567252820d69222bc500ee2ad6243461",
@@ -2529,7 +2629,7 @@
         "refs": "feat/widgets",
         "subject": "feat: add widget module",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "c4e9179493ac59ba6694af1c96b277b70a8d8ddf",
@@ -2540,7 +2640,7 @@
         "refs": "upstream/main",
         "subject": "refactor: extract helpers",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "af22682741c71cab2ad39f33b4dd4da18e078db8",
@@ -2551,7 +2651,7 @@
         "refs": "develop",
         "subject": "feat: scaffold core module",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "2cbc8575ca34417060effa6a98a02c4d3f53c4d1",
@@ -2560,7 +2660,7 @@
         "refs": "tag: v0.1.0",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -2577,13 +2677,12 @@
       "main is checked out",
       "repo is shallow (git rev-parse --is-shallow-repository = true)",
       "main has 10 total commits in object store",
-      "only 4 commits are reachable from HEAD (depth boundary inclusive)"
+      "only 3 commits are reachable from HEAD"
     ],
     "graph": [
       "* e5dcc92 (HEAD -> main) chore: release v1.0.0",
       "* c6d192f docs: update readme",
-      "* 5059beb test: add test suite",
-      "* 8d9bff2 (grafted) feat: add auth"
+      "* 5059beb (grafted) test: add test suite"
     ],
     "branches": [
       "main"
@@ -2598,7 +2697,7 @@
         "refs": "HEAD -> main",
         "subject": "chore: release v1.0.0",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:09:00Z"
+        "date": "2020-01-01T00:09:00+00:00"
       },
       {
         "hash": "c6d192fba1cda512fb2c97c0d93ecb8bb0c042a7",
@@ -2609,27 +2708,16 @@
         "refs": "",
         "subject": "docs: update readme",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:08:00Z"
+        "date": "2020-01-01T00:08:00+00:00"
       },
       {
         "hash": "5059bebb05de39f23ec8750e8b153a6788ac78d8",
         "short": "5059beb",
-        "parents": [
-          "8d9bff2b959e95de5374f7be068350560d15bc54"
-        ],
-        "refs": "",
-        "subject": "test: add test suite",
-        "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:07:00Z"
-      },
-      {
-        "hash": "8d9bff2b959e95de5374f7be068350560d15bc54",
-        "short": "8d9bff2",
         "parents": [],
         "refs": "grafted",
-        "subject": "feat: add auth",
+        "subject": "test: add test suite",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:06:00Z"
+        "date": "2020-01-01T00:07:00+00:00"
       }
     ]
   },
@@ -2786,7 +2874,7 @@
         "refs": "HEAD -> main, tag: v1.0.0",
         "subject": "ci: implement module 79",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:54:00Z"
+        "date": "2020-01-01T01:54:00+00:00"
       },
       {
         "hash": "0a045ef0824ca3bcdc80f557e9175db50bd92125",
@@ -2797,7 +2885,7 @@
         "refs": "",
         "subject": "perf: implement module 78",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:53:00Z"
+        "date": "2020-01-01T01:53:00+00:00"
       },
       {
         "hash": "65cbaf4179927feca0a7957a33e922ce4cec609a",
@@ -2808,7 +2896,7 @@
         "refs": "",
         "subject": "test: implement module 77",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:52:00Z"
+        "date": "2020-01-01T01:52:00+00:00"
       },
       {
         "hash": "710e670a8921502f05686791d6e693c75a542100",
@@ -2819,7 +2907,7 @@
         "refs": "",
         "subject": "refactor: implement module 76",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:51:00Z"
+        "date": "2020-01-01T01:51:00+00:00"
       },
       {
         "hash": "fe8e254429fdeb2b0962901a5b64e358d4dbb9a0",
@@ -2830,7 +2918,7 @@
         "refs": "",
         "subject": "docs: implement module 75",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:50:00Z"
+        "date": "2020-01-01T01:50:00+00:00"
       },
       {
         "hash": "7190ec940d07c4e62e3b4fdf439032e414607267",
@@ -2841,7 +2929,7 @@
         "refs": "",
         "subject": "chore: implement module 74",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:49:00Z"
+        "date": "2020-01-01T01:49:00+00:00"
       },
       {
         "hash": "e206feeac7464dce516bbc819122bafded3a93c5",
@@ -2852,7 +2940,7 @@
         "refs": "",
         "subject": "fix: implement module 73",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:48:00Z"
+        "date": "2020-01-01T01:48:00+00:00"
       },
       {
         "hash": "35f598ff5d6b51720074d9dbd3731c93fbd6b026",
@@ -2863,7 +2951,7 @@
         "refs": "",
         "subject": "feat: implement module 72",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:47:00Z"
+        "date": "2020-01-01T01:47:00+00:00"
       },
       {
         "hash": "436f9bc891a0cf652f2c20287416a47f79e43357",
@@ -2874,7 +2962,7 @@
         "refs": "",
         "subject": "ci: implement module 71",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:46:00Z"
+        "date": "2020-01-01T01:46:00+00:00"
       },
       {
         "hash": "f4c3f31f3e761da1e68da6cf0ba629942e5b6a58",
@@ -2885,7 +2973,7 @@
         "refs": "",
         "subject": "perf: implement module 70",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:45:00Z"
+        "date": "2020-01-01T01:45:00+00:00"
       },
       {
         "hash": "27f4ceaccbe3cba38ad668f500f5a22aed960f98",
@@ -2896,7 +2984,7 @@
         "refs": "",
         "subject": "test: implement module 69",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:44:00Z"
+        "date": "2020-01-01T01:44:00+00:00"
       },
       {
         "hash": "0af78ce93157ec89c1590df027af2fdba41a7701",
@@ -2907,7 +2995,7 @@
         "refs": "",
         "subject": "refactor: implement module 68",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:43:00Z"
+        "date": "2020-01-01T01:43:00+00:00"
       },
       {
         "hash": "11dfb38f8e819c361b28c42dfce4a8f589049747",
@@ -2918,7 +3006,7 @@
         "refs": "",
         "subject": "docs: implement module 67",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:42:00Z"
+        "date": "2020-01-01T01:42:00+00:00"
       },
       {
         "hash": "a7310db603a0f77f241011bda8d6e693c65d5ed6",
@@ -2929,7 +3017,7 @@
         "refs": "",
         "subject": "chore: implement module 66",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:41:00Z"
+        "date": "2020-01-01T01:41:00+00:00"
       },
       {
         "hash": "ea5d4a703e3d46fcebadca7671a9890c47f0802a",
@@ -2940,7 +3028,7 @@
         "refs": "",
         "subject": "fix: implement module 65",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:40:00Z"
+        "date": "2020-01-01T01:40:00+00:00"
       },
       {
         "hash": "14ee0bd3db21fe6e2b34d8f0a79e5da30ab4ac21",
@@ -2951,7 +3039,7 @@
         "refs": "",
         "subject": "feat: implement module 64",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:39:00Z"
+        "date": "2020-01-01T01:39:00+00:00"
       },
       {
         "hash": "6eca2276fcb75e1035f7fce6e006e9c87c6614f7",
@@ -2962,7 +3050,7 @@
         "refs": "",
         "subject": "ci: implement module 63",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:38:00Z"
+        "date": "2020-01-01T01:38:00+00:00"
       },
       {
         "hash": "56748dea9821abd1200492ada2bffc40db7e00d7",
@@ -2973,7 +3061,7 @@
         "refs": "",
         "subject": "perf: implement module 62",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:37:00Z"
+        "date": "2020-01-01T01:37:00+00:00"
       },
       {
         "hash": "3da726d3e578bbea1a742dc274ef47c91a28cd78",
@@ -2984,7 +3072,7 @@
         "refs": "",
         "subject": "test: implement module 61",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:36:00Z"
+        "date": "2020-01-01T01:36:00+00:00"
       },
       {
         "hash": "1c5c8faa77c53156f7fd3e78b267c658c0b1f18a",
@@ -2995,7 +3083,7 @@
         "refs": "",
         "subject": "refactor: implement module 60",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:35:00Z"
+        "date": "2020-01-01T01:35:00+00:00"
       },
       {
         "hash": "989beb1823541e224585c681625b3b30ac999afb",
@@ -3006,7 +3094,7 @@
         "refs": "develop",
         "subject": "feat: develop iteration 10",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:34:00Z"
+        "date": "2020-01-01T01:34:00+00:00"
       },
       {
         "hash": "5bad9909fb457859b290bec844febc290d51eef9",
@@ -3017,7 +3105,7 @@
         "refs": "",
         "subject": "feat: develop iteration 9",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:33:00Z"
+        "date": "2020-01-01T01:33:00+00:00"
       },
       {
         "hash": "5736a010ef2c552eb19088e71e5d823c9ee08f5c",
@@ -3028,7 +3116,7 @@
         "refs": "",
         "subject": "feat: develop iteration 8",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:32:00Z"
+        "date": "2020-01-01T01:32:00+00:00"
       },
       {
         "hash": "e24278adc6111133bdb89c3e23165771fd92f4bb",
@@ -3039,7 +3127,7 @@
         "refs": "",
         "subject": "feat: develop iteration 7",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:31:00Z"
+        "date": "2020-01-01T01:31:00+00:00"
       },
       {
         "hash": "4372311bc9a9427ba9d1f4cce20a7429c6014430",
@@ -3050,7 +3138,7 @@
         "refs": "",
         "subject": "feat: develop iteration 6",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:30:00Z"
+        "date": "2020-01-01T01:30:00+00:00"
       },
       {
         "hash": "c06bc453d7aa25d491bb0b9e67c59b861d26b847",
@@ -3061,7 +3149,7 @@
         "refs": "",
         "subject": "feat: develop iteration 5",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:29:00Z"
+        "date": "2020-01-01T01:29:00+00:00"
       },
       {
         "hash": "82afcfa1102886b9e7b11101708b04ba1c330952",
@@ -3072,7 +3160,7 @@
         "refs": "",
         "subject": "feat: develop iteration 4",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:28:00Z"
+        "date": "2020-01-01T01:28:00+00:00"
       },
       {
         "hash": "be220236ce70f57ca7b59547f0ad7d3b1fafe76a",
@@ -3083,7 +3171,7 @@
         "refs": "",
         "subject": "feat: develop iteration 3",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:27:00Z"
+        "date": "2020-01-01T01:27:00+00:00"
       },
       {
         "hash": "bf49971d477b4f71331b73f2bb6e80b81dbbdac3",
@@ -3094,7 +3182,7 @@
         "refs": "",
         "subject": "feat: develop iteration 2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:26:00Z"
+        "date": "2020-01-01T01:26:00+00:00"
       },
       {
         "hash": "15c32b68acfd3627210380bcfe4f9414fdd40d6b",
@@ -3105,7 +3193,7 @@
         "refs": "",
         "subject": "feat: develop iteration 1",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:25:00Z"
+        "date": "2020-01-01T01:25:00+00:00"
       },
       {
         "hash": "12af7f3801b7e73846204f518f3d307b34a53c86",
@@ -3116,7 +3204,7 @@
         "refs": "tag: v0.5.0",
         "subject": "docs: implement module 59",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:24:00Z"
+        "date": "2020-01-01T01:24:00+00:00"
       },
       {
         "hash": "89d507ec1c5c48b4ae124eadb773705b7ccd5612",
@@ -3127,7 +3215,7 @@
         "refs": "",
         "subject": "chore: implement module 58",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:23:00Z"
+        "date": "2020-01-01T01:23:00+00:00"
       },
       {
         "hash": "08770c7a90af81ca1bc5207a4b8bf2f96e043cd3",
@@ -3138,7 +3226,7 @@
         "refs": "",
         "subject": "fix: implement module 57",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:22:00Z"
+        "date": "2020-01-01T01:22:00+00:00"
       },
       {
         "hash": "077215c9a283a47ec9676564b736675a303c9ad8",
@@ -3149,7 +3237,7 @@
         "refs": "",
         "subject": "feat: implement module 56",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:21:00Z"
+        "date": "2020-01-01T01:21:00+00:00"
       },
       {
         "hash": "bef04c91249396d93cd3028e3e2e224ab42094ca",
@@ -3160,7 +3248,7 @@
         "refs": "",
         "subject": "ci: implement module 55",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:20:00Z"
+        "date": "2020-01-01T01:20:00+00:00"
       },
       {
         "hash": "4209dfdacf0d31c53508c51638f090955e2befb9",
@@ -3171,7 +3259,7 @@
         "refs": "",
         "subject": "perf: implement module 54",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:19:00Z"
+        "date": "2020-01-01T01:19:00+00:00"
       },
       {
         "hash": "1302551f1875c42d639d00929fcf629674339e4f",
@@ -3182,7 +3270,7 @@
         "refs": "",
         "subject": "test: implement module 53",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:18:00Z"
+        "date": "2020-01-01T01:18:00+00:00"
       },
       {
         "hash": "7db0e6124208649824aed7278cb8fd77db58795a",
@@ -3193,7 +3281,7 @@
         "refs": "",
         "subject": "refactor: implement module 52",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:17:00Z"
+        "date": "2020-01-01T01:17:00+00:00"
       },
       {
         "hash": "67fc474567ea4a166c4a06c8297eb6a15989cbeb",
@@ -3204,7 +3292,7 @@
         "refs": "",
         "subject": "docs: implement module 51",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:16:00Z"
+        "date": "2020-01-01T01:16:00+00:00"
       },
       {
         "hash": "cfc9e79c439058372c6ea6034bc5dfc2631e0aae",
@@ -3215,7 +3303,7 @@
         "refs": "",
         "subject": "chore: implement module 50",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:15:00Z"
+        "date": "2020-01-01T01:15:00+00:00"
       },
       {
         "hash": "07a9deeb8a9b05ac92575b4eb06fda5882d477eb",
@@ -3226,7 +3314,7 @@
         "refs": "",
         "subject": "fix: implement module 49",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:14:00Z"
+        "date": "2020-01-01T01:14:00+00:00"
       },
       {
         "hash": "f8b9d89261dd677e34e046dba6a188fb4019e826",
@@ -3237,7 +3325,7 @@
         "refs": "",
         "subject": "feat: implement module 48",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:13:00Z"
+        "date": "2020-01-01T01:13:00+00:00"
       },
       {
         "hash": "5b72539102c8bdcaf2999b863c30c8029978c3f1",
@@ -3248,7 +3336,7 @@
         "refs": "",
         "subject": "ci: implement module 47",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:12:00Z"
+        "date": "2020-01-01T01:12:00+00:00"
       },
       {
         "hash": "bf0572ba0dbf17cff93e54ce6a2a6171fb6c5c2f",
@@ -3259,7 +3347,7 @@
         "refs": "",
         "subject": "perf: implement module 46",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:11:00Z"
+        "date": "2020-01-01T01:11:00+00:00"
       },
       {
         "hash": "d3855301cb94d9611d22c10ace972b9fc27d739e",
@@ -3270,7 +3358,7 @@
         "refs": "",
         "subject": "test: implement module 45",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:10:00Z"
+        "date": "2020-01-01T01:10:00+00:00"
       },
       {
         "hash": "271ca4d5e971d9c08e7d9258c183aa0118b12b30",
@@ -3281,7 +3369,7 @@
         "refs": "",
         "subject": "refactor: implement module 44",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:09:00Z"
+        "date": "2020-01-01T01:09:00+00:00"
       },
       {
         "hash": "4ec6208cbf68b89f4b7d4af103a7c58843183ca6",
@@ -3292,7 +3380,7 @@
         "refs": "",
         "subject": "docs: implement module 43",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:08:00Z"
+        "date": "2020-01-01T01:08:00+00:00"
       },
       {
         "hash": "81ebee357e810d98ac46801af032c6e0368ab1f0",
@@ -3303,7 +3391,7 @@
         "refs": "",
         "subject": "chore: implement module 42",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:07:00Z"
+        "date": "2020-01-01T01:07:00+00:00"
       },
       {
         "hash": "e63534367e5aa01217b5a077cfe1cecf5fb5393f",
@@ -3314,7 +3402,7 @@
         "refs": "",
         "subject": "fix: implement module 41",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:06:00Z"
+        "date": "2020-01-01T01:06:00+00:00"
       },
       {
         "hash": "9334e2e6f5025ca2d63f1eb05fdfa4c6a368b6f0",
@@ -3325,7 +3413,7 @@
         "refs": "",
         "subject": "feat: implement module 40",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:05:00Z"
+        "date": "2020-01-01T01:05:00+00:00"
       },
       {
         "hash": "ef7c08d876157b9844c0bcfb0056a620a1c7404a",
@@ -3336,7 +3424,7 @@
         "refs": "feat/large-feature",
         "subject": "feat: large-feature step 25",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:04:00Z"
+        "date": "2020-01-01T01:04:00+00:00"
       },
       {
         "hash": "3887a6f6b5d170f9f0304a07a74cfe5a0c4e5ae3",
@@ -3347,7 +3435,7 @@
         "refs": "",
         "subject": "feat: large-feature step 24",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:03:00Z"
+        "date": "2020-01-01T01:03:00+00:00"
       },
       {
         "hash": "96a6efdd80e50da38da135e8151666a1466c4a9c",
@@ -3358,7 +3446,7 @@
         "refs": "",
         "subject": "feat: large-feature step 23",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:02:00Z"
+        "date": "2020-01-01T01:02:00+00:00"
       },
       {
         "hash": "ab42f781b85c2bf4cce1eac45c842a570c141870",
@@ -3369,7 +3457,7 @@
         "refs": "",
         "subject": "feat: large-feature step 22",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:01:00Z"
+        "date": "2020-01-01T01:01:00+00:00"
       },
       {
         "hash": "2effada399211403aa7b9df71c05ebd661fcb191",
@@ -3380,7 +3468,7 @@
         "refs": "",
         "subject": "feat: large-feature step 21",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T01:00:00Z"
+        "date": "2020-01-01T01:00:00+00:00"
       },
       {
         "hash": "6f41315a26db5a56f3b6dd5346fa47612c3d97cf",
@@ -3391,7 +3479,7 @@
         "refs": "",
         "subject": "feat: large-feature step 20",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:59:00Z"
+        "date": "2020-01-01T00:59:00+00:00"
       },
       {
         "hash": "d44eadf09563f7360882828de58b4dfff28048e2",
@@ -3402,7 +3490,7 @@
         "refs": "",
         "subject": "feat: large-feature step 19",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:58:00Z"
+        "date": "2020-01-01T00:58:00+00:00"
       },
       {
         "hash": "4a31dd7ab06b9acb9329f5c5b9c9faecce61c9f5",
@@ -3413,7 +3501,7 @@
         "refs": "",
         "subject": "feat: large-feature step 18",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:57:00Z"
+        "date": "2020-01-01T00:57:00+00:00"
       },
       {
         "hash": "9464e9e88157fd48b1cf7086584af22053f1c0ef",
@@ -3424,7 +3512,7 @@
         "refs": "",
         "subject": "feat: large-feature step 17",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:56:00Z"
+        "date": "2020-01-01T00:56:00+00:00"
       },
       {
         "hash": "72e8580bca31852bebc5f14df353b6c1af43ffff",
@@ -3435,7 +3523,7 @@
         "refs": "",
         "subject": "feat: large-feature step 16",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:55:00Z"
+        "date": "2020-01-01T00:55:00+00:00"
       },
       {
         "hash": "893b0470ce7492f319dc87236c1335324439fe25",
@@ -3446,7 +3534,7 @@
         "refs": "",
         "subject": "feat: large-feature step 15",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:54:00Z"
+        "date": "2020-01-01T00:54:00+00:00"
       },
       {
         "hash": "1443724e491fbc51c5d8c5d59aa3ce1da679af92",
@@ -3457,7 +3545,7 @@
         "refs": "",
         "subject": "feat: large-feature step 14",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:53:00Z"
+        "date": "2020-01-01T00:53:00+00:00"
       },
       {
         "hash": "39f4d4ddf244910cc6e7e6230bb313d845fe8817",
@@ -3468,7 +3556,7 @@
         "refs": "",
         "subject": "feat: large-feature step 13",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:52:00Z"
+        "date": "2020-01-01T00:52:00+00:00"
       },
       {
         "hash": "ad4cb6b1c5cc2a52779ed9f0268407597323421f",
@@ -3479,7 +3567,7 @@
         "refs": "",
         "subject": "feat: large-feature step 12",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:51:00Z"
+        "date": "2020-01-01T00:51:00+00:00"
       },
       {
         "hash": "9ebefc15d130e813f8488ba140bb678a0b2a33a2",
@@ -3490,7 +3578,7 @@
         "refs": "",
         "subject": "feat: large-feature step 11",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:50:00Z"
+        "date": "2020-01-01T00:50:00+00:00"
       },
       {
         "hash": "db1b9fdf746f5e7436d12a5d8337b867bd3a704d",
@@ -3501,7 +3589,7 @@
         "refs": "",
         "subject": "feat: large-feature step 10",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:49:00Z"
+        "date": "2020-01-01T00:49:00+00:00"
       },
       {
         "hash": "6b2c4a52239ce10ebe73f7dcb1e26f99bc1b3924",
@@ -3512,7 +3600,7 @@
         "refs": "",
         "subject": "feat: large-feature step 9",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:48:00Z"
+        "date": "2020-01-01T00:48:00+00:00"
       },
       {
         "hash": "578b5193a94c038520816b08525fccc8316369b9",
@@ -3523,7 +3611,7 @@
         "refs": "",
         "subject": "feat: large-feature step 8",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:47:00Z"
+        "date": "2020-01-01T00:47:00+00:00"
       },
       {
         "hash": "ce39f33b6ae5f703ff0493693b9c35a59efc0134",
@@ -3534,7 +3622,7 @@
         "refs": "",
         "subject": "feat: large-feature step 7",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:46:00Z"
+        "date": "2020-01-01T00:46:00+00:00"
       },
       {
         "hash": "55c6a20ca58efb81659232efe8584ad1b32e2250",
@@ -3545,7 +3633,7 @@
         "refs": "",
         "subject": "feat: large-feature step 6",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:45:00Z"
+        "date": "2020-01-01T00:45:00+00:00"
       },
       {
         "hash": "5309d8fa5519a017540bb7dd8aa3f2e1667e3efa",
@@ -3556,7 +3644,7 @@
         "refs": "",
         "subject": "feat: large-feature step 5",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:44:00Z"
+        "date": "2020-01-01T00:44:00+00:00"
       },
       {
         "hash": "e1aa4b4b38e3e165da12a962409be60ef730661c",
@@ -3567,7 +3655,7 @@
         "refs": "",
         "subject": "feat: large-feature step 4",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:43:00Z"
+        "date": "2020-01-01T00:43:00+00:00"
       },
       {
         "hash": "55d72de76ab4b1e84ce93f57b05e4a46dd210636",
@@ -3578,7 +3666,7 @@
         "refs": "",
         "subject": "feat: large-feature step 3",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:42:00Z"
+        "date": "2020-01-01T00:42:00+00:00"
       },
       {
         "hash": "6e481543f0f5b30967bbac1f67cff9fa6717e437",
@@ -3589,7 +3677,7 @@
         "refs": "",
         "subject": "feat: large-feature step 2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:41:00Z"
+        "date": "2020-01-01T00:41:00+00:00"
       },
       {
         "hash": "2e10cea018ffd7cb60469d85db1d0f63c7d4cea0",
@@ -3600,7 +3688,7 @@
         "refs": "",
         "subject": "feat: large-feature step 1",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:40:00Z"
+        "date": "2020-01-01T00:40:00+00:00"
       },
       {
         "hash": "6b01f40b08a29c7a0e86c8c048e7cee7dc74db43",
@@ -3611,7 +3699,7 @@
         "refs": "",
         "subject": "ci: implement module 39",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:39:00Z"
+        "date": "2020-01-01T00:39:00+00:00"
       },
       {
         "hash": "e3652b47afdef30364d9b22dde6e6d09943f2117",
@@ -3622,7 +3710,7 @@
         "refs": "",
         "subject": "perf: implement module 38",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:38:00Z"
+        "date": "2020-01-01T00:38:00+00:00"
       },
       {
         "hash": "3e99867c0a5eafb903b72d5bd1113f2f3fb59a3b",
@@ -3633,7 +3721,7 @@
         "refs": "",
         "subject": "test: implement module 37",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:37:00Z"
+        "date": "2020-01-01T00:37:00+00:00"
       },
       {
         "hash": "aacd17638f9267bffd696cdff15b1b61dbe8d8e6",
@@ -3644,7 +3732,7 @@
         "refs": "",
         "subject": "refactor: implement module 36",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:36:00Z"
+        "date": "2020-01-01T00:36:00+00:00"
       },
       {
         "hash": "02dd835cf8f692eb2d2ab8993dc87f2ad5f3b877",
@@ -3655,7 +3743,7 @@
         "refs": "",
         "subject": "docs: implement module 35",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:35:00Z"
+        "date": "2020-01-01T00:35:00+00:00"
       },
       {
         "hash": "e501176482ff44ca5330ce1fddcded9826c46cec",
@@ -3666,7 +3754,7 @@
         "refs": "",
         "subject": "chore: implement module 34",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:34:00Z"
+        "date": "2020-01-01T00:34:00+00:00"
       },
       {
         "hash": "925d604f54c21ee04da02308ac07d38a0cc43652",
@@ -3677,7 +3765,7 @@
         "refs": "",
         "subject": "fix: implement module 33",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:33:00Z"
+        "date": "2020-01-01T00:33:00+00:00"
       },
       {
         "hash": "263311b71285fabb9cb9d76a1d9cddabebfe534d",
@@ -3688,7 +3776,7 @@
         "refs": "",
         "subject": "feat: implement module 32",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:32:00Z"
+        "date": "2020-01-01T00:32:00+00:00"
       },
       {
         "hash": "e3c596c2905795346f6e20a485be53733630b2a3",
@@ -3699,7 +3787,7 @@
         "refs": "",
         "subject": "ci: implement module 31",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:31:00Z"
+        "date": "2020-01-01T00:31:00+00:00"
       },
       {
         "hash": "e8d31aa177dfd1fe797dc02d8211cba7c9776c18",
@@ -3710,7 +3798,7 @@
         "refs": "",
         "subject": "perf: implement module 30",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:30:00Z"
+        "date": "2020-01-01T00:30:00+00:00"
       },
       {
         "hash": "76101c222cdd26065bb22ee495b86dc858cb0989",
@@ -3721,7 +3809,7 @@
         "refs": "",
         "subject": "test: implement module 29",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:29:00Z"
+        "date": "2020-01-01T00:29:00+00:00"
       },
       {
         "hash": "5e2b2fae4193df7b30994c66ab9b46808c760690",
@@ -3732,7 +3820,7 @@
         "refs": "",
         "subject": "refactor: implement module 28",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:28:00Z"
+        "date": "2020-01-01T00:28:00+00:00"
       },
       {
         "hash": "66b050f03d2d02f9d16fe6235ff975ef63af6cb2",
@@ -3743,7 +3831,7 @@
         "refs": "",
         "subject": "docs: implement module 27",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:27:00Z"
+        "date": "2020-01-01T00:27:00+00:00"
       },
       {
         "hash": "6a0a86d1d21a9230f7c179d69c0670c5b838c4d0",
@@ -3754,7 +3842,7 @@
         "refs": "",
         "subject": "chore: implement module 26",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:26:00Z"
+        "date": "2020-01-01T00:26:00+00:00"
       },
       {
         "hash": "c5001c34620d3c3842413b33ccedbe24210438d5",
@@ -3765,7 +3853,7 @@
         "refs": "",
         "subject": "fix: implement module 25",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:25:00Z"
+        "date": "2020-01-01T00:25:00+00:00"
       },
       {
         "hash": "bd2f59a4f7defedb099f227eaa1464c88bc0e48e",
@@ -3776,7 +3864,7 @@
         "refs": "",
         "subject": "feat: implement module 24",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:24:00Z"
+        "date": "2020-01-01T00:24:00+00:00"
       },
       {
         "hash": "1bdf060ee321a2511beb1ab0efa05c3a56c04880",
@@ -3787,7 +3875,7 @@
         "refs": "",
         "subject": "ci: implement module 23",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:23:00Z"
+        "date": "2020-01-01T00:23:00+00:00"
       },
       {
         "hash": "8c97a7bc0db58e9e93721a18e6be602baad88d92",
@@ -3798,7 +3886,7 @@
         "refs": "",
         "subject": "perf: implement module 22",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:22:00Z"
+        "date": "2020-01-01T00:22:00+00:00"
       },
       {
         "hash": "fdc5804026e6cfb4d5e5829affb1f470c4083361",
@@ -3809,7 +3897,7 @@
         "refs": "",
         "subject": "test: implement module 21",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:21:00Z"
+        "date": "2020-01-01T00:21:00+00:00"
       },
       {
         "hash": "1b7985c25ef6c010b6af2c247a3355abcb866380",
@@ -3820,7 +3908,7 @@
         "refs": "",
         "subject": "refactor: implement module 20",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:20:00Z"
+        "date": "2020-01-01T00:20:00+00:00"
       },
       {
         "hash": "4b36a8e0d11822449398de7aa5c03e2de858fc1e",
@@ -3831,7 +3919,7 @@
         "refs": "tag: v0.1.0",
         "subject": "docs: implement module 19",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:19:00Z"
+        "date": "2020-01-01T00:19:00+00:00"
       },
       {
         "hash": "c12dcec8bedef76fec40c6de9db75a1eca6f65cd",
@@ -3842,7 +3930,7 @@
         "refs": "",
         "subject": "chore: implement module 18",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:18:00Z"
+        "date": "2020-01-01T00:18:00+00:00"
       },
       {
         "hash": "52532173c1ea37b2cd85832078370f64dd443164",
@@ -3853,7 +3941,7 @@
         "refs": "",
         "subject": "fix: implement module 17",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:17:00Z"
+        "date": "2020-01-01T00:17:00+00:00"
       },
       {
         "hash": "08bfd342bd10c2dcc1ef1cc8a42108082ea935a1",
@@ -3864,7 +3952,7 @@
         "refs": "",
         "subject": "feat: implement module 16",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:16:00Z"
+        "date": "2020-01-01T00:16:00+00:00"
       },
       {
         "hash": "8457df20fc3226b923122fd48d556265295e7323",
@@ -3875,7 +3963,7 @@
         "refs": "",
         "subject": "ci: implement module 15",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:15:00Z"
+        "date": "2020-01-01T00:15:00+00:00"
       },
       {
         "hash": "0ecda09b3f2abd1404f4d618a1697e44ae0f8aec",
@@ -3886,7 +3974,7 @@
         "refs": "",
         "subject": "perf: implement module 14",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:14:00Z"
+        "date": "2020-01-01T00:14:00+00:00"
       },
       {
         "hash": "344f85be5482448f7281c8b72be3a1f472fbacf2",
@@ -3897,7 +3985,7 @@
         "refs": "",
         "subject": "test: implement module 13",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:13:00Z"
+        "date": "2020-01-01T00:13:00+00:00"
       },
       {
         "hash": "496ee349fde860f4ad6c52e639f807c8a54bcad5",
@@ -3908,7 +3996,7 @@
         "refs": "",
         "subject": "refactor: implement module 12",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:12:00Z"
+        "date": "2020-01-01T00:12:00+00:00"
       },
       {
         "hash": "72566f59469c649b243d5d2a1dceb6b65f2eea86",
@@ -3919,7 +4007,7 @@
         "refs": "",
         "subject": "docs: implement module 11",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:11:00Z"
+        "date": "2020-01-01T00:11:00+00:00"
       },
       {
         "hash": "da6326cc1d291558cd18964f2804c69b71151008",
@@ -3930,7 +4018,7 @@
         "refs": "",
         "subject": "chore: implement module 10",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:10:00Z"
+        "date": "2020-01-01T00:10:00+00:00"
       },
       {
         "hash": "789d4526783376f77bf67297cff53e53a5e93dbf",
@@ -3941,7 +4029,7 @@
         "refs": "",
         "subject": "fix: implement module 9",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:09:00Z"
+        "date": "2020-01-01T00:09:00+00:00"
       },
       {
         "hash": "724ee9544e4540bf5accfc1fcd13294aea73eb02",
@@ -3952,7 +4040,7 @@
         "refs": "",
         "subject": "feat: implement module 8",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:08:00Z"
+        "date": "2020-01-01T00:08:00+00:00"
       },
       {
         "hash": "c56f9a163782490e35d0c5c0fc6a7d2056bc92a4",
@@ -3963,7 +4051,7 @@
         "refs": "",
         "subject": "ci: implement module 7",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:07:00Z"
+        "date": "2020-01-01T00:07:00+00:00"
       },
       {
         "hash": "1a435dc5cd10a3bf513d5c06d299790b1550aaed",
@@ -3974,7 +4062,7 @@
         "refs": "",
         "subject": "perf: implement module 6",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:06:00Z"
+        "date": "2020-01-01T00:06:00+00:00"
       },
       {
         "hash": "29a23954917c695ffafcd193a8b70505b7fee963",
@@ -3985,7 +4073,7 @@
         "refs": "",
         "subject": "test: implement module 5",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:05:00Z"
+        "date": "2020-01-01T00:05:00+00:00"
       },
       {
         "hash": "79ec15881791015b26f106b6b534e37b7e841957",
@@ -3996,7 +4084,7 @@
         "refs": "",
         "subject": "refactor: implement module 4",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:04:00Z"
+        "date": "2020-01-01T00:04:00+00:00"
       },
       {
         "hash": "1e49b449466ebf03b6df96ae2a649abacb4a2182",
@@ -4007,7 +4095,7 @@
         "refs": "",
         "subject": "docs: implement module 3",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "cf4ca599f95617550d1fb27947f143ce98fcb2f6",
@@ -4018,7 +4106,7 @@
         "refs": "",
         "subject": "chore: implement module 2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "08354724ebbf842a821eb8b119ead9049c8b2882",
@@ -4029,7 +4117,7 @@
         "refs": "",
         "subject": "fix: implement module 1",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "2fdb4798464115e3656dac2f87f0d3cd742f5a61",
@@ -4038,7 +4126,7 @@
         "refs": "",
         "subject": "feat: implement module 0",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4059,10 +4147,10 @@
       "each stash touches a different file"
     ],
     "graph": [
-      "*-.   79423b5 (refs/stash) On main: WIP: experiment-c",
+      "*-.   1137661 (refs/stash) On main: WIP: experiment-c",
       "|\\ \\  ",
-      "| | * 69a2165 untracked files on main: 0e3655b chore: baseline content for stashing",
-      "| * ec8f6a3 index on main: 0e3655b chore: baseline content for stashing",
+      "| | * eb6a68d untracked files on main: 0e3655b chore: baseline content for stashing",
+      "| * 7480c0c index on main: 0e3655b chore: baseline content for stashing",
       "|/  ",
       "* 0e3655b (HEAD -> main) chore: baseline content for stashing",
       "* 257b4b9 chore: initial scaffold"
@@ -4072,37 +4160,37 @@
     ],
     "commits": [
       {
-        "hash": "79423b50a4c2bd6d7f0127e4c853495dfb63657c",
-        "short": "79423b5",
+        "hash": "11376615a92f09082bd27324fa8189bd9d743c4a",
+        "short": "1137661",
         "parents": [
           "0e3655b145b2d95ab232925b58712ad40ca800c7",
-          "ec8f6a321db447e0ae0bf4b3e4a95004a7e6fd89",
-          "69a216538e6724e6b89f0765662bfdf79b565ff2"
+          "7480c0c16f188ac5e470e7ccea93968a5f33629e",
+          "eb6a68df300dc454036001efc21b08cb2696f19b"
         ],
         "refs": "refs/stash",
         "subject": "On main: WIP: experiment-c",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
-        "hash": "ec8f6a321db447e0ae0bf4b3e4a95004a7e6fd89",
-        "short": "ec8f6a3",
+        "hash": "7480c0c16f188ac5e470e7ccea93968a5f33629e",
+        "short": "7480c0c",
         "parents": [
           "0e3655b145b2d95ab232925b58712ad40ca800c7"
         ],
         "refs": "",
         "subject": "index on main: 0e3655b chore: baseline content for stashing",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
-        "hash": "69a216538e6724e6b89f0765662bfdf79b565ff2",
-        "short": "69a2165",
+        "hash": "eb6a68df300dc454036001efc21b08cb2696f19b",
+        "short": "eb6a68d",
         "parents": [],
         "refs": "",
         "subject": "untracked files on main: 0e3655b chore: baseline content for stashing",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "0e3655b145b2d95ab232925b58712ad40ca800c7",
@@ -4113,7 +4201,7 @@
         "refs": "HEAD -> main",
         "subject": "chore: baseline content for stashing",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "257b4b9ab0207895114667f07ede36603e8f9d93",
@@ -4122,7 +4210,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4143,10 +4231,10 @@
       "the stash includes both modified tracked and untracked new files"
     ],
     "graph": [
-      "*-.   5b6e7cc (refs/stash) On main: WIP: feature v2 + new-feature scaffolding",
+      "*-.   b1ee7d7 (refs/stash) On main: WIP: feature v2 + new-feature scaffolding",
       "|\\ \\  ",
-      "| | * b27d53a untracked files on main: 44f2eaf feat: baseline feature",
-      "| * 8c19173 index on main: 44f2eaf feat: baseline feature",
+      "| | * cb27aba untracked files on main: 44f2eaf feat: baseline feature",
+      "| * de17f55 index on main: 44f2eaf feat: baseline feature",
       "|/  ",
       "* 44f2eaf (HEAD -> main) feat: baseline feature",
       "* c3cfc31 chore: initial scaffold"
@@ -4156,37 +4244,28 @@
     ],
     "commits": [
       {
-        "hash": "5b6e7ccf9c1aab54ab6afd004d593ea8d62d468c",
-        "short": "5b6e7cc",
+        "hash": "b1ee7d774dd8b30033196d76fd2744468a99a851",
+        "short": "b1ee7d7",
         "parents": [
           "44f2eafdbe9be721eadf857f3449b00cb5f93de9",
-          "8c191734a048c72df9268686385aec1cbb719803",
-          "b27d53a24017d8b8a2b1b5b6a259d2315318407e"
+          "de17f553973aed34e8dab69eb62012aeaa07821f",
+          "cb27abaa37cd22959344562408bf89ab2aa29339"
         ],
         "refs": "refs/stash",
         "subject": "On main: WIP: feature v2 + new-feature scaffolding",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
-        "hash": "8c191734a048c72df9268686385aec1cbb719803",
-        "short": "8c19173",
+        "hash": "de17f553973aed34e8dab69eb62012aeaa07821f",
+        "short": "de17f55",
         "parents": [
           "44f2eafdbe9be721eadf857f3449b00cb5f93de9"
         ],
         "refs": "",
         "subject": "index on main: 44f2eaf feat: baseline feature",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
-      },
-      {
-        "hash": "b27d53a24017d8b8a2b1b5b6a259d2315318407e",
-        "short": "b27d53a",
-        "parents": [],
-        "refs": "",
-        "subject": "untracked files on main: 44f2eaf feat: baseline feature",
-        "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "44f2eafdbe9be721eadf857f3449b00cb5f93de9",
@@ -4197,7 +4276,16 @@
         "refs": "HEAD -> main",
         "subject": "feat: baseline feature",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
+      },
+      {
+        "hash": "cb27abaa37cd22959344562408bf89ab2aa29339",
+        "short": "cb27aba",
+        "parents": [],
+        "refs": "",
+        "subject": "untracked files on main: 44f2eaf feat: baseline feature",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "c3cfc31a9774b1c2923decc7c73886a1d588e2f6",
@@ -4206,7 +4294,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4239,7 +4327,7 @@
         "refs": "HEAD -> main",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4278,7 +4366,7 @@
         "refs": "HEAD -> main",
         "subject": "chore: baseline content",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "ff79513da47e113d125d38f59ef89851ae65a9db",
@@ -4287,7 +4375,7 @@
         "refs": "",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4327,7 +4415,7 @@
         "refs": "HEAD -> main",
         "subject": "feat(lib,cli): scaffold lib + cli packages",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "698a4218a0caf7bd777fc600eb3b0e7da0b22aab",
@@ -4338,7 +4426,7 @@
         "refs": "",
         "subject": "feat(app): scaffold app package",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "5bf487d3709842db83b9bdc31d47ab2a367a5c86",
@@ -4347,7 +4435,7 @@
         "refs": "",
         "subject": "chore: scaffold workspace root",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4387,7 +4475,7 @@
         "refs": "HEAD -> main",
         "subject": "chore: baseline app scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "15d9042246260a6de3cac99628acd8f59f9ffbec",
@@ -4396,7 +4484,7 @@
         "refs": "",
         "subject": "chore: initial commit",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4441,7 +4529,7 @@
         "refs": "hotfix/urgent",
         "subject": "fix: critical hotfix",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "9c0177302d081fc45fa23f95521488c67c624a7c",
@@ -4452,7 +4540,7 @@
         "refs": "feat/beta",
         "subject": "feat: beta part 2",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "afd85cf83e0116223e223f15e4d6e417d0a90f37",
@@ -4463,7 +4551,7 @@
         "refs": "",
         "subject": "feat: beta part 1",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "e586e91694179f491194761b2f3342840340088a",
@@ -4474,7 +4562,7 @@
         "refs": "feat/alpha",
         "subject": "feat: alpha feature",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "f53cf2e5580f957f71c015795a09bc3c4539afb3",
@@ -4483,7 +4571,7 @@
         "refs": "HEAD -> main",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4518,7 +4606,80 @@
         "refs": "HEAD -> main, hotfix/reserved",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
+      }
+    ]
+  },
+  {
+    "name": "sparse-checkout-monorepo",
+    "summary": "monorepo with cone-mode sparse checkout filtering to 2 of 3 packages",
+    "description": "A monorepo with three packages (app, lib, shared) where sparse\ncheckout in cone mode restricts the working tree to only\n`packages/app` and `packages/shared`. The `packages/lib` directory\nexists in the repo but is NOT checked out on disk.\n\nUseful for testing:\n  - sparse-checkout-aware file tree rendering\n  - `git sparse-checkout list` detection\n  - tools that offer \"add path to sparse set\" actions\n  - status/diff flows that skip sparse-filtered paths",
+    "kind": "worktree",
+    "tags": [
+      "sparse-checkout",
+      "monorepo",
+      "cone-mode"
+    ],
+    "contracts": [
+      "main is checked out",
+      "main has 4 commits",
+      "sparse checkout is enabled in cone mode",
+      "packages/app is in the working tree",
+      "packages/shared is in the working tree",
+      "packages/lib is NOT in the working tree (sparse-filtered)",
+      "worktree is clean"
+    ],
+    "graph": [
+      "* 0a95aa9 (HEAD -> main) feat: add packages/shared",
+      "* 1055c8d feat: add packages/lib",
+      "* cbedff3 feat: add packages/app",
+      "* b37b6aa chore: initial monorepo scaffold"
+    ],
+    "branches": [
+      "main"
+    ],
+    "commits": [
+      {
+        "hash": "0a95aa9637611e24b97442825defe90d5181fdbf",
+        "short": "0a95aa9",
+        "parents": [
+          "1055c8d86af1923c54b442ad1156b622682651f3"
+        ],
+        "refs": "HEAD -> main",
+        "subject": "feat: add packages/shared",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:03:00+00:00"
+      },
+      {
+        "hash": "1055c8d86af1923c54b442ad1156b622682651f3",
+        "short": "1055c8d",
+        "parents": [
+          "cbedff3a4999593ba6a051f9d669390d9f3c1f52"
+        ],
+        "refs": "",
+        "subject": "feat: add packages/lib",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:02:00+00:00"
+      },
+      {
+        "hash": "cbedff3a4999593ba6a051f9d669390d9f3c1f52",
+        "short": "cbedff3",
+        "parents": [
+          "b37b6aa4662710bd99eb00227f1d956e3cbbf4c2"
+        ],
+        "refs": "",
+        "subject": "feat: add packages/app",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:01:00+00:00"
+      },
+      {
+        "hash": "b37b6aa4662710bd99eb00227f1d956e3cbbf4c2",
+        "short": "b37b6aa",
+        "parents": [],
+        "refs": "",
+        "subject": "chore: initial monorepo scaffold",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4559,7 +4720,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: integrate vendor/lib into entry point",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:03:00Z"
+        "date": "2020-01-01T00:03:00+00:00"
       },
       {
         "hash": "1660bc7b2f6f7b9d105b6a8330b3aa426b25a3c7",
@@ -4570,7 +4731,7 @@
         "refs": "",
         "subject": "chore: add vendor/lib submodule",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "9326672f25b8ed6c27b313b3ec990b51449dcbe2",
@@ -4581,7 +4742,7 @@
         "refs": "",
         "subject": "feat: app shell",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "5f49d93da6eb649a63af8b0ccd96f0036bd6611b",
@@ -4590,7 +4751,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4627,7 +4788,7 @@
         "refs": "HEAD -> main",
         "subject": "chore: add vendor/lib submodule",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "c428bd93a7873708b29f191c5ee044369c967e99",
@@ -4636,7 +4797,7 @@
         "refs": "",
         "subject": "chore: initial scaffold",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4675,7 +4836,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: add lfs-tracked binary asset",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -4684,7 +4845,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4723,7 +4884,7 @@
         "refs": "HEAD -> main",
         "subject": "chore: enforce LF line endings via .gitattributes",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -4732,7 +4893,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4771,7 +4932,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: add case-colliding sources",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -4780,7 +4941,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4817,7 +4978,7 @@
         "refs": "HEAD -> main",
         "subject": "feat: add source",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -4826,7 +4987,7 @@
         "refs": "",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4847,17 +5008,39 @@
       "HEAD has a note in refs/notes/commits containing \"Reviewed-by: Bob\" and \"Coverage: 92%\""
     ],
     "graph": [
+      "* 8a1de2a Notes added by 'git notes append'",
+      "* b5d6308 Notes added by 'git notes add'",
+      "* 3ce2336 Notes added by 'git notes add'",
       "* c8df691 (HEAD -> main) fix: widget alignment",
       "* f42f25b feat: initial widget",
-      "* 465151c Notes added by 'git notes append'",
-      "* fbc9631 Notes added by 'git notes add'",
-      "* 3ce2336 Notes added by 'git notes add'",
-      "* 552cc08 Notes added by 'git notes add'"
+      "* 65fd455 Notes added by 'git notes add'"
     ],
     "branches": [
       "main"
     ],
     "commits": [
+      {
+        "hash": "8a1de2a213c22869ff72d0d1e0113e45b8341396",
+        "short": "8a1de2a",
+        "parents": [
+          "b5d6308152d1e4257f65fce5e4919251940dbfa0"
+        ],
+        "refs": "",
+        "subject": "Notes added by 'git notes append'",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:03:00+00:00"
+      },
+      {
+        "hash": "b5d6308152d1e4257f65fce5e4919251940dbfa0",
+        "short": "b5d6308",
+        "parents": [
+          "3ce23369d8565005b836ae2c933afdd43d7d71bc"
+        ],
+        "refs": "",
+        "subject": "Notes added by 'git notes add'",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:02:00+00:00"
+      },
       {
         "hash": "c8df6914a4e6d2f526b53ad47dfb2e08b430c86c",
         "short": "c8df691",
@@ -4867,47 +5050,16 @@
         "refs": "HEAD -> main",
         "subject": "fix: widget alignment",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
-        "hash": "465151cf3eded3b33972d604814daa879d207ef6",
-        "short": "465151c",
-        "parents": [
-          "fbc9631b25e16836fb33f3c22e84ab9753cdc726"
-        ],
-        "refs": "",
-        "subject": "Notes added by 'git notes append'",
-        "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
-      },
-      {
-        "hash": "fbc9631b25e16836fb33f3c22e84ab9753cdc726",
-        "short": "fbc9631",
-        "parents": [
-          "3ce23369d8565005b836ae2c933afdd43d7d71bc"
-        ],
-        "refs": "",
-        "subject": "Notes added by 'git notes add'",
-        "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
-      },
-      {
-        "hash": "552cc08c2e467a2da5a1a3d255c59c0d684ec640",
-        "short": "552cc08",
+        "hash": "65fd455b68e8e0218c92b23ea7fa9ec406ec9c21",
+        "short": "65fd455",
         "parents": [],
         "refs": "",
         "subject": "Notes added by 'git notes add'",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
-      },
-      {
-        "hash": "f42f25bc3313c93bb49869b0ed77a5b005253afb",
-        "short": "f42f25b",
-        "parents": [],
-        "refs": "",
-        "subject": "feat: initial widget",
-        "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "3ce23369d8565005b836ae2c933afdd43d7d71bc",
@@ -4916,7 +5068,16 @@
         "refs": "",
         "subject": "Notes added by 'git notes add'",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
+      },
+      {
+        "hash": "f42f25bc3313c93bb49869b0ed77a5b005253afb",
+        "short": "f42f25b",
+        "parents": [],
+        "refs": "",
+        "subject": "feat: initial widget",
+        "author": "Git Scenarios Test",
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   },
@@ -4955,7 +5116,7 @@
         "refs": "HEAD -> main, tag: v1.0.0",
         "subject": "feat: stable release",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:02:00Z"
+        "date": "2020-01-01T00:02:00+00:00"
       },
       {
         "hash": "f207e93cde89d17aa0653ed439419bf41eec4fff",
@@ -4966,7 +5127,7 @@
         "refs": "",
         "subject": "feat: v0.1.0 content",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:01:00Z"
+        "date": "2020-01-01T00:01:00+00:00"
       },
       {
         "hash": "7520170eb4e1af452c3e0a887787823c59e67920",
@@ -4975,7 +5136,7 @@
         "refs": "tag: v0.1.0",
         "subject": "chore: initial",
         "author": "Git Scenarios Test",
-        "date": "2020-01-01T00:00:00Z"
+        "date": "2020-01-01T00:00:00+00:00"
       }
     ]
   }

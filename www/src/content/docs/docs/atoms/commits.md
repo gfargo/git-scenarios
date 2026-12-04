@@ -1,6 +1,6 @@
 ---
 title: Commits & Staging Atoms
-description: stageFiles, unstageFiles, commit, addCommit, emptyCommit, amendCommit, bulkCommits.
+description: stageFiles, unstageFiles, commit, addCommit, emptyCommit, amendCommit, and bulkCommits (one git fast-import for a whole run of commits).
 ---
 
 ## `stageFiles(...paths)`
@@ -71,9 +71,9 @@ chain(
 )
 ```
 
-## `bulkCommits(specs)`
+## `bulkCommits(specs, options?)`
 
-Produce N commits in a tight loop. ~30% faster than `chain(...specs.map(addCommit))` for 50+ commit scenarios. Specs without `files` are committed `--allow-empty`.
+Produce N commits through **one `git fast-import` process**. The SHAs are the same as a `chain(...specs.map(addCommit))`, but the run costs 6 git processes in total instead of 2 per commit. Specs without `files` are committed `--allow-empty`.
 
 ```ts
 bulkCommits([
@@ -84,7 +84,24 @@ bulkCommits([
 ])
 ```
 
-For small numbers of commits with distinct logic, prefer `chain(...)` of `addCommit` atoms — clearer intent. Reach for `bulkCommits` when filling out long histories where the diff content doesn't matter.
+Messages get the same whitespace cleanup as `git commit -m`. Dates come off the same deterministic commit clock, and atoms that follow continue it. Scopes like `withAuthor` are respected.
+
+**When it falls back to `git commit`.** Whenever fast-import could produce different bytes, `bulkCommits` commits one spec at a time instead, so the result is always what `git add . && git commit` gives. That happens with:
+- a dirty work tree or index (`git add .` would sweep it into the first commit), detached HEAD, or a merge/rebase/cherry-pick/revert in progress
+- installed `pre-commit`, `prepare-commit-msg`, `commit-msg` or `post-commit` hooks
+- `commit.gpgsign`, `commit.cleanup`, `i18n.commitEncoding`, `core.attributesFile`, a root `.gitattributes` or `info/attributes`
+- `\r` in content, a spec that writes `.gitignore`/`.gitattributes`, or a path that is ignored
+- a `date` that isn't ISO-8601 with an explicit timezone
+
+| Option | Effect |
+|---|---|
+| `hooks: undefined` (default) | fast-import unless commit hooks are installed, in which case they fire |
+| `hooks: true` | always `git commit` per spec, so hooks fire |
+| `hooks: false` | fast-import even with hooks installed; they don't run |
+
+Two side effects differ on the fast path: reflogs get one `fast-import` entry for the run rather than one per commit, and the objects land in a pack.
+
+For small numbers of commits with distinct logic, prefer `chain(...)` of `addCommit` atoms for clearer intent. Reach for `bulkCommits` for any run longer than a few commits. See [Performance](/docs/guides/performance/).
 
 ## Date pinning
 

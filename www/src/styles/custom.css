@@ -607,7 +607,7 @@ html:not([data-has-hero]) .sl-markdown-content h2::before {
 .card p {
   font-family: var(--gs-body);
   font-variation-settings: 'opsz' 14;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   color: var(--sl-color-gray-2);
 }
@@ -853,6 +853,8 @@ html:not([data-has-hero]) .sl-markdown-content h2::before {
   max-width: 64rem;
   margin: 0 auto 1.25rem;
   padding: 0 1.5rem;
+  /* Keep the left edge on the 64rem grid but cap the line at ~75ch. */
+  padding-right: clamp(1.5rem, calc(100% - 46rem), 18rem);
   font-size: 1.06rem;
   line-height: 1.7;
 }
@@ -983,4 +985,13 @@ html:not([data-has-hero]) .content-panel:first-of-type::before {
   padding-bottom: 0.7rem;
   margin-bottom: 1.5rem;
   opacity: 0.85;
+}
+
+/* Card rhythm: Starlight's title margins plus the paragraph's own top
+   margin left ~48px between a card's title and its text. */
+.card > .title {
+  margin: 0 !important;
+}
+.card > .body > :first-child {
+  margin-top: 0;
 }

@@ -5,6 +5,30 @@ description: Version history and changelog for @gfargo/git-scenarios.
 
 The full changelog lives in [`CHANGELOG.md`](https://github.com/gfargo/git-scenarios/blob/main/CHANGELOG.md). This page summarizes recent releases.
 
+## v1.6.0 — upcoming
+
+Faster fixtures and hermetic test runs. Git spawn count drives fixture cost under parallel test runners, and this release cuts it where suites pay most.
+
+### Highlights
+
+- **`bulkCommits` writes through one `git fast-import`.** 25 commits drop from 55 git processes to 7 (5.1 s → 0.24 s locally), with byte-identical SHAs. It falls back to per-commit `git commit` when hooks, signing, attributes or a dirty tree could change the result. New `{ hooks }` option.
+- **`createTempGitRepo` spawns one process instead of five** (418 ms → 57 ms). It also sets `tag.gpgsign=false`.
+- **`@gfargo/git-scenarios/setup`**: a hermetic git config for test runs (temp `GIT_CONFIG_GLOBAL`, `GIT_CONFIG_NOSYSTEM=1`, hook variables cleared), plus `useHermeticGitConfig()`. [Guide →](/docs/guides/hermetic-setup/)
+- **`describeWithScenario(..., { readOnly: true })`** fails any test that modifies the shared fixture. Available in the Jest, Vitest, node:test and Mocha adapters.
+- **Fixture benchmark** (`npm run bench:fixtures`) tracked in CI, and a [Performance guide](/docs/guides/performance/).
+
+### Fixes
+
+- The `node-test` adapter loads again. The build had stripped the `node:` prefix from `node:test`.
+
+## v1.5.1 — 2026-10-30
+
+- The CLI bins are kept when publishing with newer npm.
+
+## v1.5.0 — 2026-10-29
+
+- **simple-git 4 support.** The peer range is now `^3.0.0 || ^4.0.0`, and CI runs the suite against both majors.
+
 ## v1.4.0 — 2026-08-11
 
 Contract verification, parallel batch spin-up, and a scaffolding command for custom scenarios.

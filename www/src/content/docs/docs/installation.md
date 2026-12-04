@@ -18,11 +18,22 @@ pnpm add --save-dev @gfargo/git-scenarios simple-git
 ## Requirements
 
 - **Node.js**: `^22.22.2 || ^24.15.0 || >=26.0.0`
-- **Git**: Any modern version (2.25+ recommended for sparse checkout support)
+- **Git**: 2.25 or later. CI tests 2.25 and the latest release. The [hermetic setup](/docs/guides/hermetic-setup/) needs 2.32+ for `GIT_CONFIG_GLOBAL`.
 
 :::note
 The `./mocks` subpath (`@gfargo/git-scenarios/mocks`) does **not** require `simple-git` as a peer dependency. It uses `simple-git`'s type definitions only (`import type`) and has zero runtime dependencies. You can install and use the mock factories without having `simple-git` in your project.
 :::
+
+## Recommended: hermetic git config
+
+Point your test runner at the setup entry so developers' global git config can't leak into the run:
+
+```js
+// jest.config.js
+module.exports = { globalSetup: '@gfargo/git-scenarios/setup' }
+```
+
+Vitest, node:test, Mocha and AVA are covered in [Hermetic git config](/docs/guides/hermetic-setup/).
 
 ## Module format
 
@@ -53,6 +64,7 @@ const { spinUpScenario } = require('@gfargo/git-scenarios')
 | `@gfargo/git-scenarios/ava` | AVA framework adapter (`withScenario` handle pattern) |
 | `@gfargo/git-scenarios/playwright` | Playwright fixture (`test.extend`) for E2E tests |
 | `@gfargo/git-scenarios/cypress` | Cypress task helper for E2E tests |
+| `@gfargo/git-scenarios/setup` | Hermetic git config for test runs: load as `globalSetup` or with `node --import` ([guide](/docs/guides/hermetic-setup/)) |
 | `@gfargo/git-scenarios/mocks` | Mock factories for simple-git types (`StatusResult`, `LogResult`, `BranchSummary`, `DiffResult`) — zero runtime deps |
 | `@gfargo/git-scenarios/mcp` | Model Context Protocol server (programmatic access) |
 
