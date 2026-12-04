@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796415927883,
+  "lastUpdate": 1796417103060,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3522,6 +3522,100 @@ window.BENCHMARK_DATA = {
           {
             "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
             "value": 2114.63,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "2ff31e707000a0a93ff1613c881cd0f592c91f7f",
+          "message": "docs(www): document fast fixtures, hermetic setup and readOnly, and polish the landing page (#162)\n\n- New guides: Performance and Hermetic Git Config, linked in the sidebar.\n- bulkCommits options, the describeWithScenario readOnly guard, the\n  ./setup export and the 1.6.0 changes in the existing pages.\n- Landing page: the hero headline now renders at its intended size\n  (Starlight's h2 rule was overriding it), no sideways overflow on\n  phones, larger title-block labels, an eighth kit card for fast and\n  hermetic fixtures, Where-to-next cards with a line each, a current\n  release tip, tighter card spacing and a capped paragraph measure.\n- Regenerate scenarios.json, which was stale.",
+          "timestamp": "2026-12-04T15:41:25-05:00",
+          "tree_id": "4eb7c4c2855c23c00392b02886d7a57dac9b90ab",
+          "url": "https://github.com/gfargo/git-scenarios/commit/2ff31e707000a0a93ff1613c881cd0f592c91f7f"
+        },
+        "date": 1796417102469,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 4.85,
+            "unit": "ms"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 944.83,
+            "unit": "ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 7895.7,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2411.5,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 916.97,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 4.3,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 22.83,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1597.93,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 7498.91,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 177.99,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 433.13,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 25.97,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 141.43,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 2294.04,
             "unit": "ms"
           }
         ]
