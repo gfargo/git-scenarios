@@ -18,6 +18,8 @@ import { existsSync } from 'node:fs'
 import { resolve, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { benchEntry } from './report.mjs'
+
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const require = createRequire(import.meta.url)
 
@@ -133,12 +135,12 @@ async function main() {
   const results = []
   for (const c of CASES) {
     const { ms, spawns } = await measure(c.build)
-    results.push({ name: `fixtures/${c.key}`, unit: 'ms', value: Number(ms.toFixed(2)) })
+    results.push(benchEntry(`fixtures/${c.key}`, ms))
     console.log(`${c.label.padEnd(48)} ${ms.toFixed(1).padStart(9)} ${String(spawns).padStart(11)}`)
   }
   for (const c of PARALLEL_CASES) {
     const { ms } = await measureParallel(c.build)
-    results.push({ name: `fixtures/${c.key}`, unit: 'ms', value: Number(ms.toFixed(2)) })
+    results.push(benchEntry(`fixtures/${c.key}`, ms))
     console.log(`${c.label.padEnd(48)} ${ms.toFixed(1).padStart(9)} ${'—'.padStart(11)}`)
   }
   console.log('─'.repeat(70))

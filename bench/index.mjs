@@ -11,6 +11,8 @@
 
 import { spinUpScenario } from '../dist/index.js'
 import { writeFile } from 'node:fs/promises'
+
+import { benchEntry } from './report.mjs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -95,11 +97,7 @@ async function bench() {
 
   // Machine-readable JSON (benchmark-action/github-action-benchmark format)
   // customSmallerIsBetter: lower numbers are better (latency)
-  const benchmarkJson = results.map(({ name, med }) => ({
-    name,
-    unit: 'ms',
-    value: Number((Number(med) / 1e6).toFixed(2)),
-  }))
+  const benchmarkJson = results.map(({ name, med }) => benchEntry(name, Number(med) / 1e6))
 
   const outPath = resolve(__dirname, '..', 'bench-results.json')
   await writeFile(outPath, JSON.stringify(benchmarkJson, null, 2) + '\n')

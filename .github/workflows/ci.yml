@@ -102,10 +102,14 @@ jobs:
       - name: Store benchmark result
         uses: benchmark-action/github-action-benchmark@v1
         with:
-          name: git-scenarios spin-up benchmarks
+          # A new series name: values are floored since bench/report.mjs, so
+          # comparing them with the old unfloored series would alert once.
+          name: git-scenarios benchmarks
           tool: customSmallerIsBetter
           output-file-path: bench-results.json
           # Fail CI when a scenario regresses more than 50% vs the stored baseline.
+          # Values under 25 ms are reported at that floor (bench/report.mjs), so
+          # millisecond jitter on the fastest cases can't trip the ratio.
           # A generous threshold avoids noise from shared runners while still
           # catching real regressions (like the large-repo Windows timeout in #cache).
           alert-threshold: '150%'
