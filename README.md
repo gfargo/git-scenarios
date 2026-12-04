@@ -265,6 +265,28 @@ describeWithScenario('single-staged-file', (getRepo) => {
 })
 ```
 
+### Shared read-only fixtures (`readOnly`)
+
+`describeWithScenario` builds its scenario **once per `describe` block**, and every test in the block gets the same repo. That's the fast way to test code that only reads git state. It's only safe while no test writes: a test that commits, checks out or leaves a file behind changes what every later test sees.
+
+Pass `readOnly: true` to enforce it. After each test the adapter compares the repo with a baseline taken after setup, and a test that changed it fails with the fields that changed:
+
+```ts
+describeWithScenario('large-repo', (getRepo) => {
+  it('pages the log', async () => { /* reads only */ })
+  it('finds the merge base', async () => { /* reads only */ })
+}, { readOnly: true })
+```
+
+```
+describeWithScenario: Test "finds the merge base" changed the shared read-only repo at /tmp/git-scenarios-x1y2.
+  status: {"clean":true,…,"untracked":[]} → {"clean":false,…,"untracked":["oops.txt"]}
+```
+
+The check runs two git processes in parallel (`status --porcelain=v2 --branch` and `for-each-ref`) plus a few file checks. It catches new commits, checkouts, branch/tag/stash changes, staged or modified tracked files, new untracked files, and merges, rebases, cherry-picks, reverts or bisects that were started. Only the offending test fails; the guard adopts the changed state so later tests aren't blamed. It works the same in the Jest, Vitest, node:test and Mocha adapters.
+
+Tests that need to write should go in their own block without `readOnly`, or use a per-test fixture such as Vitest's `scenarioTest`.
+
 ### Vitest (`test.extend` fixture)
 
 For Vitest users who prefer the idiomatic `test.extend` pattern over

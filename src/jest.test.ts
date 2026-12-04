@@ -63,3 +63,18 @@ describeEachScenario(
     })
   },
 )
+
+// readOnly: the guard runs after each test and these tests only read.
+describeWithScenario(
+  'two-commit-feature',
+  (getRepo) => {
+    it('reads the log', async () => {
+      expect((await getRepo().git.log()).total).toBeGreaterThan(0)
+    })
+
+    it('reads the status', async () => {
+      expect((await getRepo().git.status()).current).toBe('main')
+    })
+  },
+  { readOnly: true },
+)

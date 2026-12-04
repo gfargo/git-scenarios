@@ -36,12 +36,16 @@ import type { Step } from './atoms/types'
 import { createTempGitRepo } from './tempGitRepo'
 import { resolveScenario } from './resolveScenario'
 import { chain } from './atoms/chain'
+import { createReadOnlyGuard, type ReadOnlyGuard } from './readOnlyGuard'
 
 // Mocha's globals are runtime-injected by the Mocha CLI. Declare
 // them ambient so TypeScript doesn't error on usage.
 declare const describe: (label: string, fn: (this: { timeout(ms: number): void }) => void) => void
 declare const before: (fn: () => void | Promise<void>) => void
 declare const after: (fn: () => void | Promise<void>) => void
+declare const afterEach: (
+  fn: (this: { currentTest?: { fullTitle(): string } }) => void | Promise<void>,
+) => void
 
 export type DescribeWithScenarioOptions = {
   /**
@@ -56,6 +60,16 @@ export type DescribeWithScenarioOptions = {
    * Useful for extending a base scenario with test-specific state.
    */
   extraSteps?: Step[]
+  /**
+   * Declare that tests in this block only read the repo. The scenario
+   * is always built once and shared by every test in the block; with
+   * `readOnly: true` each test is also checked against a
+   * {@link snapshotRepo} baseline afterwards, and a test that changed
+   * HEAD, branches, tags, the work tree, index, stash or an in-progress
+   * operation fails with the fields it changed. Costs a few read-only
+   * git processes per test. Default: false.
+   */
+  readOnly?: boolean
 }
 
 /**
@@ -72,7 +86,7 @@ export function describeWithScenario(
   fn: (getRepo: () => TempGitRepo) => void,
   options: DescribeWithScenarioOptions = {},
 ): void {
-  const { timeout = 30_000, extraSteps } = options
+  const { timeout = 30_000, extraSteps, readOnly = false } = options
 
   describe(`scenario: ${scenarioName}`, function () {
     // Mocha uses `this.timeout()` inside the describe callback
@@ -80,6 +94,7 @@ export function describeWithScenario(
     this.timeout(timeout)
 
     let repo: TempGitRepo
+    let guard: ReadOnlyGuard | undefined
 
     before(async () => {
       const scenario = resolveScenario(scenarioName, 'describeWithScenario')
@@ -90,7 +105,15 @@ export function describeWithScenario(
       if (extraSteps && extraSteps.length > 0) {
         await chain(...extraSteps)(repo)
       }
+
+      if (readOnly) guard = await createReadOnlyGuard(repo, 'describeWithScenario')
     })
+
+    if (readOnly) {
+      afterEach(async function () {
+        await guard?.verify(this.currentTest?.fullTitle())
+      })
+    }
 
     after(async () => {
       await repo?.cleanup()
