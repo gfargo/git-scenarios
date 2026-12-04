@@ -29,6 +29,10 @@ export default defineConfig([
     // Shims __dirname/__filename for ESM output (used by scenarioCache.ts to
     // locate package.json at runtime without hand-syncing a version literal).
     shims: true,
+    // Keep `node:` prefixes. tsup strips them by default, which turns
+    // `node:test` into `test`: a builtin that only exists with the
+    // prefix, so the node-test adapter failed to load.
+    removeNodeProtocol: false,
     // Externalize peer deps and node builtins
     external: ['simple-git', '@modelcontextprotocol/sdk'],
   },
