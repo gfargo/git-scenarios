@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796422361670,
+  "lastUpdate": 1796425999343,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -3937,6 +3937,114 @@ window.BENCHMARK_DATA = {
             "value": 1938.04,
             "unit": "ms",
             "extra": "median 1938.04 ms"
+          }
+        ]
+      }
+    ],
+    "git-scenarios benchmarks (100 ms floor)": [
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "77071c3f78acb467a34fb53833c87701d31e1f4e",
+          "message": "ci: raise the benchmark noise floor to 100 ms (#167)\n\nThe 25 ms floor from #163 was still inside runner jitter:\nfixtures/bulkCommits-25 read 42.5 ms against a stored 25 ms on a\ndocs-only PR. Values under 100 ms are now reported at 100 ms, so a\nfast case alerts once it passes 150 ms. The slow cases (large-repo,\nper-commit runs, parallel runs) are unaffected.\n\nThe series is renamed again so the first floored-at-100 values are not\ncompared against values floored at 25 ms.",
+          "timestamp": "2026-12-04T18:12:04-05:00",
+          "tree_id": "9dfe72b7c2c574583f4d3416bb2cc20365474919",
+          "url": "https://github.com/gfargo/git-scenarios/commit/77071c3f78acb467a34fb53833c87701d31e1f4e"
+        },
+        "date": 1796425998944,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 70.77 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 777.41,
+            "unit": "ms",
+            "extra": "median 777.41 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 373.46,
+            "unit": "ms",
+            "extra": "median 373.46 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2064.74,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 939.8,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 4.6 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 21.97 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1512.36,
+            "unit": "ms",
+            "extra": "median 1512.36 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 367.49,
+            "unit": "ms",
+            "extra": "median 367.49 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 148.86,
+            "unit": "ms",
+            "extra": "median 148.86 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 430.26,
+            "unit": "ms",
+            "extra": "median 430.26 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 25.58 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 129.86,
+            "unit": "ms",
+            "extra": "median 129.86 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 1919.98,
+            "unit": "ms",
+            "extra": "median 1919.98 ms"
           }
         ]
       }
