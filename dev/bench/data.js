@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796436999091,
+  "lastUpdate": 1796441715803,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -4575,6 +4575,112 @@ window.BENCHMARK_DATA = {
             "value": 2222.63,
             "unit": "ms",
             "extra": "median 2222.63 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "367f8705ef0fd2b299783495caba200472a322b6",
+          "message": "feat: export hermeticSimpleGitOptions for consumer simple-git instances (#177)\n\nsimple-git 4 strips GIT_CONFIG_GLOBAL from the git processes it spawns\nunless it is listed in allowEnvironment, so the hermetic config never\nreached a consumer's own simpleGit() calls. A bare repo made that way got\ngit's built-in default branch (master on CI) while fixtures were on main.\n\nhermeticSimpleGitOptions(dirOrOptions) copies the options and allows\nGIT_CONFIG_GLOBAL and GIT_CONFIG_NOSYSTEM while a hermetic config is\napplied. The README's Hermetic git config section documents the gap.\n\nCloses #176",
+          "timestamp": "2026-12-04T22:34:06-05:00",
+          "tree_id": "e557f2f3fce078f64c4e6124dde3463a63caed5b",
+          "url": "https://github.com/gfargo/git-scenarios/commit/367f8705ef0fd2b299783495caba200472a322b6"
+        },
+        "date": 1796441715423,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 4.35 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 762.34,
+            "unit": "ms",
+            "extra": "median 762.34 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 336.92,
+            "unit": "ms",
+            "extra": "median 336.92 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 1982.14,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 858.33,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 3.89 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 19.12 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1547.13,
+            "unit": "ms",
+            "extra": "median 1547.13 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 336.63,
+            "unit": "ms",
+            "extra": "median 336.63 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 115.89,
+            "unit": "ms",
+            "extra": "median 115.89 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 416.41,
+            "unit": "ms",
+            "extra": "median 416.41 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 19.3 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 91.92 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 1863.58,
+            "unit": "ms",
+            "extra": "median 1863.58 ms"
           }
         ]
       }
