@@ -290,6 +290,24 @@ The check runs two git processes in parallel (`status --porcelain=v2 --branch` a
 
 Tests that need to write should go in their own block without `readOnly`, or use a per-test fixture such as Vitest's `scenarioTest`.
 
+The fixture doesn't have to be a registered scenario. `describeWithScenario` also takes a `Scenario` object (from `defineScenario`, registered or not) or a bare step, so a custom shared fixture keeps the build-once sharing and the `readOnly` check:
+
+```ts
+describeWithScenario(
+  chain(
+    addCommit({ message: 'init', files: { 'README.md': '# repo\n' } }),
+    switchToBranch('feature/x'),
+    bulkCommits(specs),
+  ),
+  (getRepo) => {
+    it('lists the feature commits', async () => { /* reads only */ })
+  },
+  { readOnly: true },
+)
+```
+
+The `describe` block is titled `scenario: inline` for a bare step, and with the scenario's name otherwise.
+
 ### Vitest (`test.extend` fixture)
 
 For Vitest users who prefer the idiomatic `test.extend` pattern over
@@ -511,7 +529,7 @@ Run `npm run bench:fixtures` to reproduce these on your machine. `BENCH_DIST=pat
 
 **Guidelines**
 
-- **Use `bulkCommits` for any run of more than a few commits.** It writes the whole run through one `git fast-import`, with the same SHAs as committing one by one. It falls back to `git commit` per spec when that could change the result (dirty work tree, installed hooks, signing, attributes). Pass `{ hooks: true }` when a test needs its hooks to fire.
+- **Use `bulkCommits` for any run of more than a few commits.** It writes the whole run through one `git fast-import`, with the same SHAs as committing one by one. It falls back to `git commit` per spec when that could change the result (dirty work tree, installed hooks, signing, attributes). Pass `{ hooks: true }` when a test needs its hooks to fire. A run that creates 100 objects or more lands in one pack instead of loose files under `.git/objects/xx/` (git's `fastimport.unpackLimit`; smaller runs are loose, as with `git commit`). A test that deletes or corrupts a loose object file should pass `{ loose: true }`, which keeps every object loose at no extra process cost.
 - **Share one repo across read-only tests.** `describeWithScenario` builds its scenario once per `describe` block. Add `readOnly: true` and each test is checked against a snapshot of the repo, so a test that writes fails right away instead of breaking later tests. Give tests that mutate the repo their own block, or a per-test fixture such as Vitest's `scenarioTest`.
 - **Cache scenarios you spin up often.** `{ cache: true }` builds a scenario once per library version and copies the template after that.
 - **Make git hermetic.** Load `@gfargo/git-scenarios/setup` as your runner's `globalSetup` (see [Hermetic git config](#hermetic-git-config)). Without it, a developer with `commit.gpgsign=true` runs gpg on every commit the code under test makes. That shows up as local timeouts while CI passes.
@@ -721,6 +739,21 @@ await chain(
   // repo is now mid-rebase with x.ts conflicted, REBASE_HEAD set
 )(repo)
 ```
+
+### "I need an interactive rebase stopped at a specific step"
+
+`startInteractiveRebase(onto)` stops at an `edit` on the first commit. To drive the rebase yourself, pass the todo lines; the rebase has to stop somewhere (an `edit`, a `break`, or a conflict):
+
+```ts
+const sha = async (rev: string) => (await repo.git.revparse([rev])).trim()
+const [one, two] = [await sha('HEAD~1'), await sha('HEAD')]
+
+// Swap the last two commits and reword the one that now conflicts.
+await startInteractiveRebase({ onto: 'HEAD~2', todo: [`reword ${two}`, `pick ${one}`] })(repo)
+// mid-rebase, stopped on the reword with its conflict in the work tree
+```
+
+Commits can be named by full or short SHA, or any ref git resolves when it reads the todo. Editors are stubbed, so `reword` and `squash` keep the existing messages, and commits the rebase writes get deterministic committer dates.
 
 ### "I need to test rename detection"
 
@@ -1420,6 +1453,7 @@ relative-time scenarios.
 | `startRebase(onto, { allowConflict? })` | Rebase current branch onto a ref — conflicts leave mid-rebase by default. |
 | `abortRebase()` | `git rebase --abort`. |
 | `continueRebase()` | `git rebase --continue` (after resolving conflicts). |
+| `startInteractiveRebase(onto, { todo? })` | `git rebase -i`, stopped at an `edit` on the first commit, or driven by your own `todo` lines until it stops at an `edit`, `break` or conflict. Also takes `{ onto, todo }`. |
 | `startBisect({ bad, good })` | Begin a bisect at HEAD's midpoint. |
 | `bisectStep(verdict)` | `'good'` / `'bad'` / `'skip'`. |
 | `resetBisect()` | `git bisect reset`. |

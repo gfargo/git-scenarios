@@ -6,7 +6,8 @@
  * the per-commit path), and compares the results.
  */
 
-import { chmod } from 'fs/promises'
+import { existsSync } from 'fs'
+import { chmod, readdir, rm } from 'fs/promises'
 import { join } from 'path'
 
 import { createTempGitRepo, type TempGitRepo } from '../tempGitRepo'
@@ -74,7 +75,12 @@ async function recordGitCommands(fn: () => Promise<void>): Promise<string[]> {
   const commands: string[] = []
   cp.spawn = ((cmd: string, args?: readonly string[], ...rest: unknown[]) => {
     if (String(cmd).endsWith('git')) {
-      commands.push((args ?? []).find((a) => !a.startsWith('-')) ?? '')
+      // The subcommand: the first argument that isn't an option or the
+      // value of a leading `-c name=value`.
+      const list = [...(args ?? [])]
+      let i = 0
+      while (i < list.length && list[i].startsWith('-')) i += list[i] === '-c' ? 2 : 1
+      commands.push(list[i] ?? '')
     }
     return (original as (...a: unknown[]) => unknown)(cmd, args, ...rest)
   }) as typeof cp.spawn
@@ -165,6 +171,50 @@ describe('bulkCommits fast path', () => {
       return repo.git.raw(['log', '--format=%H %ad', '--date=iso-strict'])
     }
     expect(await build({})).toBe(await build({ hooks: true }))
+  })
+})
+
+describe('bulkCommits object storage', () => {
+  // 25 specs × (commit + tree + subtree + 2 blobs) is well over git's
+  // default fastimport.unpackLimit of 100.
+  const packs = async (repo: TempGitRepo) =>
+    (await readdir(join(repo.path, '.git', 'objects', 'pack')).catch(() => [] as string[])).filter((f) =>
+      f.endsWith('.pack'),
+    )
+  const looseFile = (repo: TempGitRepo, sha: string) => join(repo.path, '.git', 'objects', sha.slice(0, 2), sha.slice(2))
+
+  it('packs a large run by default', async () => {
+    const repo = await fresh()
+    await bulkCommits(SPECS)(repo)
+    expect(await packs(repo)).toHaveLength(1)
+    const head = (await repo.git.revparse(['HEAD'])).trim()
+    expect(existsSync(looseFile(repo, head))).toBe(false)
+  })
+
+  it('keeps a small run loose, as git does below the unpack limit', async () => {
+    const repo = await fresh()
+    await bulkCommits(SPECS.slice(0, 2))(repo)
+    expect(await packs(repo)).toHaveLength(0)
+    expect(existsSync(looseFile(repo, (await repo.git.revparse(['HEAD'])).trim()))).toBe(true)
+  })
+
+  it('writes every object loose with loose: true, still through one fast-import', async () => {
+    const repo = await fresh()
+    const commands = await recordGitCommands(() => bulkCommits(SPECS, { loose: true })(repo))
+    expect(commands.filter((c) => c === 'fast-import')).toHaveLength(1)
+    expect(commands).not.toContain('commit')
+    expect(await packs(repo)).toHaveLength(0)
+    const head = (await repo.git.revparse(['HEAD'])).trim()
+    expect(existsSync(looseFile(repo, head))).toBe(true)
+
+    // Same commits as the default path.
+    const other = await fresh()
+    await bulkCommits(SPECS)(other)
+    expect((await other.git.revparse(['HEAD'])).trim()).toBe(head)
+
+    // The corruption pattern from #175: deleting the loose object breaks it.
+    await rm(looseFile(repo, head))
+    await expect(repo.git.raw(['cat-file', '-t', head])).rejects.toThrow()
   })
 })
 

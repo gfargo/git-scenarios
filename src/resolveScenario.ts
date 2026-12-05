@@ -7,6 +7,7 @@
  * framework adapters.
  */
 
+import type { Step } from './atoms/types'
 import type { Scenario } from './scenarios/types'
 import { ScenarioNotFoundError } from './errors'
 import { findRegistered, listRegistered } from './registry'
@@ -28,4 +29,28 @@ export function resolveScenario(name: string, _origin?: string): Scenario {
     throw new ScenarioNotFoundError(name, availableScenarios)
   }
   return scenario
+}
+
+/**
+ * What `describeWithScenario` accepts: a registered scenario's name, a
+ * `Scenario` object (for instance from `defineScenario`, registered or
+ * not), or a bare `Step` such as a `chain(...)` of atoms.
+ */
+export type ScenarioSource = string | Scenario | Step
+
+/**
+ * Resolve a {@link ScenarioSource} to the step that builds the repo.
+ * Names go through {@link resolveScenario}.
+ */
+export function resolveScenarioSource(source: ScenarioSource, origin?: string): Step {
+  if (typeof source === 'string') return resolveScenario(source, origin).setup
+  if (typeof source === 'function') return source
+  return source.setup
+}
+
+/** The name shown in a `describe` title: the scenario's name, or `inline` for a bare step. */
+export function scenarioLabel(source: ScenarioSource): string {
+  if (typeof source === 'string') return source
+  if (typeof source === 'function') return 'inline'
+  return source.name
 }

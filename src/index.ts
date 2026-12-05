@@ -181,6 +181,7 @@ export {
   type BulkCommitSpec,
   type BulkCommitsOptions,
   type SetConfigOptions,
+  type StartInteractiveRebaseOptions,
 } from './atoms'
 
 export {
