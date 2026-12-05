@@ -1,6 +1,8 @@
-import { existsSync, mkdtempSync, rmSync } from 'fs'
+import { execFileSync } from 'child_process'
+import { chmodSync, existsSync, mkdtempSync, rmSync, writeFileSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
+import { GitCommandError, InvalidArgumentError } from '../errors'
 import { createTempGitRepo, type TempGitRepo } from '../tempGitRepo'
 import {
     abortCherryPick,
@@ -301,6 +303,63 @@ describe('setConfig', () => {
 
       const after = await repo.git.raw(['config', '--list', '--local'])
       expect(after).not.toContain('coco.test')
+    })
+  })
+
+  // Keys simple-git refuses to set (#173). Each makes git run a program.
+  it.each([
+    ['remote.origin.uploadpack', 'sleep 60; git-upload-pack'],
+    ['core.editor', 'true'],
+    ['diff.external', 'my-diff-tool'],
+    ['core.pager', 'cat'],
+    ['core.sshCommand', 'ssh -o BatchMode=yes'],
+  ])('refuses %s without unsafe, naming the option', async (key, value) => {
+    await withRepo(async (repo) => {
+      const attempt = setConfig(key, value)(repo)
+      await expect(attempt).rejects.toBeInstanceOf(InvalidArgumentError)
+      await expect(setConfig(key, value)(repo)).rejects.toThrow(/unsafe: true/)
+    })
+  })
+
+  it.each([
+    ['remote.origin.uploadpack', 'sleep 60; git-upload-pack'],
+    ['core.editor', 'true'],
+    ['diff.external', 'my-diff-tool'],
+    ['core.pager', 'cat'],
+    ['core.sshCommand', 'ssh -o BatchMode=yes'],
+  ])('sets %s with unsafe: true', async (key, value) => {
+    await withRepo(async (repo) => {
+      await setConfig(key, value, { unsafe: true })(repo)
+      const out = execFileSync('git', ['config', '--local', '--get', key], { cwd: repo.path, encoding: 'utf8' })
+      expect(out.trim()).toBe(value)
+    })
+  })
+
+  // The fake tool is a shell script; the value tests above cover Windows.
+  const ifPosix = process.platform === 'win32' ? it.skip : it
+
+  ifPosix('makes git use the value: diff.external runs the program', async () => {
+    await withRepo(async (repo) => {
+      await seedMain(repo)
+      const script = join(repo.path, '.git', 'fake-diff.sh')
+      writeFileSync(script, '#!/bin/sh\necho "external diff for $1"\n')
+      chmodSync(script, 0o755)
+      await setConfig('diff.external', script.replace(/\\/g, '/'), { unsafe: true })(repo)
+      await repo.writeFile('README.md', 'changed\n')
+      const out = execFileSync('git', ['diff', '--ext-diff'], { cwd: repo.path, encoding: 'utf8' })
+      expect(out).toContain('external diff for README.md')
+    })
+  })
+
+  it('unsets with unsafe: true, and reports git failures as GitCommandError', async () => {
+    await withRepo(async (repo) => {
+      await setConfig('core.editor', 'true', { unsafe: true })(repo)
+      await setConfig('core.editor', '', { unsafe: true, unset: true })(repo)
+      const list = await repo.git.raw(['config', '--list', '--local'])
+      expect(list).not.toContain('core.editor')
+      // --unset on a missing key exits 5.
+      const missing = setConfig('core.editor', '', { unsafe: true, unset: true })(repo)
+      await expect(missing).rejects.toBeInstanceOf(GitCommandError)
     })
   })
 })

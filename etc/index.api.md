@@ -590,9 +590,13 @@ export type SeededFileSpec = {
 };
 
 // @public
-export function setConfig(key: string, value: string, options?: {
+export function setConfig(key: string, value: string, options?: SetConfigOptions): Step;
+
+// @public
+export type SetConfigOptions = {
     unset?: boolean;
-}): Step;
+    unsafe?: boolean;
+};
 
 // @public
 export function setRemoteRef(remote: string, branch: string, sha: string): Step;

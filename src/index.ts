@@ -180,6 +180,7 @@ export {
   type GitHookName,
   type BulkCommitSpec,
   type BulkCommitsOptions,
+  type SetConfigOptions,
 } from './atoms'
 
 export {
