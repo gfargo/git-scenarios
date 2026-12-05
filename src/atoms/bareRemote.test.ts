@@ -27,7 +27,7 @@ describe('createBareRepo', () => {
     try {
       const bare = await createBareRepo()
       repos.push(bare)
-      expect(bare.path).toBe(realpathSync(bare.path))
+      expect(bare.path).toBe(realpathSync.native(bare.path))
       expect(readFileSync(join(bare.path, 'HEAD'), 'utf8')).toBe('ref: refs/heads/main\n')
       expect((await bare.git.raw(['rev-parse', '--is-bare-repository'])).trim()).toBe('true')
     } finally {
@@ -42,7 +42,7 @@ describe('createBareRepo', () => {
   })
 
   it('takes an exact dir and refuses a non-empty one', async () => {
-    const scratch = realpathSync(await mkdtemp(join(tmpdir(), 'git-scenarios-bare-test-')))
+    const scratch = realpathSync.native(await mkdtemp(join(tmpdir(), 'git-scenarios-bare-test-')))
     try {
       const bare = await createBareRepo({ dir: join(scratch, 'nested', 'r.git') })
       expect(bare.path).toBe(join(scratch, 'nested', 'r.git'))
@@ -59,7 +59,7 @@ describe('withBareRemote', () => {
 
   beforeEach(async () => {
     repo = await createTempGitRepo()
-    scratch = realpathSync(await mkdtemp(join(tmpdir(), 'git-scenarios-bare-test-')))
+    scratch = realpathSync.native(await mkdtemp(join(tmpdir(), 'git-scenarios-bare-test-')))
   })
 
   afterEach(async () => {
@@ -73,7 +73,7 @@ describe('withBareRemote', () => {
     await chain(init, withBareRemote(), addCommit({ message: 'local', files: { 'a.txt': 'a\n' } }))(repo)
 
     const url = git(repo.path, 'remote', 'get-url', 'origin')
-    expect(url).toBe(join(realpathSync(repo.path), '.git', BARE_REMOTES_DIR, 'origin.git'))
+    expect(url).toBe(join(realpathSync.native(repo.path), '.git', BARE_REMOTES_DIR, 'origin.git'))
     expect(git(repo.path, 'rev-parse', '--abbrev-ref', 'main@{upstream}')).toBe('origin/main')
     expect(git(repo.path, 'rev-list', '--left-right', '--count', 'main...origin/main')).toBe('1\t0')
     expect(git(repo.path, 'status', '--porcelain')).toBe('')
@@ -88,7 +88,8 @@ describe('withBareRemote', () => {
     await chain(init, withBareRemote())(repo)
     const clone = join(scratch, 'clone')
     git(scratch, 'clone', '-q', git(repo.path, 'remote', 'get-url', 'origin'), clone)
-    git(clone, 'commit', '-q', '--allow-empty', '-m', 'upstream only')
+    // The clone has no identity of its own and CI has no global config.
+    git(clone, '-c', 'user.name=Upstream', '-c', 'user.email=up@example.com', 'commit', '-q', '--allow-empty', '-m', 'upstream only')
     git(clone, 'push', '-q', 'origin', 'main')
     git(repo.path, 'fetch', '-q', 'origin')
     expect(git(repo.path, 'rev-list', '--left-right', '--count', 'main...origin/main')).toBe('0\t1')
@@ -138,7 +139,7 @@ describe('withBareRemote', () => {
     const served = await materializeCached(scenario)
     try {
       const url = git(served.path, 'remote', 'get-url', 'origin')
-      expect(url.startsWith(realpathSync(served.path))).toBe(true)
+      expect(url.startsWith(realpathSync.native(served.path))).toBe(true)
       expect(git(served.path, 'rev-list', '--left-right', '--count', 'main...origin/main')).toBe('0\t0')
       const entries = await readdir(cacheRoot()).catch(() => [] as string[])
       expect(entries.find((e) => e.startsWith('bare-remote-cache-test'))).toBeUndefined()
