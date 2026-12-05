@@ -1143,6 +1143,35 @@ const repo = await createTempGitRepo()
 // no commits, no files — you build everything from here
 ```
 
+`repo.path` is canonical: symlinks are resolved, so it is the same string `git rev-parse --show-toplevel` prints. On macOS that means `/private/var/folders/…` rather than the `/var/folders/…` that `os.tmpdir()` returns, and you don't need `fs.realpathSync(repo.path)` to compare paths.
+
+### Choosing where the repo goes
+
+By default each repo gets a fresh directory under `os.tmpdir()`. When a test needs repos at fixed places relative to each other (a repo inside an allowed root, a sibling outside it, a symlink target), say where:
+
+```ts
+// Exactly this path. Parents are created; the directory must be missing or empty.
+const inside = await createTempGitRepo({ dir: join(root, 'allowed', 'project') })
+
+// A fresh, uniquely named directory under this parent.
+const outside = await createTempGitRepo({ parent: join(root, 'elsewhere') })
+```
+
+`spinUpScenario` and `fromScenario` take the same options, with or without `cache: true`. `cleanup()` removes the directory, including one you named with `dir`.
+
+### `openRepo(path)` — a handle for a repo that already exists
+
+For a repo built some other way (moved with `fs.rename`, cloned, made by another tool), `openRepo` returns the same handle `createTempGitRepo` does, so atoms like `bulkCommits` and helpers like `writeFile` work on it. It doesn't change the repo: no `git init`, no config. It accepts a work tree or a bare repository, and throws `InvalidArgumentError` for anything else.
+
+```ts
+import { openRepo, bulkCommits } from '@gfargo/git-scenarios'
+
+const repo = await openRepo(join(root, 'project'))
+await bulkCommits([{ message: 'more', files: { 'b.ts': 'b\n' } }])(repo)
+```
+
+Its `cleanup()` deletes the directory, as every handle's does.
+
 ### `fromScenario(name, ...extraSteps)` — scenario + extras in one call
 
 When you need a scenario plus a few extra atoms on top:
