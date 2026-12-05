@@ -28,7 +28,7 @@
  */
 
 import { readFileSync } from 'fs'
-import { cp, mkdir, mkdtemp, readdir, readFile, rename, rm, stat, writeFile } from 'fs/promises'
+import { cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'fs/promises'
 import { tmpdir } from 'os'
 import { dirname, join } from 'path'
 
@@ -36,6 +36,7 @@ import { BARE_REMOTES_DIR } from './atoms/bareRemote'
 import { getCommitClockCount, resetCommitClock, setCommitClockCount } from './commitClock'
 import { allScenarios } from './scenarios'
 import type { Scenario } from './scenarios/types'
+import { allocateRepoDir } from './repoDir'
 import {
   createTempGitRepo,
   wrapRepoAtPath,
@@ -170,7 +171,21 @@ async function buildTemplate(
   // Return the already-built repo so the caller can use it directly
   // without a second cold replay.
   if (await isUncacheable(staging)) {
-    return wrapRepoAtPath(staging, options)
+    if (options.dir === undefined && options.parent === undefined) {
+      return wrapRepoAtPath(staging, options)
+    }
+    // The caller chose where the repo goes, and a repo with worktrees or
+    // submodules can't be moved there (both record absolute paths).
+    // Replay it in place instead.
+    await repo.cleanup()
+    const placed = await createTempGitRepo(options)
+    try {
+      await scenario.setup(placed)
+    } catch (err) {
+      await placed.cleanup()
+      throw err
+    }
+    return placed
   }
 
   // Persist the commit-clock counter so copies start the clock at the
@@ -276,9 +291,10 @@ export async function materializeCached(
   const template = templateOrRepo
   const clockCount = await readClockCount(template)
 
-  // mkdtemp creates an empty placeholder; remove it so fs.cp can write
-  // the destination as a proper directory copy of the template.
-  const dest = await mkdtemp(join(tmpdir(), 'git-scenarios-'))
+  // allocateRepoDir creates an empty placeholder (and resolves its real
+  // path); remove it so fs.cp can write the destination as a proper
+  // directory copy of the template.
+  const dest = await allocateRepoDir(options)
   await rm(dest, { recursive: true, force: true })
   await cp(template, dest, { recursive: true })
 

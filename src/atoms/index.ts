@@ -81,7 +81,7 @@ export {
 export { startRebase, abortRebase, continueRebase, startInteractiveRebase } from './rebase'
 export { addSubmodule, pinSubmodule } from './submodule'
 export { addWorktree, removeWorktree, lockWorktree, unlockWorktree } from './worktrees'
-export { setConfig } from './config'
+export { setConfig, type SetConfigOptions } from './config'
 export {
   onBranch,
   insideSubmodule,

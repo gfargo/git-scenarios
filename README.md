@@ -680,7 +680,7 @@ const url = (await repo.git.remote(['get-url', 'origin']))!.trim()
 
 Options: `name` (default `origin`), `branch` (default: the checked-out branch), `push: false` for an empty remote. The bare repo lives inside the fixture's `.git` (`.git/scenario-remotes/<name>.git`), so it goes away with `repo.cleanup()` and never shows up in `git status`. Repos that use it are replayed rather than served from the `cache: true` template cache, since a copy would still point at the original's remote.
 
-Its `HEAD` points at the pushed branch. That matters: a bare repo made with a plain `git init --bare` takes `init.defaultBranch`, or git's built-in `master` on most CI images, and a clone of it lands on an unborn branch while your fixture is on `main`. For a standalone bare repo, `createBareRepo({ head?, dir? })` returns a handle with the same guarantee:
+Its `HEAD` points at the pushed branch. That matters: a bare repo made with a plain `git init --bare` takes `init.defaultBranch`, or git's built-in `master` on most CI images, and a clone of it lands on an unborn branch while your fixture is on `main`. For a standalone bare repo, `createBareRepo({ head?, dir?, parent? })` returns a handle with the same guarantee:
 
 ```ts
 import { createBareRepo } from '@gfargo/git-scenarios'
@@ -720,6 +720,18 @@ await chain(
   setConfig('user.signingkey', 'ABC123'),
 )(repo)
 ```
+
+Keys that make git run a program are refused by simple-git unless you opt in, and `setConfig` throws an `InvalidArgumentError` that says so. Pass `{ unsafe: true }` for them; the value is then written by running `git config` directly, the same way under simple-git 3 and 4, and only in the repo's local config:
+
+```ts
+await chain(
+  setConfig('remote.origin.uploadpack', 'sleep 60; git-upload-pack', { unsafe: true }), // a fetch that hangs
+  setConfig('core.editor', 'true', { unsafe: true }),
+  setConfig('diff.external', '/path/to/fake-diff.sh', { unsafe: true }),
+)(repo)
+```
+
+Keys that need it include `core.editor`, `core.pager`, `core.sshCommand`, `core.hooksPath`, `core.fsmonitor`, `core.askPass`, `core.gitProxy`, `diff.external`, `diff.<driver>.command`, `merge.<driver>.driver`, `filter.<driver>.clean`/`smudge`, `remote.<name>.uploadpack`/`receivepack`, `sequence.editor`, `credential.helper`, `gpg.program`, `protocol.allow` and `alias.*`. simple-git 4 also refuses `pager.<cmd>` and `interactive.diffFilter`. If you're unsure, try without: the error names the option.
 
 ### "I need a mid-rebase conflict"
 
@@ -1169,6 +1181,35 @@ const repo = await createTempGitRepo()
 // no commits, no files — you build everything from here
 ```
 
+`repo.path` is canonical: symlinks are resolved, so it is the same string `git rev-parse --show-toplevel` prints. On macOS that means `/private/var/folders/…` rather than the `/var/folders/…` that `os.tmpdir()` returns, and you don't need `fs.realpathSync(repo.path)` to compare paths.
+
+### Choosing where the repo goes
+
+By default each repo gets a fresh directory under `os.tmpdir()`. When a test needs repos at fixed places relative to each other (a repo inside an allowed root, a sibling outside it, a symlink target), say where:
+
+```ts
+// Exactly this path. Parents are created; the directory must be missing or empty.
+const inside = await createTempGitRepo({ dir: join(root, 'allowed', 'project') })
+
+// A fresh, uniquely named directory under this parent.
+const outside = await createTempGitRepo({ parent: join(root, 'elsewhere') })
+```
+
+`spinUpScenario` and `fromScenario` take the same options, with or without `cache: true`. `cleanup()` removes the directory, including one you named with `dir`.
+
+### `openRepo(path)` — a handle for a repo that already exists
+
+For a repo built some other way (moved with `fs.rename`, cloned, made by another tool), `openRepo` returns the same handle `createTempGitRepo` does, so atoms like `bulkCommits` and helpers like `writeFile` work on it. It doesn't change the repo: no `git init`, no config. It accepts a work tree or a bare repository, and throws `InvalidArgumentError` for anything else.
+
+```ts
+import { openRepo, bulkCommits } from '@gfargo/git-scenarios'
+
+const repo = await openRepo(join(root, 'project'))
+await bulkCommits([{ message: 'more', files: { 'b.ts': 'b\n' } }])(repo)
+```
+
+Its `cleanup()` deletes the directory, as every handle's does.
+
 ### `fromScenario(name, ...extraSteps)` — scenario + extras in one call
 
 When you need a scenario plus a few extra atoms on top:
@@ -1429,7 +1470,7 @@ relative-time scenarios.
 
 | Atom | What it does |
 |---|---|
-| `setConfig(key, value, { unset? })` | Local `git config <key> <value>`, or `--unset` when `unset: true`. |
+| `setConfig(key, value, { unset?, unsafe? })` | Local `git config <key> <value>`, or `--unset` when `unset: true`. `unsafe: true` writes keys simple-git refuses (`core.editor`, `diff.external`, `remote.<name>.uploadpack`, …). |
 
 #### Scoping (apply atoms to a different context)
 

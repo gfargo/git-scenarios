@@ -167,6 +167,7 @@ export type CreateBareRepoOptions = {
     autoCleanup?: boolean;
     head?: string;
     dir?: string;
+    parent?: string;
 };
 
 // @public
@@ -188,6 +189,8 @@ export function createTempGitRepo(options?: CreateTempGitRepoOptions): Promise<T
 export type CreateTempGitRepoOptions = {
     autoCleanup?: boolean;
     cache?: boolean;
+    dir?: string;
+    parent?: string;
 };
 
 // @public
@@ -425,6 +428,14 @@ export const multiRemoteWithTrackingScenario: Scenario;
 export function onBranch(name: string, step: Step): Step;
 
 // @public
+export function openRepo(path: string, options?: OpenRepoOptions): Promise<TempGitRepo>;
+
+// @public
+export type OpenRepoOptions = {
+    autoCleanup?: boolean;
+};
+
+// @public
 export const orphanBranchScenario: Scenario;
 
 // @public
@@ -590,9 +601,13 @@ export type SeededFileSpec = {
 };
 
 // @public
-export function setConfig(key: string, value: string, options?: {
+export function setConfig(key: string, value: string, options?: SetConfigOptions): Step;
+
+// @public
+export type SetConfigOptions = {
     unset?: boolean;
-}): Step;
+    unsafe?: boolean;
+};
 
 // @public
 export function setRemoteRef(remote: string, branch: string, sha: string): Step;

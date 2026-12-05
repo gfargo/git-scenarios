@@ -44,9 +44,11 @@ export { fromScenario, type FromScenarioOptions } from './fromScenario'
 export {
   createTempGitRepo,
   createBareRepo,
+  openRepo,
   type TempGitRepo,
   type CreateTempGitRepoOptions,
   type CreateBareRepoOptions,
+  type OpenRepoOptions,
 } from './tempGitRepo'
 export {
   useHermeticGitConfig,
@@ -182,6 +184,7 @@ export {
   type BulkCommitSpec,
   type WithBareRemoteOptions,
   type BulkCommitsOptions,
+  type SetConfigOptions,
 } from './atoms'
 
 export {

@@ -2,19 +2,18 @@ import {
   access,
   appendFile,
   mkdir,
-  mkdtemp,
-  readdir,
   readFile as readFileFs,
   realpath,
   rm,
+  stat,
   writeFile as writeFileContent,
 } from 'fs/promises'
 import { constants, rmSync } from 'fs'
-import { tmpdir } from 'os'
 import { dirname, join, resolve } from 'path'
 import { simpleGit, type SimpleGit } from 'simple-git'
 
 import { InvalidArgumentError } from './errors'
+import { allocateRepoDir } from './repoDir'
 
 import { nextCommitDate, resetCommitClock } from './commitClock'
 import { datePin, gitAt } from './atoms/gitEnv'
@@ -29,7 +28,12 @@ import { snapshotRepo, type RepoSnapshot } from './snapshot'
  * safety net.
  */
 export type TempGitRepo = {
-  /** Absolute path to the temp directory containing the repo. */
+  /**
+   * Absolute path to the directory containing the repo, with symlinks
+   * resolved: the same string `git rev-parse --show-toplevel` prints.
+   * On macOS that is `/private/var/folders/…`, not the `/var/folders/…`
+   * that `os.tmpdir()` returns.
+   */
   path: string
   /** Pre-configured `simple-git` instance bound to `path`. */
   git: SimpleGit
@@ -88,6 +92,28 @@ export type CreateTempGitRepoOptions = {
    * Default: false.
    */
   cache?: boolean
+  /**
+   * Create the repo at exactly this path instead of a fresh temp
+   * directory. Missing parent directories are created. The directory
+   * must not exist yet or be empty. `cleanup()` removes it.
+   *
+   * For tests that need repos at fixed places relative to each other
+   * (a repo inside an allowed root, a sibling outside it). Can't be
+   * combined with `parent`.
+   */
+  dir?: string
+  /**
+   * Create the repo in a fresh uniquely named directory under `parent`
+   * (created if missing) instead of under `os.tmpdir()`. Can't be
+   * combined with `dir`.
+   */
+  parent?: string
+}
+
+/** Options for {@link openRepo}. */
+export type OpenRepoOptions = {
+  /** Same as {@link CreateTempGitRepoOptions.autoCleanup}. Default: false. */
+  autoCleanup?: boolean
 }
 
 /**
@@ -199,14 +225,16 @@ function makeRepoHandle(
  * Costs a single git process (`git init`); the branch and config are
  * written to `.git/` directly.
  *
+ * The repo goes in a fresh directory under `os.tmpdir()`, or where the
+ * `dir` / `parent` options say. `repo.path` has symlinks resolved.
+ *
  * @param options - Configuration options
  * @returns A TempGitRepo handle with path, git instance, and helpers
  */
 export async function createTempGitRepo(
   options: CreateTempGitRepoOptions = {},
 ): Promise<TempGitRepo> {
-  const TEMP_PREFIX = 'git-scenarios-'
-  const repoPath = await mkdtemp(join(tmpdir(), TEMP_PREFIX))
+  const repoPath = await allocateRepoDir(options)
   const git = simpleGit(repoPath)
 
   // One git process. `git init` still does the platform probing
@@ -238,8 +266,14 @@ export type CreateBareRepoOptions = {
   /**
    * Create the bare repo at exactly this path (parents are created; it
    * must not exist yet or be empty) instead of a fresh temp directory.
+   * Same as {@link CreateTempGitRepoOptions.dir}.
    */
   dir?: string
+  /**
+   * Create the bare repo in a fresh directory under `parent`. Same as
+   * {@link CreateTempGitRepoOptions.parent}.
+   */
+  parent?: string
 }
 
 /**
@@ -264,28 +298,49 @@ export type CreateBareRepoOptions = {
  */
 export async function createBareRepo(options: CreateBareRepoOptions = {}): Promise<TempGitRepo> {
   const head = options.head ?? 'main'
-  let repoPath: string
-  if (options.dir !== undefined) {
-    const target = resolve(options.dir)
-    const entries = await readdir(target).catch((err: NodeJS.ErrnoException) => {
-      if (err.code === 'ENOENT') return [] as string[]
-      throw err
-    })
-    if (entries.length > 0) {
-      throw new InvalidArgumentError({
-        parameterName: 'dir',
-        constraint: `${target} is not empty`,
-        atomName: 'createBareRepo',
-      })
-    }
-    await mkdir(target, { recursive: true })
-    repoPath = await realpath(target)
-  } else {
-    repoPath = await realpath(await mkdtemp(join(tmpdir(), 'git-scenarios-bare-')))
-  }
+  const repoPath = await allocateRepoDir({ dir: options.dir, parent: options.parent })
   await gitAt(repoPath).raw(['init', '--bare', '-q'])
   await writeFileContent(join(repoPath, 'HEAD'), `ref: refs/heads/${head}\n`)
   return makeRepoHandle(repoPath, simpleGit(repoPath), { autoCleanup: options.autoCleanup })
+}
+
+/**
+ * Get a full repo handle for a git repository that already exists on
+ * disk: one built by hand, moved with `fs.rename`, cloned, or made by
+ * another tool. Atoms that need a whole handle (`bulkCommits`,
+ * `writeFiles`, …) work on it like on one from `createTempGitRepo`.
+ *
+ * Nothing in the repo changes: no `git init`, no identity config. The
+ * handle's `path` is the canonical form of `path`. Its `cleanup()`
+ * deletes the directory, as it does for any other handle.
+ *
+ *   renameSync(built.path, join(root, 'project'))
+ *   const repo = await openRepo(join(root, 'project'))
+ *   await bulkCommits(specs)(repo)
+ *
+ * Throws `InvalidArgumentError` when `path` is not a directory holding
+ * a work tree (a `.git` entry) or a bare repository.
+ */
+export async function openRepo(path: string, options: OpenRepoOptions = {}): Promise<TempGitRepo> {
+  const fail = (constraint: string): never => {
+    throw new InvalidArgumentError({ parameterName: 'path', constraint, atomName: 'openRepo' })
+  }
+  let repoPath: string
+  try {
+    repoPath = await realpath(resolve(path))
+  } catch {
+    return fail(`${resolve(path)} does not exist`)
+  }
+  if (!(await stat(repoPath)).isDirectory()) fail(`${repoPath} is not a directory`)
+  const has = async (entry: string) =>
+    access(join(repoPath, entry), constants.F_OK).then(
+      () => true,
+      () => false,
+    )
+  const isWorkTree = await has('.git')
+  const isBare = !isWorkTree && (await has('HEAD')) && (await has('objects')) && (await has('refs'))
+  if (!isWorkTree && !isBare) fail(`${repoPath} is not a git repository`)
+  return wrapRepoAtPath(repoPath, { autoCleanup: options.autoCleanup })
 }
 
 /**
