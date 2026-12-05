@@ -76,7 +76,13 @@ export {
   resetBisect,
   resetTo,
 } from './operations'
-export { startRebase, abortRebase, continueRebase, startInteractiveRebase } from './rebase'
+export {
+  startRebase,
+  abortRebase,
+  continueRebase,
+  startInteractiveRebase,
+  type StartInteractiveRebaseOptions,
+} from './rebase'
 export { addSubmodule, pinSubmodule } from './submodule'
 export { addWorktree, removeWorktree, lockWorktree, unlockWorktree } from './worktrees'
 export { setConfig } from './config'

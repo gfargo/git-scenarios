@@ -171,6 +171,7 @@ export {
   type GitHookName,
   type BulkCommitSpec,
   type BulkCommitsOptions,
+  type StartInteractiveRebaseOptions,
 } from './atoms'
 
 export {

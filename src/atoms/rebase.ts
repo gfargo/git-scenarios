@@ -143,8 +143,41 @@ export function continueRebase(): Step {
  *
  * The repo must have enough commits for `onto` to be resolvable — at
  * least 2 commits for `HEAD~1`, 4 commits for `HEAD~3`, etc.
+ *
+ * ## Custom todo
+ *
+ * Pass `todo` to replace git's todo list with your own lines, in git's
+ * format (`pick`, `reword`, `edit`, `squash`, `fixup`, `drop`, `exec`,
+ * `break`, …). Commits can be named by any revision git can resolve
+ * when it reads the todo: a full or abbreviated SHA, or a ref.
+ *
+ *   startInteractiveRebase({
+ *     onto: 'HEAD~2',
+ *     todo: [`pick ${second}`, `reword ${first}`], // swapped: the reword stops on a conflict
+ *   })
+ *
+ * The rebase must stop somewhere: at an `edit`, a `break`, or a
+ * conflict. A todo that runs to the end throws, since the point of the
+ * atom is the in-progress state. Editors are stubbed (`GIT_EDITOR=:`),
+ * so `reword` and `squash` keep the existing messages, and commits the
+ * rebase writes get the next deterministic committer date.
  */
-export function startInteractiveRebase(onto: string): Step {
+/** Object form of {@link startInteractiveRebase}'s arguments. */
+export type StartInteractiveRebaseOptions = {
+  /** Upstream to rebase onto, as in `git rebase -i <onto>`. */
+  onto: string
+  /** Replace git's todo with these lines. See "Custom todo" above. */
+  todo?: string[]
+}
+
+export function startInteractiveRebase(onto: string, options?: { todo?: string[] }): Step
+export function startInteractiveRebase(options: StartInteractiveRebaseOptions): Step
+export function startInteractiveRebase(
+  ontoOrOptions: string | StartInteractiveRebaseOptions,
+  maybeOptions: { todo?: string[] } = {},
+): Step {
+  const { onto, todo } =
+    typeof ontoOrOptions === 'string' ? { onto: ontoOrOptions, todo: maybeOptions.todo } : ontoOrOptions
   return async (repo) => {
     await requireCommits(repo, 'startInteractiveRebase')
 
@@ -154,20 +187,29 @@ export function startInteractiveRebase(onto: string): Step {
     const scriptDir = await mkdtemp(join(tmpdir(), 'gsed-'))
     const scriptPath = join(scriptDir, 'seq.cjs')
     try {
+      const todoPath = join(scriptDir, 'todo')
+      if (todo) await writeFile(todoPath, todo.join('\n') + '\n')
       await writeFile(
         scriptPath,
-        [
-          '#!/usr/bin/env node',
-          "const {readFileSync,writeFileSync}=require('fs')",
-          'const f=process.argv[2]',
-          "const lines=readFileSync(f,'utf8').split('\\n')",
-          'let done=false',
-          'const out=lines.map(l=>{',
-          "  if(!done&&l.startsWith('pick ')){done=true;return'edit'+l.slice(4)}",
-          '  return l',
-          '})',
-          "writeFileSync(f,out.join('\\n'))",
-        ].join('\n'),
+        todo
+          ? [
+              // Replace git's todo with the caller's lines.
+              '#!/usr/bin/env node',
+              "const {copyFileSync}=require('fs')",
+              `copyFileSync(${JSON.stringify(todoPath)},process.argv[2])`,
+            ].join('\n')
+          : [
+              '#!/usr/bin/env node',
+              "const {readFileSync,writeFileSync}=require('fs')",
+              'const f=process.argv[2]',
+              "const lines=readFileSync(f,'utf8').split('\\n')",
+              'let done=false',
+              'const out=lines.map(l=>{',
+              "  if(!done&&l.startsWith('pick ')){done=true;return'edit'+l.slice(4)}",
+              '  return l',
+              '})',
+              "writeFileSync(f,out.join('\\n'))",
+            ].join('\n'),
       )
       await chmod(scriptPath, 0o755)
 
@@ -187,6 +229,11 @@ export function startInteractiveRebase(onto: string): Step {
             ...process.env,
             GIT_SEQUENCE_EDITOR: seqEditor,
             GIT_EDITOR: ':',
+            // A custom todo can reorder or reword, which writes new
+            // commits; pin their committer date like continueRebase does.
+            // The default todo only fast-forwards to the first commit, so
+            // it leaves the commit clock alone.
+            ...(todo ? { GIT_COMMITTER_DATE: nextCommitDate(repo.path) } : {}),
           },
         })
         // git ≥ 2.26 exits 0 when pausing at an 'edit' action.
@@ -197,9 +244,13 @@ export function startInteractiveRebase(onto: string): Step {
 
       if (!existsSync(await gitDirPath(repo, 'rebase-merge'))) {
         throw new Error(
-          'startInteractiveRebase: .git/rebase-merge/ is absent — the ' +
-            'interactive rebase did not pause at the edit step. ' +
-            `Verify '${onto}' is a valid ref with enough commits in the range.`,
+          todo
+            ? 'startInteractiveRebase: .git/rebase-merge/ is absent — the custom ' +
+                'todo ran to the end (or git rejected it) without stopping. Add an ' +
+                "'edit' or 'break' line, or a pick that conflicts."
+            : 'startInteractiveRebase: .git/rebase-merge/ is absent — the ' +
+                'interactive rebase did not pause at the edit step. ' +
+                `Verify '${onto}' is a valid ref with enough commits in the range.`,
         )
       }
     } finally {

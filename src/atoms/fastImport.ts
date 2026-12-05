@@ -111,6 +111,9 @@ function resolveGitDirs(repoPath: string): { gitDir: string; commonDir: string }
   return { gitDir, commonDir }
 }
 
+/** Largest value git's int config parser takes: effectively "never pack". */
+const LOOSE_UNPACK_LIMIT = 2147483647
+
 const COMMIT_HOOKS = ['pre-commit', 'prepare-commit-msg', 'commit-msg', 'post-commit']
 
 const IN_PROGRESS_MARKERS = [
@@ -230,6 +233,13 @@ export type FastImportPlan = {
 export type PlanOptions = {
   /** When true, ignore installed commit hooks (they won't fire). */
   skipHooks: boolean
+  /**
+   * When true, every object is written loose. fast-import already does
+   * that for imports under `fastimport.unpackLimit` objects (default:
+   * `transfer.unpackLimit`, 100) and writes a pack above it; this raises
+   * the limit for the one process.
+   */
+  loose?: boolean
 }
 
 /**
@@ -364,7 +374,9 @@ export async function planFastImport(
       }
       for (const [path, content] of finalFiles) await repo.writeFile(path, content)
 
-      await runGitOrThrow(repo.path, ['fast-import', '--quiet', '--done'], env, Buffer.concat(chunks))
+      const importArgs = ['fast-import', '--quiet', '--done']
+      if (options.loose) importArgs.unshift('-c', `fastimport.unpackLimit=${LOOSE_UNPACK_LIMIT}`)
+      await runGitOrThrow(repo.path, importArgs, env, Buffer.concat(chunks))
 
       // The work tree already holds the final content and the new HEAD
       // tree is the old one plus these paths, so adding them brings the

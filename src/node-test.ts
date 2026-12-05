@@ -50,7 +50,7 @@ import { describe, before, after, afterEach, it } from 'node:test'
 import type { TempGitRepo } from './tempGitRepo'
 import type { Step } from './atoms/types'
 import { createTempGitRepo } from './tempGitRepo'
-import { resolveScenario } from './resolveScenario'
+import { resolveScenarioSource, scenarioLabel, type ScenarioSource } from './resolveScenario'
 import { chain } from './atoms/chain'
 import { createReadOnlyGuard, type ReadOnlyGuard } from './readOnlyGuard'
 
@@ -87,28 +87,29 @@ export type DescribeWithScenarioOptions = {
  * A `node:test` `describe` wrapper that spins up a named scenario in
  * `before()` and cleans it up in `after()`.
  *
- * @param scenarioName - The registered scenario name (kebab-case)
+ * @param scenario - A registered scenario name (kebab-case), a
+ *   `Scenario` object, or an inline `Step` (e.g. `chain(...)` of atoms)
  * @param fn - The describe callback. Receives a `getRepo()` accessor
  *   that returns the `TempGitRepo` instance. Use `it()` from
  *   `node:test` inside (re-exported from this module for convenience).
  * @param options - Optional configuration (timeout, extra steps)
  */
 export function describeWithScenario(
-  scenarioName: string,
+  scenario: ScenarioSource,
   fn: (getRepo: () => TempGitRepo) => void,
   options: DescribeWithScenarioOptions = {},
 ): void {
   const { timeout = 30_000, extraSteps, readOnly = false } = options
 
-  describe(`scenario: ${scenarioName}`, { timeout }, () => {
+  describe(`scenario: ${scenarioLabel(scenario)}`, { timeout }, () => {
     let repo: TempGitRepo
     let guard: ReadOnlyGuard | undefined
 
     before(async () => {
-      const scenario = resolveScenario(scenarioName, 'describeWithScenario')
+      const setup = resolveScenarioSource(scenario, 'describeWithScenario')
 
       repo = await createTempGitRepo()
-      await scenario.setup(repo)
+      await setup(repo)
 
       if (extraSteps && extraSteps.length > 0) {
         await chain(...extraSteps)(repo)
@@ -167,3 +168,5 @@ export function describeEachScenario(
  *   import { describeWithScenario, it } from '@gfargo/git-scenarios/node-test'
  */
 export { it }
+
+export type { ScenarioSource } from './resolveScenario'

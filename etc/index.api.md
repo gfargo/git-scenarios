@@ -104,6 +104,7 @@ export function bulkCommits(specs: BulkCommitSpec[], options?: BulkCommitsOption
 // @public
 export type BulkCommitsOptions = {
     hooks?: boolean;
+    loose?: boolean;
 };
 
 // @public
@@ -619,8 +620,19 @@ export function startBisect(options: {
     good: string;
 }): Step;
 
+// @public (undocumented)
+export function startInteractiveRebase(onto: string, options?: {
+    todo?: string[];
+}): Step;
+
+// @public (undocumented)
+export function startInteractiveRebase(options: StartInteractiveRebaseOptions): Step;
+
 // @public
-export function startInteractiveRebase(onto: string): Step;
+export type StartInteractiveRebaseOptions = {
+    onto: string;
+    todo?: string[];
+};
 
 // @public
 export function startMerge(branch: string, options?: {
