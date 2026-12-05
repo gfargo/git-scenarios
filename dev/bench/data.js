@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796443221302,
+  "lastUpdate": 1796443616350,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -4999,6 +4999,112 @@ window.BENCHMARK_DATA = {
             "value": 2169.72,
             "unit": "ms",
             "extra": "median 2169.72 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "eb713e308b626f8639ee9cde802335ecfcc923d3",
+          "message": "feat: createBareRepo and the withBareRemote atom (#179)\n\n* feat: createBareRepo and the withBareRemote atom\n\ncreateBareRepo() makes a bare repository with HEAD written to\nrefs/heads/main (or the head given), so it doesn't depend on\ninit.defaultBranch. withBareRemote() creates one inside the fixture's\n.git, adds it as a remote and pushes the current branch with -u, giving\ntests a real remote to push to, fetch from and clone. Scenarios that use\nit are replayed instead of served from the template cache.\n\nCloses #172\n\n* test: give the clone an identity and compare native realpaths\n\nCI has no global git identity, and on Windows fs.realpathSync keeps 8.3\nshort names that the library resolves.\n\n* test: clone without autocrlf in the withBareRemote test\n\nWindows runners set core.autocrlf=true, so the clone checked README.md\nout with CRLF.",
+          "timestamp": "2026-12-04T23:05:32-05:00",
+          "tree_id": "78ebfe0177fd27fc669379963f7fa8f2d8c7f0aa",
+          "url": "https://github.com/gfargo/git-scenarios/commit/eb713e308b626f8639ee9cde802335ecfcc923d3"
+        },
+        "date": 1796443615409,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 5.88 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 794.82,
+            "unit": "ms",
+            "extra": "median 794.82 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 413.39,
+            "unit": "ms",
+            "extra": "median 413.39 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2168.46,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 957.95,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 5.34 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 26.75 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1569.61,
+            "unit": "ms",
+            "extra": "median 1569.61 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 412.83,
+            "unit": "ms",
+            "extra": "median 412.83 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 190.7,
+            "unit": "ms",
+            "extra": "median 190.7 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 457.48,
+            "unit": "ms",
+            "extra": "median 457.48 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 33.85 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 137.1,
+            "unit": "ms",
+            "extra": "median 137.1 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 2155.12,
+            "unit": "ms",
+            "extra": "median 2155.12 ms"
           }
         ]
       }
