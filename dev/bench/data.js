@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796442219558,
+  "lastUpdate": 1796442493295,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -4787,6 +4787,112 @@ window.BENCHMARK_DATA = {
             "value": 1907.25,
             "unit": "ms",
             "extra": "median 1907.25 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "541af1f6633d84b1a6f02321a41fab53ba67b507",
+          "message": "feat: setConfig unsafe opt-in for keys simple-git refuses (#180)\n\nsetConfig(key, value, { unsafe: true }) writes keys such as core.editor,\ndiff.external and remote.<name>.uploadpack by running git config\ndirectly, the same under simple-git 3 and 4. Without the option those\nkeys now fail with an InvalidArgumentError that names it.\n\nCloses #173",
+          "timestamp": "2026-12-04T22:46:59-05:00",
+          "tree_id": "f47959a5aca839c45a6a60028144e16de973f260",
+          "url": "https://github.com/gfargo/git-scenarios/commit/541af1f6633d84b1a6f02321a41fab53ba67b507"
+        },
+        "date": 1796442492904,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 4.58 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 778.66,
+            "unit": "ms",
+            "extra": "median 778.66 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 365.84,
+            "unit": "ms",
+            "extra": "median 365.84 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2070.31,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 878.19,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 4.31 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 21.48 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1511.93,
+            "unit": "ms",
+            "extra": "median 1511.93 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 361.21,
+            "unit": "ms",
+            "extra": "median 361.21 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 157.31,
+            "unit": "ms",
+            "extra": "median 157.31 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 428.99,
+            "unit": "ms",
+            "extra": "median 428.99 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 25.18 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 112.11,
+            "unit": "ms",
+            "extra": "median 112.11 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 1921.51,
+            "unit": "ms",
+            "extra": "median 1921.51 ms"
           }
         ]
       }
