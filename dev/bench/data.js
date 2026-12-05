@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796431256583,
+  "lastUpdate": 1796436999091,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -4469,6 +4469,112 @@ window.BENCHMARK_DATA = {
             "value": 1877.47,
             "unit": "ms",
             "extra": "median 1877.47 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "bcc1505fa46565d1fc781252c81317e60823470a",
+          "message": "docs(www): tighten landing-page copy and show real CLI output (#171)\n\nCopy (unslop and ux-copy passes):\n- The supporting paragraph says who it's for and what one line does.\n- No em dashes on the landing page; vague phrases replaced with what\n  happens (same commits, hashes and dates every run).\n- 'What it replaces' cards name concrete costs.\n- Labels: 'Copied' after copying, 'View on GitHub', 'Node.js' in the\n  stats strip, 'Mock factories' in sentence case.\n\nLayout:\n- The headline is the page's h1; the title-block name is a paragraph.\n- On phones the title block keeps name and version only, so the\n  headline and both buttons fit on the first screen.\n- Card text is 16px. Splash asides share the paragraphs' grid and\n  line length. The stats strip no longer overflows at 375px.\n\nCLI section: the terminal GIF opened on an almost empty frame. It is\nreplaced by the commands beside the real, deterministic output of\n'git-scenarios inspect mid-merge-conflict', plus a link to the CLI docs.",
+          "timestamp": "2026-12-04T21:15:13-05:00",
+          "tree_id": "4f6384fdf73ae34f22a48531bf41eeebbe201793",
+          "url": "https://github.com/gfargo/git-scenarios/commit/bcc1505fa46565d1fc781252c81317e60823470a"
+        },
+        "date": 1796436998284,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 6.49 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 800.63,
+            "unit": "ms",
+            "extra": "median 800.63 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 427.53,
+            "unit": "ms",
+            "extra": "median 427.53 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2188.81,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 982.66,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 5.75 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 28.57 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1594.53,
+            "unit": "ms",
+            "extra": "median 1594.53 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 417.61,
+            "unit": "ms",
+            "extra": "median 417.61 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 195.59,
+            "unit": "ms",
+            "extra": "median 195.59 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 459.77,
+            "unit": "ms",
+            "extra": "median 459.77 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 32.12 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 140.41,
+            "unit": "ms",
+            "extra": "median 140.41 ms"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 2222.63,
+            "unit": "ms",
+            "extra": "median 2222.63 ms"
           }
         ]
       }
