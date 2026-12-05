@@ -41,15 +41,24 @@ export {
 export { spinUpScenario, type SpinUpScenarioOptions } from './spinUpScenario'
 export { spinUpAll, type SpinUpAllOptions } from './spinUpAll'
 export { fromScenario, type FromScenarioOptions } from './fromScenario'
-export { createTempGitRepo, type TempGitRepo, type CreateTempGitRepoOptions } from './tempGitRepo'
+export {
+  createTempGitRepo,
+  openRepo,
+  type TempGitRepo,
+  type CreateTempGitRepoOptions,
+  type OpenRepoOptions,
+} from './tempGitRepo'
 export {
   useHermeticGitConfig,
+  hermeticSimpleGitOptions,
+  HERMETIC_SIMPLE_GIT_ENV,
   DEFAULT_HERMETIC_CONFIG,
   HERMETIC_CLEARED_ENV,
   HERMETIC_USER_NAME,
   HERMETIC_USER_EMAIL,
   type HermeticGitConfig,
   type HermeticGitConfigOptions,
+  type HermeticSimpleGitOptions,
 } from './hermetic'
 export { clearScenarioCache, cacheRoot } from './scenarioCache'
 export {
@@ -171,6 +180,7 @@ export {
   type GitHookName,
   type BulkCommitSpec,
   type BulkCommitsOptions,
+  type SetConfigOptions,
   type StartInteractiveRebaseOptions,
 } from './atoms'
 
