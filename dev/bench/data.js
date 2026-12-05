@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796441715803,
+  "lastUpdate": 1796442219558,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -4681,6 +4681,112 @@ window.BENCHMARK_DATA = {
             "value": 1863.58,
             "unit": "ms",
             "extra": "median 1863.58 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "451582abbd8e3ffcd0708c77de3380ea456cca10",
+          "message": "feat: canonical repo.path, dir/parent options and openRepo (#178)\n\n* feat: canonical repo.path, dir/parent options and openRepo\n\ncreateTempGitRepo now returns the realpath of the repo directory, so\nrepo.path matches git rev-parse --show-toplevel (on macOS /private/var\ninstead of /var). New dir and parent options choose where the repo goes,\nand work with the scenario cache. openRepo(path) returns a full handle\nfor a work tree or bare repo that already exists.\n\nCloses #174\n\n* test: compare repo paths with native realpath\n\nfs.realpathSync keeps Windows 8.3 short names (RUNNER~1) while the\nlibrary resolves them, like git does.",
+          "timestamp": "2026-12-04T22:42:26-05:00",
+          "tree_id": "2cd897e578ffb024da68ff9591ce5badfb6a10a6",
+          "url": "https://github.com/gfargo/git-scenarios/commit/451582abbd8e3ffcd0708c77de3380ea456cca10"
+        },
+        "date": 1796442218954,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 4.77 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 781.26,
+            "unit": "ms",
+            "extra": "median 781.26 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 354.19,
+            "unit": "ms",
+            "extra": "median 354.19 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2115.59,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 873.56,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 4.32 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 41.09 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1534.89,
+            "unit": "ms",
+            "extra": "median 1534.89 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 337.58,
+            "unit": "ms",
+            "extra": "median 337.58 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 120.33,
+            "unit": "ms",
+            "extra": "median 120.33 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 432.34,
+            "unit": "ms",
+            "extra": "median 432.34 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 19.25 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 95.47 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 1907.25,
+            "unit": "ms",
+            "extra": "median 1907.25 ms"
           }
         ]
       }
