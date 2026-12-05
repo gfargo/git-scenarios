@@ -678,6 +678,18 @@ await chain(
 )(repo)
 ```
 
+Keys that make git run a program are refused by simple-git unless you opt in, and `setConfig` throws an `InvalidArgumentError` that says so. Pass `{ unsafe: true }` for them; the value is then written by running `git config` directly, the same way under simple-git 3 and 4, and only in the repo's local config:
+
+```ts
+await chain(
+  setConfig('remote.origin.uploadpack', 'sleep 60; git-upload-pack', { unsafe: true }), // a fetch that hangs
+  setConfig('core.editor', 'true', { unsafe: true }),
+  setConfig('diff.external', '/path/to/fake-diff.sh', { unsafe: true }),
+)(repo)
+```
+
+Keys that need it include `core.editor`, `core.pager`, `core.sshCommand`, `core.hooksPath`, `core.fsmonitor`, `core.askPass`, `core.gitProxy`, `diff.external`, `diff.<driver>.command`, `merge.<driver>.driver`, `filter.<driver>.clean`/`smudge`, `remote.<name>.uploadpack`/`receivepack`, `sequence.editor`, `credential.helper`, `gpg.program`, `protocol.allow` and `alias.*`. simple-git 4 also refuses `pager.<cmd>` and `interactive.diffFilter`. If you're unsure, try without: the error names the option.
+
 ### "I need a mid-rebase conflict"
 
 ```ts
@@ -1385,7 +1397,7 @@ relative-time scenarios.
 
 | Atom | What it does |
 |---|---|
-| `setConfig(key, value, { unset? })` | Local `git config <key> <value>`, or `--unset` when `unset: true`. |
+| `setConfig(key, value, { unset?, unsafe? })` | Local `git config <key> <value>`, or `--unset` when `unset: true`. `unsafe: true` writes keys simple-git refuses (`core.editor`, `diff.external`, `remote.<name>.uploadpack`, …). |
 
 #### Scoping (apply atoms to a different context)
 
