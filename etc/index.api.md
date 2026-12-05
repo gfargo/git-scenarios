@@ -178,6 +178,8 @@ export function createTempGitRepo(options?: CreateTempGitRepoOptions): Promise<T
 export type CreateTempGitRepoOptions = {
     autoCleanup?: boolean;
     cache?: boolean;
+    dir?: string;
+    parent?: string;
 };
 
 // @public
@@ -397,6 +399,14 @@ export const multiRemoteWithTrackingScenario: Scenario;
 
 // @public
 export function onBranch(name: string, step: Step): Step;
+
+// @public
+export function openRepo(path: string, options?: OpenRepoOptions): Promise<TempGitRepo>;
+
+// @public
+export type OpenRepoOptions = {
+    autoCleanup?: boolean;
+};
 
 // @public
 export const orphanBranchScenario: Scenario;

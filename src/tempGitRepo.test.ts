@@ -4,9 +4,14 @@
  *   - autoCleanup option (process-exit hook)
  */
 
-import { existsSync, readFileSync } from 'fs'
+import { existsSync, readFileSync, realpathSync, renameSync } from 'fs'
+import { mkdir, mkdtemp, rm, symlink, writeFile } from 'fs/promises'
+import { tmpdir } from 'os'
 import { join } from 'path'
-import { createTempGitRepo, type TempGitRepo } from './tempGitRepo'
+
+import { bulkCommits } from './atoms/bulkCommits'
+import { InvalidArgumentError } from './errors'
+import { createTempGitRepo, openRepo, type TempGitRepo } from './tempGitRepo'
 
 describe('TempGitRepo.readFile', () => {
   let repo: TempGitRepo
@@ -155,5 +160,126 @@ describe('createTempGitRepo initial state', () => {
     await repo.commitAll('init')
     const log = await repo.git.raw(['log', '-1', '--format=%an <%ae>|%D'])
     expect(log.trim()).toBe('Git Scenarios Test <test@git-scenarios.dev>|HEAD -> main')
+  })
+})
+
+describe('repo paths', () => {
+  let scratch: string
+
+  beforeEach(async () => {
+    scratch = realpathSync(await mkdtemp(join(tmpdir(), 'git-scenarios-paths-')))
+  })
+
+  afterEach(async () => {
+    await rm(scratch, { recursive: true, force: true })
+  })
+
+  it('returns the canonical path, the one git reports', async () => {
+    const repo = await createTempGitRepo()
+    try {
+      expect(repo.path).toBe(realpathSync(repo.path))
+      const toplevel = (await repo.git.revparse(['--show-toplevel'])).trim()
+      // git prints forward slashes on Windows.
+      expect(toplevel.replace(/\\/g, '/')).toBe(repo.path.replace(/\\/g, '/'))
+    } finally {
+      await repo.cleanup()
+    }
+  })
+
+  it('creates the repo at an exact path with dir, making parents', async () => {
+    const dir = join(scratch, 'root', 'project')
+    const repo = await createTempGitRepo({ dir })
+    expect(repo.path).toBe(dir)
+    expect(existsSync(join(dir, '.git'))).toBe(true)
+    await repo.cleanup()
+    expect(existsSync(dir)).toBe(false)
+  })
+
+  it('accepts an existing empty directory for dir', async () => {
+    const dir = join(scratch, 'empty')
+    await mkdir(dir)
+    const repo = await createTempGitRepo({ dir })
+    expect(repo.path).toBe(dir)
+    await repo.cleanup()
+  })
+
+  it('refuses a dir that is not empty or is a file', async () => {
+    await writeFile(join(scratch, 'keep.txt'), 'x')
+    await expect(createTempGitRepo({ dir: scratch })).rejects.toThrow(/is not empty/)
+    await expect(createTempGitRepo({ dir: join(scratch, 'keep.txt') })).rejects.toThrow(/is a file/)
+    expect(readFileSync(join(scratch, 'keep.txt'), 'utf8')).toBe('x')
+  })
+
+  it('resolves symlinks in dir', async () => {
+    await mkdir(join(scratch, 'real'))
+    const link = join(scratch, 'link')
+    await symlink(join(scratch, 'real'), link, 'junction')
+    const repo = await createTempGitRepo({ dir: join(link, 'project') })
+    expect(repo.path).toBe(join(scratch, 'real', 'project'))
+    await repo.cleanup()
+  })
+
+  it('creates the repo in a fresh directory under parent', async () => {
+    const parent = join(scratch, 'nested', 'parent')
+    const a = await createTempGitRepo({ parent })
+    const b = await createTempGitRepo({ parent })
+    expect(a.path.startsWith(parent)).toBe(true)
+    expect(b.path.startsWith(parent)).toBe(true)
+    expect(a.path).not.toBe(b.path)
+    await a.cleanup()
+    await b.cleanup()
+  })
+
+  it('rejects dir and parent together', async () => {
+    await expect(createTempGitRepo({ dir: join(scratch, 'a'), parent: scratch })).rejects.toBeInstanceOf(
+      InvalidArgumentError,
+    )
+  })
+})
+
+describe('openRepo', () => {
+  let scratch: string
+
+  beforeEach(async () => {
+    scratch = realpathSync(await mkdtemp(join(tmpdir(), 'git-scenarios-open-')))
+  })
+
+  afterEach(async () => {
+    await rm(scratch, { recursive: true, force: true })
+  })
+
+  it('gives a full handle for a repo moved into place', async () => {
+    const built = await createTempGitRepo()
+    await built.writeFile('a.txt', 'a\n')
+    await built.commitAll('first')
+    const target = join(scratch, 'project')
+    renameSync(built.path, target)
+
+    const repo = await openRepo(target)
+    expect(repo.path).toBe(target)
+    await bulkCommits([{ files: { 'b.txt': 'b\n' }, message: 'second' }])(repo)
+    expect(await repo.readFile('b.txt')).toBe('b\n')
+    const log = await repo.git.raw(['log', '--format=%s'])
+    expect(log.trim().split('\n')).toEqual(['second', 'first'])
+    await repo.cleanup()
+    expect(existsSync(target)).toBe(false)
+  })
+
+  it('opens a bare repository', async () => {
+    const bare = join(scratch, 'remote.git')
+    const built = await createTempGitRepo()
+    await built.git.raw(['init', '-q', '--bare', bare])
+    await built.cleanup()
+    const repo = await openRepo(bare)
+    expect(repo.path).toBe(bare)
+    expect((await repo.git.raw(['rev-parse', '--is-bare-repository'])).trim()).toBe('true')
+  })
+
+  it('refuses a path that is missing or not a repository', async () => {
+    await expect(openRepo(join(scratch, 'missing'))).rejects.toThrow(/does not exist/)
+    await mkdir(join(scratch, 'plain'))
+    await expect(openRepo(join(scratch, 'plain'))).rejects.toThrow(/not a git repository/)
+    await writeFile(join(scratch, 'file.txt'), 'x')
+    await expect(openRepo(join(scratch, 'file.txt'))).rejects.toThrow(/not a directory/)
   })
 })

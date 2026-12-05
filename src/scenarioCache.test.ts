@@ -12,8 +12,8 @@
  *  - hash-identity holds for extra steps applied after a cache hit
  */
 
-import { existsSync } from 'fs'
-import { readdir, readFile } from 'fs/promises'
+import { existsSync, realpathSync } from 'fs'
+import { mkdtemp, readdir, readFile, rm } from 'fs/promises'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
@@ -292,6 +292,44 @@ describe('cache safety: uncacheable scenarios', () => {
     const submoduleTemplate = cacheEntries.find((e) => e.startsWith('submodule-with-history'))
     expect(submoduleTemplate).toBeUndefined()
   }, 60_000)
+})
+
+describe('cache with dir / parent', () => {
+  let scratch: string
+
+  beforeEach(async () => {
+    scratch = realpathSync(await mkdtemp(join(tmpdir(), 'git-scenarios-cache-dir-')))
+  })
+
+  afterEach(async () => {
+    await rm(scratch, { recursive: true, force: true })
+  })
+
+  it('copies a cached template to the chosen dir', async () => {
+    const dir = join(scratch, 'project')
+    const cold = await spinUpScenario('two-commit-feature')
+    const repo = await spinUpScenario('two-commit-feature', { cache: true, dir })
+    try {
+      expect(repo.path).toBe(dir)
+      const hashes = async (r: TempGitRepo) => (await r.git.raw(['log', '--all', '--format=%H'])).trim()
+      expect(await hashes(repo)).toBe(await hashes(cold))
+    } finally {
+      await cold.cleanup()
+      await repo.cleanup()
+    }
+  })
+
+  it('replays an uncacheable scenario under the chosen parent', async () => {
+    const { findRegistered } = await import('./registry')
+    const repo = await materializeCached(findRegistered('multiple-worktrees')!, { parent: scratch })
+    try {
+      expect(repo.path.startsWith(scratch)).toBe(true)
+      const worktrees = await repo.git.raw(['worktree', 'list', '--porcelain'])
+      expect(worktrees).toContain('worktree ')
+    } finally {
+      await repo.cleanup()
+    }
+  })
 })
 
 describe('cache safety: custom scenarios', () => {

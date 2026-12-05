@@ -41,7 +41,13 @@ export {
 export { spinUpScenario, type SpinUpScenarioOptions } from './spinUpScenario'
 export { spinUpAll, type SpinUpAllOptions } from './spinUpAll'
 export { fromScenario, type FromScenarioOptions } from './fromScenario'
-export { createTempGitRepo, type TempGitRepo, type CreateTempGitRepoOptions } from './tempGitRepo'
+export {
+  createTempGitRepo,
+  openRepo,
+  type TempGitRepo,
+  type CreateTempGitRepoOptions,
+  type OpenRepoOptions,
+} from './tempGitRepo'
 export {
   useHermeticGitConfig,
   DEFAULT_HERMETIC_CONFIG,
