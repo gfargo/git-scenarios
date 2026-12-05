@@ -5,7 +5,7 @@ description: Version history and changelog for @gfargo/git-scenarios.
 
 The full changelog lives in [`CHANGELOG.md`](https://github.com/gfargo/git-scenarios/blob/main/CHANGELOG.md). This page summarizes recent releases.
 
-## v1.6.0 — upcoming
+## v1.6.0 — 2026-12-04
 
 Faster fixtures and hermetic test runs. Git spawn count drives fixture cost under parallel test runners, and this release cuts it where suites pay most.
 
