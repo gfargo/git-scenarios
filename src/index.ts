@@ -185,6 +185,7 @@ export {
   type WithBareRemoteOptions,
   type BulkCommitsOptions,
   type SetConfigOptions,
+  type StartInteractiveRebaseOptions,
 } from './atoms'
 
 export {

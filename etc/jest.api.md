@@ -10,7 +10,7 @@ import { SimpleGit } from 'simple-git';
 export function describeEachScenario(scenarioNames: string[], fn: (getRepo: () => TempGitRepo, scenarioName: string) => void, options?: DescribeWithScenarioOptions): void;
 
 // @public
-export function describeWithScenario(scenarioName: string, fn: (getRepo: () => TempGitRepo) => void, options?: DescribeWithScenarioOptions): void;
+export function describeWithScenario(scenario: ScenarioSource, fn: (getRepo: () => TempGitRepo) => void, options?: DescribeWithScenarioOptions): void;
 
 // @public
 export type DescribeWithScenarioOptions = {
@@ -18,6 +18,9 @@ export type DescribeWithScenarioOptions = {
     extraSteps?: Step[];
     readOnly?: boolean;
 };
+
+// @public
+export type ScenarioSource = string | Scenario | Step;
 
 // (No @packageDocumentation comment for this package)
 

@@ -3,7 +3,9 @@
  */
 
 import { describeWithScenario, describeEachScenario } from './jest'
-import { writeFiles } from './atoms'
+import { addCommit, chain, defineScenario, switchToBranch, writeFiles } from './atoms'
+import { ScenarioNotFoundError } from './errors'
+import { resolveScenarioSource, scenarioLabel } from './resolveScenario'
 
 // Test describeWithScenario with a simple scenario
 describeWithScenario('empty-repo', (getRepo) => {
@@ -78,3 +80,47 @@ describeWithScenario(
   },
   { readOnly: true },
 )
+
+// Inline fixtures (#175): a bare Step, shared and guarded like a named one.
+describeWithScenario(
+  chain(
+    addCommit({ message: 'init', files: { 'README.md': '# inline\n' } }),
+    switchToBranch('feature/inline'),
+    addCommit({ message: 'feat: inline', files: { 'a.ts': 'a\n' } }),
+  ),
+  (getRepo) => {
+    it('builds the repo from the inline steps', async () => {
+      const log = await getRepo().git.log()
+      expect(log.all.map((c) => c.message)).toEqual(['feat: inline', 'init'])
+      expect((await getRepo().git.status()).current).toBe('feature/inline')
+    })
+  },
+  { readOnly: true },
+)
+
+// A Scenario object that was never registered.
+describeWithScenario(
+  defineScenario({
+    name: 'unregistered-inline',
+    summary: 'one commit',
+    description: 'one commit, never registered',
+    kind: 'branch',
+    setup: addCommit({ message: 'only', files: { 'x.txt': 'x\n' } }),
+  }),
+  (getRepo) => {
+    it('builds the repo from the scenario object', async () => {
+      expect((await getRepo().git.log()).latest?.message).toBe('only')
+    })
+  },
+)
+
+describe('resolveScenarioSource', () => {
+  it('labels and resolves each kind of source', () => {
+    const step = addCommit({ message: 'x' })
+    expect(resolveScenarioSource(step)).toBe(step)
+    expect(scenarioLabel(step)).toBe('inline')
+    expect(scenarioLabel('two-commit-feature')).toBe('two-commit-feature')
+    expect(typeof resolveScenarioSource('two-commit-feature')).toBe('function')
+    expect(() => resolveScenarioSource('no-such-scenario')).toThrow(ScenarioNotFoundError)
+  })
+})

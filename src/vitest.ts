@@ -31,7 +31,12 @@
 import type { TempGitRepo } from './tempGitRepo'
 import type { Step } from './atoms/types'
 import { createTempGitRepo } from './tempGitRepo'
-import { resolveScenario } from './resolveScenario'
+import {
+  resolveScenario,
+  resolveScenarioSource,
+  scenarioLabel,
+  type ScenarioSource,
+} from './resolveScenario'
 import { chain } from './atoms/chain'
 import { createReadOnlyGuard, type ReadOnlyGuard } from './readOnlyGuard'
 
@@ -198,27 +203,28 @@ export function scenarioTest<T extends { extend: (fixtures: Record<string, unkno
  * A Vitest `describe` wrapper that spins up a named scenario in
  * `beforeAll` and cleans it up in `afterAll`.
  *
- * @param scenarioName - The registered scenario name (kebab-case)
+ * @param scenario - A registered scenario name (kebab-case), a
+ *   `Scenario` object, or an inline `Step` (e.g. `chain(...)` of atoms)
  * @param fn - The describe callback. Receives a `getRepo()` accessor
  *   that returns the `TempGitRepo` instance.
  * @param options - Optional configuration (timeout, extra steps)
  */
 export function describeWithScenario(
-  scenarioName: string,
+  scenario: ScenarioSource,
   fn: (getRepo: () => TempGitRepo) => void,
   options: DescribeWithScenarioOptions = {},
 ): void {
   const { timeout = 30_000, extraSteps, readOnly = false } = options
 
-  describe(`scenario: ${scenarioName}`, () => {
+  describe(`scenario: ${scenarioLabel(scenario)}`, () => {
     let repo: TempGitRepo
     let guard: ReadOnlyGuard | undefined
 
     beforeAll(async () => {
-      const scenario = resolveScenario(scenarioName, 'describeWithScenario')
+      const setup = resolveScenarioSource(scenario, 'describeWithScenario')
 
       repo = await createTempGitRepo()
-      await scenario.setup(repo)
+      await setup(repo)
 
       if (extraSteps && extraSteps.length > 0) {
         await chain(...extraSteps)(repo)
@@ -266,3 +272,5 @@ export function describeEachScenario(
     describeWithScenario(name, (getRepo) => fn(getRepo, name), options)
   }
 }
+
+export type { ScenarioSource } from './resolveScenario'

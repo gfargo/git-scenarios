@@ -31,6 +31,19 @@ export type BulkCommitsOptions = {
    *     don't run.
    */
   hooks?: boolean
+  /**
+   * Write every object loose (`.git/objects/xx/…`), as `git commit`
+   * does, instead of letting fast-import pack them. Without it a run
+   * that creates fewer than 100 objects (git's
+   * `fastimport.unpackLimit`, which defaults to `transfer.unpackLimit`)
+   * is already loose, and a bigger one lands in a single pack.
+   *
+   * Only for tests that touch object files directly, such as deleting
+   * one under `.git/objects` to simulate corruption. Costs no extra git
+   * process, but loose objects are slower to write in bulk. Default:
+   * false.
+   */
+  loose?: boolean
 }
 
 /**
@@ -69,13 +82,17 @@ export type BulkCommitsOptions = {
  *
  * Two side effects differ from the per-commit path: the branch and
  * HEAD reflogs get one `fast-import` entry for the whole run rather
- * than one per commit, and the objects land in a pack rather than as
- * loose objects.
+ * than one per commit, and a run that creates 100 objects or more
+ * (git's `fastimport.unpackLimit`) lands in a pack rather than as
+ * loose objects. Pass `{ loose: true }` to keep every object loose.
  */
 export function bulkCommits(specs: BulkCommitSpec[], options: BulkCommitsOptions = {}): Step {
   return async (repo) => {
     if (options.hooks !== true) {
-      const plan = await planFastImport(repo, specs, { skipHooks: options.hooks === false })
+      const plan = await planFastImport(repo, specs, {
+        skipHooks: options.hooks === false,
+        loose: options.loose === true,
+      })
       if (plan) {
         await plan.run()
         return
