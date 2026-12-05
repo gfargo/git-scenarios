@@ -298,7 +298,7 @@ describe('cache with dir / parent', () => {
   let scratch: string
 
   beforeEach(async () => {
-    scratch = realpathSync(await mkdtemp(join(tmpdir(), 'git-scenarios-cache-dir-')))
+    scratch = realpathSync.native(await mkdtemp(join(tmpdir(), 'git-scenarios-cache-dir-')))
   })
 
   afterEach(async () => {

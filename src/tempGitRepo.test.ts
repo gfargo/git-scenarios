@@ -167,7 +167,7 @@ describe('repo paths', () => {
   let scratch: string
 
   beforeEach(async () => {
-    scratch = realpathSync(await mkdtemp(join(tmpdir(), 'git-scenarios-paths-')))
+    scratch = realpathSync.native(await mkdtemp(join(tmpdir(), 'git-scenarios-paths-')))
   })
 
   afterEach(async () => {
@@ -177,7 +177,7 @@ describe('repo paths', () => {
   it('returns the canonical path, the one git reports', async () => {
     const repo = await createTempGitRepo()
     try {
-      expect(repo.path).toBe(realpathSync(repo.path))
+      expect(repo.path).toBe(realpathSync.native(repo.path))
       const toplevel = (await repo.git.revparse(['--show-toplevel'])).trim()
       // git prints forward slashes on Windows.
       expect(toplevel.replace(/\\/g, '/')).toBe(repo.path.replace(/\\/g, '/'))
@@ -241,7 +241,7 @@ describe('openRepo', () => {
   let scratch: string
 
   beforeEach(async () => {
-    scratch = realpathSync(await mkdtemp(join(tmpdir(), 'git-scenarios-open-')))
+    scratch = realpathSync.native(await mkdtemp(join(tmpdir(), 'git-scenarios-open-')))
   })
 
   afterEach(async () => {
