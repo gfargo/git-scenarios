@@ -182,3 +182,60 @@ export function useHermeticGitConfig(options: HermeticGitConfigOptions = {}): He
     },
   }
 }
+
+/**
+ * Variables the hermetic setup sets that a consumer's own simple-git
+ * instance has to be told to keep. See {@link hermeticSimpleGitOptions}.
+ */
+export const HERMETIC_SIMPLE_GIT_ENV: readonly string[] = Object.freeze([
+  'GIT_CONFIG_GLOBAL',
+  'GIT_CONFIG_NOSYSTEM',
+])
+
+/**
+ * The option {@link hermeticSimpleGitOptions} adds. `allowEnvironment`
+ * is simple-git 4's environment guard; simple-git 3 ignores it.
+ * Declared here rather than taken from `SimpleGitOptions` so the type
+ * works against both majors' typings.
+ */
+export type HermeticSimpleGitOptions = {
+  allowEnvironment?: string[]
+}
+
+/**
+ * simple-git options that let the hermetic config reach git calls made
+ * through your own `simpleGit()` instance.
+ *
+ * simple-git 4 removes every `GIT_*` variable from the environment of
+ * the git processes it spawns unless it is named in the
+ * `allowEnvironment` option. That includes `GIT_CONFIG_GLOBAL`, so a
+ * plain `simpleGit(dir)` reads `~/.gitconfig` (or nothing, on CI)
+ * instead of the hermetic file: `commit.gpgsign` comes back, and
+ * `git init` falls back to git's built-in default branch.
+ *
+ *   import { simpleGit } from 'simple-git'
+ *   const git = simpleGit(hermeticSimpleGitOptions(dir))
+ *   const git2 = simpleGit(hermeticSimpleGitOptions({ baseDir: dir, timeout: { block: 5000 } }))
+ *
+ * Pass a directory or your own options. They are copied, and
+ * `GIT_CONFIG_GLOBAL` and `GIT_CONFIG_NOSYSTEM` are appended to
+ * `allowEnvironment`. Nothing is added when no hermetic config is
+ * applied to this process (no `@gfargo/git-scenarios/setup`, no
+ * {@link useHermeticGitConfig}), or when `GIT_CONFIG_GLOBAL` names a
+ * file the hermetic setup didn't create, so call it when you create
+ * the instance, after setup has run.
+ *
+ * Under simple-git 3 the ambient environment already reaches git, and
+ * the extra option changes nothing.
+ */
+export function hermeticSimpleGitOptions(baseDir?: string): { baseDir?: string } & HermeticSimpleGitOptions
+export function hermeticSimpleGitOptions<T extends object>(options: T): T & HermeticSimpleGitOptions
+export function hermeticSimpleGitOptions(options?: string | object): HermeticSimpleGitOptions {
+  const base: Record<string, unknown> & HermeticSimpleGitOptions =
+    typeof options === 'string' ? { baseDir: options } : { ...options }
+  const applied = process.env[HERMETIC_MARKER_ENV]
+  if (!applied || process.env.GIT_CONFIG_GLOBAL !== applied) return base
+  const allow = [...(base.allowEnvironment ?? [])]
+  for (const key of HERMETIC_SIMPLE_GIT_ENV) if (!allow.includes(key)) allow.push(key)
+  return { ...base, allowEnvironment: allow }
+}

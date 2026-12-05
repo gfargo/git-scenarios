@@ -4,7 +4,12 @@ import { mkdtemp, rm } from 'fs/promises'
 import { tmpdir } from 'os'
 import { basename, dirname, join } from 'path'
 
-import { DEFAULT_HERMETIC_CONFIG, useHermeticGitConfig } from './hermetic'
+import {
+  DEFAULT_HERMETIC_CONFIG,
+  HERMETIC_SIMPLE_GIT_ENV,
+  hermeticSimpleGitOptions,
+  useHermeticGitConfig,
+} from './hermetic'
 
 /** GIT_CONFIG_GLOBAL arrived in git 2.32. */
 function gitSupportsConfigGlobal(): boolean {
@@ -142,6 +147,93 @@ describe('useHermeticGitConfig', () => {
         expect(line).toMatch(/gitconfig"?\t/) // Windows quotes the path
         expect(line).toContain(basename(dirname(hermetic.configPath)))
       }
+    } finally {
+      hermetic.restore()
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+})
+
+describe('hermeticSimpleGitOptions', () => {
+  const MARKER = 'GITSCENARIOS_HERMETIC_CONFIG'
+
+  it('returns the options unchanged when no hermetic config is applied', () => {
+    const saved = process.env[MARKER]
+    delete process.env[MARKER]
+    try {
+      expect(hermeticSimpleGitOptions('/repo')).toEqual({ baseDir: '/repo' })
+      expect(hermeticSimpleGitOptions()).toEqual({})
+    } finally {
+      if (saved !== undefined) process.env[MARKER] = saved
+    }
+  })
+
+  it('ignores a GIT_CONFIG_GLOBAL the hermetic setup did not create', () => {
+    const hermetic = useHermeticGitConfig()
+    const global = process.env.GIT_CONFIG_GLOBAL
+    process.env.GIT_CONFIG_GLOBAL = '/somewhere/else'
+    try {
+      expect(hermeticSimpleGitOptions('/repo')).toEqual({ baseDir: '/repo' })
+    } finally {
+      process.env.GIT_CONFIG_GLOBAL = global
+      hermetic.restore()
+    }
+  })
+
+  it("allows the hermetic variables and keeps the caller's options", () => {
+    const hermetic = useHermeticGitConfig()
+    try {
+      expect(hermeticSimpleGitOptions('/repo')).toEqual({
+        baseDir: '/repo',
+        allowEnvironment: [...HERMETIC_SIMPLE_GIT_ENV],
+      })
+      const own = {
+        baseDir: '/repo',
+        maxConcurrentProcesses: 2,
+        allowEnvironment: ['GIT_SSH_COMMAND', 'GIT_CONFIG_GLOBAL'],
+      }
+      expect(hermeticSimpleGitOptions(own)).toEqual({
+        baseDir: '/repo',
+        maxConcurrentProcesses: 2,
+        allowEnvironment: ['GIT_SSH_COMMAND', 'GIT_CONFIG_GLOBAL', 'GIT_CONFIG_NOSYSTEM'],
+      })
+      // The caller's object is copied, not modified.
+      expect(own.allowEnvironment).toEqual(['GIT_SSH_COMMAND', 'GIT_CONFIG_GLOBAL'])
+    } finally {
+      hermetic.restore()
+    }
+  })
+
+  const ifConfigGlobal = gitSupportsConfigGlobal() ? it : it.skip
+
+  // The regression from #176: under simple-git 4 a plain simpleGit()
+  // dropped GIT_CONFIG_GLOBAL, so a bare repo got git's built-in default
+  // branch. A branch name no machine's own config would pick keeps the
+  // check independent of the developer's ~/.gitconfig.
+  //
+  // simple-git spawns git with the real process environment, which jest
+  // doesn't let a test change, so the git calls run in a child node
+  // process given the hermetic env and the options built here.
+  ifConfigGlobal('carries the hermetic config into a consumer simple-git instance', async () => {
+    const hermetic = useHermeticGitConfig({ config: { 'init.defaultBranch': 'hermetic-trunk' } })
+    const dir = await mkdtemp(join(tmpdir(), 'git-scenarios-hermetic-test-'))
+    try {
+      const options = hermeticSimpleGitOptions(dir)
+      const script = `
+        const { simpleGit } = require(${JSON.stringify(require.resolve('simple-git'))})
+        const git = simpleGit(JSON.parse(process.argv[1]))
+        ;(async () => {
+          const branch = await git.raw(['config', '--global', '--get', 'init.defaultBranch'])
+          await git.raw(['init', '-q', '--bare', 'remote.git'])
+          process.stdout.write(branch.trim())
+        })().catch((error) => { console.error(error.message); process.exit(1) })
+      `
+      const out = execFileSync(process.execPath, ['-e', script, JSON.stringify(options)], {
+        env: { ...process.env },
+        encoding: 'utf8',
+      })
+      expect(out).toBe('hermetic-trunk')
+      expect(readFileSync(join(dir, 'remote.git', 'HEAD'), 'utf8').trim()).toBe('ref: refs/heads/hermetic-trunk')
     } finally {
       hermetic.restore()
       await rm(dir, { recursive: true, force: true })
