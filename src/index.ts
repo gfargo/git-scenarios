@@ -41,7 +41,13 @@ export {
 export { spinUpScenario, type SpinUpScenarioOptions } from './spinUpScenario'
 export { spinUpAll, type SpinUpAllOptions } from './spinUpAll'
 export { fromScenario, type FromScenarioOptions } from './fromScenario'
-export { createTempGitRepo, type TempGitRepo, type CreateTempGitRepoOptions } from './tempGitRepo'
+export {
+  createTempGitRepo,
+  createBareRepo,
+  type TempGitRepo,
+  type CreateTempGitRepoOptions,
+  type CreateBareRepoOptions,
+} from './tempGitRepo'
 export {
   useHermeticGitConfig,
   DEFAULT_HERMETIC_CONFIG,
@@ -105,6 +111,7 @@ export {
   addRemote,
   removeRemote,
   renameRemote,
+  withBareRemote,
   // Upstream tracking
   setUpstream,
   setRemoteRef,
@@ -170,6 +177,7 @@ export {
   type AuthorIdentity,
   type GitHookName,
   type BulkCommitSpec,
+  type WithBareRemoteOptions,
   type BulkCommitsOptions,
 } from './atoms'
 

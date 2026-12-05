@@ -326,6 +326,16 @@ export function unstageFiles(...paths: string[]): Step;
 export function withAuthor(identity: AuthorIdentity, step: Step): Step;
 
 // @public
+export function withBareRemote(options?: WithBareRemoteOptions): Step;
+
+// @public
+export type WithBareRemoteOptions = {
+    name?: string;
+    push?: boolean;
+    branch?: string;
+};
+
+// @public
 export function withGitError<T>(atomName: string, operation: () => Promise<T>): Promise<T>;
 
 // @public

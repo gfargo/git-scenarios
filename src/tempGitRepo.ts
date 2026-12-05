@@ -1,8 +1,20 @@
-import { access, appendFile, mkdir, mkdtemp, readFile as readFileFs, rm, writeFile as writeFileContent } from 'fs/promises'
+import {
+  access,
+  appendFile,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile as readFileFs,
+  realpath,
+  rm,
+  writeFile as writeFileContent,
+} from 'fs/promises'
 import { constants, rmSync } from 'fs'
 import { tmpdir } from 'os'
-import { dirname, join } from 'path'
+import { dirname, join, resolve } from 'path'
 import { simpleGit, type SimpleGit } from 'simple-git'
+
+import { InvalidArgumentError } from './errors'
 
 import { nextCommitDate, resetCommitClock } from './commitClock'
 import { datePin, gitAt } from './atoms/gitEnv'
@@ -212,6 +224,68 @@ export async function createTempGitRepo(
   await appendFile(join(gitDir, 'config'), REPO_CONFIG)
 
   return makeRepoHandle(repoPath, git, options)
+}
+
+/** Options for {@link createBareRepo}. */
+export type CreateBareRepoOptions = {
+  /** Same as {@link CreateTempGitRepoOptions.autoCleanup}. Default: false. */
+  autoCleanup?: boolean
+  /**
+   * Branch the bare repo's `HEAD` points at, and so the branch a clone
+   * checks out. Default: `main`, matching `createTempGitRepo`.
+   */
+  head?: string
+  /**
+   * Create the bare repo at exactly this path (parents are created; it
+   * must not exist yet or be empty) instead of a fresh temp directory.
+   */
+  dir?: string
+}
+
+/**
+ * Create a bare repository: a real remote to push to, fetch from and
+ * clone. Returns the same handle shape as {@link createTempGitRepo};
+ * `path` is the bare repo directory (canonical), and `git` runs
+ * commands in it. The work-tree helpers (`writeFile`, `commitAll`)
+ * don't apply to a bare repo.
+ *
+ * `HEAD` is written directly to `refs/heads/<head>` (default `main`), so
+ * the result doesn't depend on `init.defaultBranch` or on which config
+ * git happened to read. Without that, a bare repo made on a CI machine
+ * points at `master` while the fixtures are on `main`, and a clone
+ * lands on an unborn branch.
+ *
+ *   const remote = await createBareRepo()
+ *   await addRemote('origin', remote.path)(repo)
+ *   await repo.git.push(['-u', 'origin', 'main'])
+ *
+ * See `withBareRemote` for the common case of adding a bare remote to a
+ * fixture and pushing to it in one step.
+ */
+export async function createBareRepo(options: CreateBareRepoOptions = {}): Promise<TempGitRepo> {
+  const head = options.head ?? 'main'
+  let repoPath: string
+  if (options.dir !== undefined) {
+    const target = resolve(options.dir)
+    const entries = await readdir(target).catch((err: NodeJS.ErrnoException) => {
+      if (err.code === 'ENOENT') return [] as string[]
+      throw err
+    })
+    if (entries.length > 0) {
+      throw new InvalidArgumentError({
+        parameterName: 'dir',
+        constraint: `${target} is not empty`,
+        atomName: 'createBareRepo',
+      })
+    }
+    await mkdir(target, { recursive: true })
+    repoPath = await realpath(target)
+  } else {
+    repoPath = await realpath(await mkdtemp(join(tmpdir(), 'git-scenarios-bare-')))
+  }
+  await gitAt(repoPath).raw(['init', '--bare', '-q'])
+  await writeFileContent(join(repoPath, 'HEAD'), `ref: refs/heads/${head}\n`)
+  return makeRepoHandle(repoPath, simpleGit(repoPath), { autoCleanup: options.autoCleanup })
 }
 
 /**
