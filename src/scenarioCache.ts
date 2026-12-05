@@ -23,7 +23,7 @@
  * whichever renames first wins and the loser discards its copy.
  *
  * Safety gate: scenarios that use linked worktrees (external gitdir
- * pointers) or submodules cannot be faithfully reproduced by a plain
+ * pointers), submodules or `withBareRemote` remotes cannot be faithfully reproduced by a plain
  * directory copy — they are silently declined and served via cold replay.
  */
 
@@ -32,6 +32,7 @@ import { cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'fs/pr
 import { tmpdir } from 'os'
 import { dirname, join } from 'path'
 
+import { BARE_REMOTES_DIR } from './atoms/bareRemote'
 import { getCommitClockCount, resetCommitClock, setCommitClockCount } from './commitClock'
 import { allScenarios } from './scenarios'
 import type { Scenario } from './scenarios/types'
@@ -116,6 +117,15 @@ async function isUncacheable(stagingPath: string): Promise<boolean> {
     if (entries.length > 0) return true
   } catch {
     // No worktrees directory — fine
+  }
+
+  // Bare remotes from withBareRemote: the remote URL is an absolute path
+  // into this repo's .git, so a copy would push to the original.
+  try {
+    await stat(join(stagingPath, '.git', BARE_REMOTES_DIR))
+    return true
+  } catch {
+    // No bare remotes — fine
   }
 
   // Submodules: .gitmodules presence is sufficient signal

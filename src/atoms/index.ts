@@ -32,7 +32,8 @@
  *   - **Branches**: `switchToBranch`, `checkoutBranch`, `createBranch`,
  *     `deleteBranch`
  *   - **Tags**: `createTag`, `deleteTag`
- *   - **Remotes**: `addRemote`, `removeRemote`, `renameRemote`
+ *   - **Remotes**: `addRemote`, `removeRemote`, `renameRemote`,
+ *     `withBareRemote`
  *   - **Upstream tracking**: `setUpstream`, `setRemoteRef`
  *   - **Stash**: `stashChanges`, `applyStash`, `popStash`, `dropStash`
  *   - **Operations**: `startMerge`, `abortMerge`, `startBisect`,
@@ -60,6 +61,7 @@ export { writeGitignore, writeGitattributes } from './gitFiles'
 export { switchToBranch, checkoutBranch, createBranch, deleteBranch } from './branches'
 export { createTag, deleteTag } from './tags'
 export { addRemote, removeRemote, renameRemote } from './remotes'
+export { withBareRemote, type WithBareRemoteOptions } from './bareRemote'
 export { setUpstream, setRemoteRef } from './upstream'
 export { stashChanges, applyStash, popStash, dropStash } from './stash'
 export {

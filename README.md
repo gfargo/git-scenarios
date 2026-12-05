@@ -681,6 +681,32 @@ await chain(
 // git status: "Your branch and 'origin/main' have diverged, 2 and 2"
 ```
 
+### "I need a real remote to push to, fetch from or clone"
+
+`addRemote` + `setRemoteRef` / `withRemoteTracking` only write the tracking ref; nothing answers a `git push` or `git fetch`. `withBareRemote` adds a real bare repository as the remote and pushes the current branch with `-u`:
+
+```ts
+await chain(
+  addCommit({ message: 'init', files: { 'README.md': '# repo' } }),
+  withBareRemote(),                        // origin, main pushed, main tracks origin/main
+  addCommit({ message: 'local only' }),    // 1 ahead of origin/main
+)(repo)
+
+const url = (await repo.git.remote(['get-url', 'origin']))!.trim()
+// git clone <url> checks out main; pushes from that clone show up on `git fetch`
+```
+
+Options: `name` (default `origin`), `branch` (default: the checked-out branch), `push: false` for an empty remote. The bare repo lives inside the fixture's `.git` (`.git/scenario-remotes/<name>.git`), so it goes away with `repo.cleanup()` and never shows up in `git status`. Repos that use it are replayed rather than served from the `cache: true` template cache, since a copy would still point at the original's remote.
+
+Its `HEAD` points at the pushed branch. That matters: a bare repo made with a plain `git init --bare` takes `init.defaultBranch`, or git's built-in `master` on most CI images, and a clone of it lands on an unborn branch while your fixture is on `main`. For a standalone bare repo, `createBareRepo({ head?, dir?, parent? })` returns a handle with the same guarantee:
+
+```ts
+import { createBareRepo } from '@gfargo/git-scenarios'
+
+const remote = await createBareRepo()          // HEAD -> refs/heads/main
+await repo.git.addRemote('origin', remote.path)
+```
+
 ### "I need detached HEAD"
 
 ```ts
@@ -1421,6 +1447,7 @@ relative-time scenarios.
 | `addRemote(name, url)` | Register a remote. URL stored as-is — no fetch. |
 | `removeRemote(name)` | Drop a remote. |
 | `renameRemote(from, to)` | Rename a remote (URL unchanged). |
+| `withBareRemote({ name?, branch?, push? })` | Create a real bare repo inside `.git`, add it as a remote and push the branch with `-u`. The bare repo's `HEAD` points at that branch. |
 
 #### Upstream tracking
 

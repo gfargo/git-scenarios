@@ -43,9 +43,11 @@ export { spinUpAll, type SpinUpAllOptions } from './spinUpAll'
 export { fromScenario, type FromScenarioOptions } from './fromScenario'
 export {
   createTempGitRepo,
+  createBareRepo,
   openRepo,
   type TempGitRepo,
   type CreateTempGitRepoOptions,
+  type CreateBareRepoOptions,
   type OpenRepoOptions,
 } from './tempGitRepo'
 export {
@@ -114,6 +116,7 @@ export {
   addRemote,
   removeRemote,
   renameRemote,
+  withBareRemote,
   // Upstream tracking
   setUpstream,
   setRemoteRef,
@@ -179,6 +182,7 @@ export {
   type AuthorIdentity,
   type GitHookName,
   type BulkCommitSpec,
+  type WithBareRemoteOptions,
   type BulkCommitsOptions,
   type SetConfigOptions,
   type StartInteractiveRebaseOptions,

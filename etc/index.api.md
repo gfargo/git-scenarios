@@ -161,6 +161,17 @@ export type ContractResult = {
 };
 
 // @public
+export function createBareRepo(options?: CreateBareRepoOptions): Promise<TempGitRepo>;
+
+// @public
+export type CreateBareRepoOptions = {
+    autoCleanup?: boolean;
+    head?: string;
+    dir?: string;
+    parent?: string;
+};
+
+// @public
 export function createBranch(name: string, options?: {
     from?: string;
 }): Step;
@@ -760,6 +771,16 @@ export type VerifyContractsResult = {
 
 // @public
 export function withAuthor(identity: AuthorIdentity, step: Step): Step;
+
+// @public
+export function withBareRemote(options?: WithBareRemoteOptions): Step;
+
+// @public
+export type WithBareRemoteOptions = {
+    name?: string;
+    push?: boolean;
+    branch?: string;
+};
 
 // @public
 export function withRemoteTracking(remote: string, branch: string, step: Step): Step;

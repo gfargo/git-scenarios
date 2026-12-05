@@ -7,6 +7,17 @@
 import { SimpleGit } from 'simple-git';
 
 // @public
+export function createBareRepo(options?: CreateBareRepoOptions): Promise<TempGitRepo>;
+
+// @public
+export type CreateBareRepoOptions = {
+    autoCleanup?: boolean;
+    head?: string;
+    dir?: string;
+    parent?: string;
+};
+
+// @public
 export function createTempGitRepo(options?: CreateTempGitRepoOptions): Promise<TempGitRepo>;
 
 // @public (undocumented)

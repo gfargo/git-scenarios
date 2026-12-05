@@ -254,6 +254,56 @@ export async function createTempGitRepo(
   return makeRepoHandle(repoPath, git, options)
 }
 
+/** Options for {@link createBareRepo}. */
+export type CreateBareRepoOptions = {
+  /** Same as {@link CreateTempGitRepoOptions.autoCleanup}. Default: false. */
+  autoCleanup?: boolean
+  /**
+   * Branch the bare repo's `HEAD` points at, and so the branch a clone
+   * checks out. Default: `main`, matching `createTempGitRepo`.
+   */
+  head?: string
+  /**
+   * Create the bare repo at exactly this path (parents are created; it
+   * must not exist yet or be empty) instead of a fresh temp directory.
+   * Same as {@link CreateTempGitRepoOptions.dir}.
+   */
+  dir?: string
+  /**
+   * Create the bare repo in a fresh directory under `parent`. Same as
+   * {@link CreateTempGitRepoOptions.parent}.
+   */
+  parent?: string
+}
+
+/**
+ * Create a bare repository: a real remote to push to, fetch from and
+ * clone. Returns the same handle shape as {@link createTempGitRepo};
+ * `path` is the bare repo directory (canonical), and `git` runs
+ * commands in it. The work-tree helpers (`writeFile`, `commitAll`)
+ * don't apply to a bare repo.
+ *
+ * `HEAD` is written directly to `refs/heads/<head>` (default `main`), so
+ * the result doesn't depend on `init.defaultBranch` or on which config
+ * git happened to read. Without that, a bare repo made on a CI machine
+ * points at `master` while the fixtures are on `main`, and a clone
+ * lands on an unborn branch.
+ *
+ *   const remote = await createBareRepo()
+ *   await addRemote('origin', remote.path)(repo)
+ *   await repo.git.push(['-u', 'origin', 'main'])
+ *
+ * See `withBareRemote` for the common case of adding a bare remote to a
+ * fixture and pushing to it in one step.
+ */
+export async function createBareRepo(options: CreateBareRepoOptions = {}): Promise<TempGitRepo> {
+  const head = options.head ?? 'main'
+  const repoPath = await allocateRepoDir({ dir: options.dir, parent: options.parent })
+  await gitAt(repoPath).raw(['init', '--bare', '-q'])
+  await writeFileContent(join(repoPath, 'HEAD'), `ref: refs/heads/${head}\n`)
+  return makeRepoHandle(repoPath, simpleGit(repoPath), { autoCleanup: options.autoCleanup })
+}
+
 /**
  * Get a full repo handle for a git repository that already exists on
  * disk: one built by hand, moved with `fs.rename`, cloned, or made by
