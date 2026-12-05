@@ -37,27 +37,28 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
 
     <!-- ═══ Title block ═══
          An engineering title block. The project name belongs here as
-         the drawing's PROJECT field — that IS the convention. The
-         page <title> in <head> handles SEO; this h1 establishes the
-         page identity visually. -->
+         the drawing's PROJECT field, which is the convention. It is a
+         paragraph, not the h1: the headline below is the page's h1, so
+         search engines and screen readers get what the package does
+         rather than only its name. -->
     <header class="dr-titleblock">
       <div class="dr-titleblock__cell dr-titleblock__cell--title">
         <span class="dr-label">{t('hero.labelPackage')}</span>
-        <h1 class="dr-title">git&#8209;scenarios</h1>
+        <p class="dr-title">git&#8209;scenarios</p>
       </div>
       <div class="dr-titleblock__cell">
         <span class="dr-label">{t('hero.labelVersion')}</span>
         <span class="dr-value dr-value--accent">v{version}</span>
       </div>
-      <div class="dr-titleblock__cell">
+      <div class="dr-titleblock__cell dr-titleblock__cell--meta">
         <span class="dr-label">{t('hero.labelOutput')}</span>
         <span class="dr-value">ESM + CJS</span>
       </div>
-      <div class="dr-titleblock__cell">
+      <div class="dr-titleblock__cell dr-titleblock__cell--meta">
         <span class="dr-label">{t('hero.labelRuntime')}</span>
         <span class="dr-value">Node ≥22</span>
       </div>
-      <div class="dr-titleblock__cell">
+      <div class="dr-titleblock__cell dr-titleblock__cell--meta">
         <span class="dr-label">{t('hero.labelPeerDep')}</span>
         <span class="dr-value">simple-git 3–4</span>
       </div>
@@ -75,11 +76,11 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
           <span class="dr-badge">{t('hero.badge')}</span>
         </div>
 
-        <h2 class="dr-display">
+        <h1 class="dr-display">
           <span class="dr-display__line">{t('hero.headline1')}</span>
           <span class="dr-display__line"><em>{t('hero.headline2')}</em></span>
           <span class="dr-display__line">{t('hero.headline3')}</span>
-        </h2>
+        </h1>
 
         <p class="dr-lede">
           {t('hero.lede')}
@@ -433,8 +434,18 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
   }
 
   @media (max-width: 600px) {
+    /* Phones: name and version only, so the headline and the actions
+       fit on the first screen. Node and the rest are in the stats strip
+       and on the Installation page. */
     .dr-titleblock {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .dr-titleblock__cell--meta {
+      display: none;
+    }
+    .dr-titleblock__cell {
+      min-height: 0;
+      border-right: 0;
     }
   }
 
@@ -478,7 +489,7 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
   .dr-display {
     font-family: var(--gs-display);
     font-variation-settings: 'opsz' 96, 'wdth' 88, 'wght' 700;
-    /* !important: Starlight's markdown h2 rules otherwise win. */
+    /* !important: Starlight's markdown heading rules otherwise win. */
     font-size: clamp(2.4rem, 4.6vw, 4rem) !important;
     line-height: 1.02 !important;
     letter-spacing: -0.04em;
@@ -761,7 +772,7 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
   .dr-specs {
     margin-top:0!important;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
     background: var(--gs-cyan-low);
   }
@@ -802,13 +813,22 @@ const withLocale = (path: string) => (locale ? `/${locale}${path}` : path)
       border-bottom: 1px solid var(--gs-rule);
     }
     .dr-specs {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .dr-spec:nth-child(3n) {
       border-right: 0;
     }
     .dr-spec {
       border-bottom: 1px solid var(--gs-rule-strong);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dr-headline {
+      padding: 1.5rem 1.25rem 1.75rem;
+    }
+    .dr-headline__top {
+      margin-bottom: 0.9rem;
     }
   }
 

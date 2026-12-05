@@ -607,7 +607,7 @@ html:not([data-has-hero]) .sl-markdown-content h2::before {
 .card p {
   font-family: var(--gs-body);
   font-variation-settings: 'opsz' 14;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--sl-color-gray-2);
 }
@@ -872,6 +872,16 @@ html:not([data-has-hero]) .sl-markdown-content h2::before {
   max-width: 64rem;
   margin: 2rem auto !important;
   padding: 0 1.5rem;
+}
+
+/* Splash asides sit on the same 64rem grid as the paragraphs, with
+   the line capped at ~75 characters like them. */
+[data-has-hero] .sl-markdown-content > aside {
+  max-width: calc(64rem - 3rem);
+  margin-inline: auto;
+}
+[data-has-hero] .sl-markdown-content > aside .starlight-aside__content {
+  max-width: 46rem;
 }
 
 /* ─── Aside callouts ─── */

@@ -1,0 +1,167 @@
+---
+/**
+ * CLI tour: the commands on the left, and on the right the real output
+ * of `git-scenarios inspect mid-merge-conflict`. Scenarios are
+ * deterministic, so these hashes are what a reader gets when they run
+ * the same command. Regenerate with (then drop the two-space indent):
+ *
+ *   NO_COLOR=1 node dist/bin/cli.cjs inspect mid-merge-conflict
+ */
+import { Code } from '@astrojs/starlight/components'
+
+const commands = `# Run with npx, or install globally
+
+# Build a merge conflict, open lazygit
+git-scenarios create mid-merge-conflict \\
+  --run lazygit
+
+# Print graph, branches and status
+git-scenarios inspect mid-merge-conflict
+
+# Filter the catalogue
+git-scenarios list --kind operation
+git-scenarios list --tag conflict --json
+
+# Show a scenario's contracts
+git-scenarios describe feature-pr-ready
+
+# Turn a real repo into a scenario
+git-scenarios capture . --name my-bug \\
+  > my-bug.ts`
+
+const output = `$ npx git-scenarios inspect mid-merge-conflict
+
+mid-merge-conflict  ·  operation
+in-progress merge with one unresolved conflict in src/widget.ts
+
+Commit graph:
+  * a9cd5e1 (HEAD -> main) feat: rename widget on main
+  | * 4be74e3 (feat/x) feat: rename widget on feat/x
+  |/
+  * 43bb961 feat: baseline widget
+  * f1f1793 chore: initial scaffold
+
+Branches:
+    feat/x
+  * main
+
+Status (git status -sb):
+  ## main
+  UU src/widget.ts
+
+Contracts:
+  - main is checked out
+  - a merge is in progress (MERGE_HEAD exists)
+  - src/widget.ts has unresolved conflict markers
+  - exactly 1 unresolved conflict`
+
+/** Tag each line so the stylesheet can colour the parts that matter. */
+function kind(line: string): string {
+  if (line.startsWith('$')) return 'prompt'
+  if (/^\S.*:$/.test(line)) return 'heading'
+  if (/^\s{2}[*|]/.test(line)) return 'graph'
+  if (/^\s{2}UU /.test(line)) return 'conflict'
+  return ''
+}
+const lines = output.split('\n').map((text) => ({
+  text: text + '\n',
+  className: ['cli-tour__line', kind(text) && `is-${kind(text)}`].filter(Boolean).join(' '),
+}))
+---
+
+<div class="cli-tour">
+  <div class="cli-tour__cmds">
+    <Code code={commands} lang="bash" wrap />
+  </div>
+  <figure class="cli-tour__out">
+    <figcaption class="cli-tour__caption">
+      <span class="cli-tour__fig">FIG. 04</span>
+      <span>Real output. Scenarios are deterministic, so you get these same hashes.</span>
+    </figcaption>
+    <pre class="cli-tour__term" aria-label="Output of git-scenarios inspect mid-merge-conflict">{lines.map((line) => (<span class={line.className}>{line.text}</span>))}</pre>
+  </figure>
+</div>
+
+<style>
+  .cli-tour {
+    max-width: 64rem;
+    margin: 1.5rem auto 2rem !important;
+    padding: 0 1.5rem;
+    display: grid;
+    /* The output's longest line is 66 characters and must not wrap,
+       so it gets the wider column. */
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .cli-tour__cmds :global(.expressive-code) {
+    margin: 0 !important;
+    --ec-codeFontSize: 0.75rem;
+    --ec-codePadInl: 1rem;
+  }
+
+  .cli-tour__out {
+    margin: 0 !important;
+    min-width: 0;
+  }
+
+  .cli-tour__caption {
+    font-family: var(--gs-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--sl-color-gray-2);
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    margin-bottom: 0.6rem;
+  }
+
+  .cli-tour__fig {
+    font-family: var(--gs-mono);
+    font-style: normal;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--gs-cyan);
+    flex-shrink: 0;
+  }
+
+  .cli-tour__term {
+    margin: 0 !important;
+    padding: 1rem 1.1rem !important;
+    border: 1px solid var(--gs-rule-strong);
+    border-radius: 2px;
+    background: var(--gs-surface) !important;
+    font-family: var(--gs-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+    overflow-x: auto;
+  }
+
+  .cli-tour__line {
+    display: inline;
+  }
+  .cli-tour__line.is-prompt {
+    color: var(--gs-cyan);
+  }
+  .cli-tour__line.is-heading {
+    color: var(--gs-ink);
+    font-weight: 600;
+  }
+  .cli-tour__line.is-graph {
+    color: var(--gs-ink);
+  }
+  .cli-tour__line.is-conflict {
+    color: var(--gs-vermilion);
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .cli-tour {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
