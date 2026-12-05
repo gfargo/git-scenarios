@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796429749775,
+  "lastUpdate": 1796431256583,
   "repoUrl": "https://github.com/gfargo/git-scenarios",
   "entries": {
     "git-scenarios spin-up benchmarks": [
@@ -4363,6 +4363,112 @@ window.BENCHMARK_DATA = {
             "value": 1852.4,
             "unit": "ms",
             "extra": "median 1852.4 ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "GhFargo@gmail.com",
+            "name": "Griffen Fargo",
+            "username": "gfargo"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "054de80ee557e523b625d9b31f0e549a9ca441e3",
+          "message": "ci: make benchmark alerts warn-only on pull requests (#169)\n\nShared-runner noise keeps tripping the 1.5x alert on unchanged code:\nfixtures/spinUp-large-repo-cached read 322 ms against 149 ms on a\ndocs-only commit, above the 100 ms floor. On pull requests an alert now\nposts its comment without failing the job. Pushes to main still fail.",
+          "timestamp": "2026-12-04T19:39:42-05:00",
+          "tree_id": "5df0b24d796a4d7770794aeb75ccb1e7582967a1",
+          "url": "https://github.com/gfargo/git-scenarios/commit/054de80ee557e523b625d9b31f0e549a9ca441e3"
+        },
+        "date": 1796431255918,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "empty-repo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 3.44 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "dirty-many-files",
+            "value": 780.56,
+            "unit": "ms",
+            "extra": "median 780.56 ms"
+          },
+          {
+            "name": "large-repo",
+            "value": 311.38,
+            "unit": "ms",
+            "extra": "median 311.38 ms"
+          },
+          {
+            "name": "spinUpAll-serial-8",
+            "value": 2022.31,
+            "unit": "ms"
+          },
+          {
+            "name": "spinUpAll-parallel-8",
+            "value": 852.3,
+            "unit": "ms"
+          },
+          {
+            "name": "fixtures/createTempGitRepo",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 3.53 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 18.33 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/bulkCommits-25-per-commit",
+            "value": 1506.13,
+            "unit": "ms",
+            "extra": "median 1506.13 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo",
+            "value": 305.46,
+            "unit": "ms",
+            "extra": "median 305.46 ms"
+          },
+          {
+            "name": "fixtures/spinUp-large-repo-cached",
+            "value": 121.98,
+            "unit": "ms",
+            "extra": "median 121.98 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready",
+            "value": 429.44,
+            "unit": "ms",
+            "extra": "median 429.44 ms"
+          },
+          {
+            "name": "fixtures/spinUp-feature-pr-ready-cached",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 17.83 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25",
+            "value": 100,
+            "unit": "ms",
+            "extra": "median 82.26 ms (reported at the 100 ms noise floor)"
+          },
+          {
+            "name": "fixtures/parallel-8-bulkCommits-25-per-commit",
+            "value": 1877.47,
+            "unit": "ms",
+            "extra": "median 1877.47 ms"
           }
         ]
       }
