@@ -79,7 +79,8 @@ describe('withBareRemote', () => {
     expect(git(repo.path, 'status', '--porcelain')).toBe('')
 
     const clone = join(scratch, 'clone')
-    git(scratch, 'clone', '-q', url, clone)
+    // Windows runners set core.autocrlf=true, which would check README.md out with CRLF.
+    git(scratch, 'clone', '-q', '-c', 'core.autocrlf=false', url, clone)
     expect(git(clone, 'symbolic-ref', '--short', 'HEAD')).toBe('main')
     expect(readFileSync(join(clone, 'README.md'), 'utf8')).toBe('# repo\n')
   })
