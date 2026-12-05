@@ -4,6 +4,23 @@ All notable changes to `@gfargo/git-scenarios` are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [semver](https://semver.org/).
 
+## [1.7.0](https://github.com/gfargo/git-scenarios/compare/v1.6.0...v1.7.0) (2026-12-05)
+
+
+### Features
+
+* canonical repo.path, dir/parent options and openRepo ([#178](https://github.com/gfargo/git-scenarios/issues/178)) ([451582a](https://github.com/gfargo/git-scenarios/commit/451582abbd8e3ffcd0708c77de3380ea456cca10))
+* createBareRepo and the withBareRemote atom ([#179](https://github.com/gfargo/git-scenarios/issues/179)) ([eb713e3](https://github.com/gfargo/git-scenarios/commit/eb713e308b626f8639ee9cde802335ecfcc923d3))
+* export hermeticSimpleGitOptions for consumer simple-git instances ([#177](https://github.com/gfargo/git-scenarios/issues/177)) ([367f870](https://github.com/gfargo/git-scenarios/commit/367f8705ef0fd2b299783495caba200472a322b6)), closes [#176](https://github.com/gfargo/git-scenarios/issues/176)
+* loose bulkCommits, custom rebase todos, inline describeWithScenario ([#181](https://github.com/gfargo/git-scenarios/issues/181)) ([4415101](https://github.com/gfargo/git-scenarios/commit/44151011ff07acb9d57907f5b27d06d19195f953)), closes [#175](https://github.com/gfargo/git-scenarios/issues/175)
+* setConfig unsafe opt-in for keys simple-git refuses ([#180](https://github.com/gfargo/git-scenarios/issues/180)) ([541af1f](https://github.com/gfargo/git-scenarios/commit/541af1f6633d84b1a6f02321a41fab53ba67b507)), closes [#173](https://github.com/gfargo/git-scenarios/issues/173)
+
+
+### Documentation
+
+* **www:** date the v1.6.0 changelog entry ([#168](https://github.com/gfargo/git-scenarios/issues/168)) ([8f3cf94](https://github.com/gfargo/git-scenarios/commit/8f3cf949e3f5d26f8d59394f38cbf0ca0d717785))
+* **www:** tighten landing-page copy and show real CLI output ([#171](https://github.com/gfargo/git-scenarios/issues/171)) ([bcc1505](https://github.com/gfargo/git-scenarios/commit/bcc1505fa46565d1fc781252c81317e60823470a))
+
 ## [1.6.0](https://github.com/gfargo/git-scenarios/compare/v1.5.1...v1.6.0) (2026-12-04)
 
 
