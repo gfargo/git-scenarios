@@ -465,6 +465,23 @@ export default async function globalSetup() {
 
 The setup covers the code under test, any repos you build by hand and the git calls the library makes itself. The library passes `GIT_CONFIG_GLOBAL` through to git only when it is the file the hermetic setup created. Any other value is dropped, so git reads `~/.gitconfig` as it would without the setup.
 
+### Your own simple-git instances
+
+simple-git 4 removes every `GIT_*` variable from the environment of the git processes it spawns, unless the variable is listed in its `allowEnvironment` option. `GIT_CONFIG_GLOBAL` is one of them. So git calls the code under test makes through its own `simpleGit()` instance skip the hermetic file: `commit.gpgsign` from `~/.gitconfig` applies again, and `git init` (bare repos included) uses git's built-in default branch, which is `master` on most CI images. A fixture on `main` with a bare remote on `master` passes on a laptop whose config sets `main` and fails on CI.
+
+Build those instances with `hermeticSimpleGitOptions`:
+
+```ts
+import { simpleGit } from 'simple-git'
+import { hermeticSimpleGitOptions } from '@gfargo/git-scenarios'
+
+const git = simpleGit(hermeticSimpleGitOptions(repo.path))
+// or with options of your own; allowEnvironment entries are kept
+const git2 = simpleGit(hermeticSimpleGitOptions({ baseDir: repo.path, timeout: { block: 5000 } }))
+```
+
+It copies the options and adds `GIT_CONFIG_GLOBAL` and `GIT_CONFIG_NOSYSTEM` to `allowEnvironment`, only while a hermetic config created by the setup is applied. Call it when you create the instance, after setup has run. simple-git 3 passes the environment through already and ignores the option. If the instance belongs to the code under test rather than the test, it needs the same option there; `repo.git` and the library's atoms handle it themselves. Processes started with `child_process` inherit the hermetic environment without any of this.
+
 ## Performance
 
 Fixture cost is mostly process cost. One git process takes about 10 ms on an idle Linux machine, and often several times that on macOS and Windows. Under a parallel test runner (jest or vitest with one worker per core, every worker spawning git) the same process can take 100–200 ms. So what makes a fixture fast is **how many git processes it starts**, not how much work they do.
@@ -1137,6 +1154,35 @@ const repo = await createTempGitRepo()
 // fresh git repo with main branch + user config + commit.gpgsign=false
 // no commits, no files — you build everything from here
 ```
+
+`repo.path` is canonical: symlinks are resolved, so it is the same string `git rev-parse --show-toplevel` prints. On macOS that means `/private/var/folders/…` rather than the `/var/folders/…` that `os.tmpdir()` returns, and you don't need `fs.realpathSync(repo.path)` to compare paths.
+
+### Choosing where the repo goes
+
+By default each repo gets a fresh directory under `os.tmpdir()`. When a test needs repos at fixed places relative to each other (a repo inside an allowed root, a sibling outside it, a symlink target), say where:
+
+```ts
+// Exactly this path. Parents are created; the directory must be missing or empty.
+const inside = await createTempGitRepo({ dir: join(root, 'allowed', 'project') })
+
+// A fresh, uniquely named directory under this parent.
+const outside = await createTempGitRepo({ parent: join(root, 'elsewhere') })
+```
+
+`spinUpScenario` and `fromScenario` take the same options, with or without `cache: true`. `cleanup()` removes the directory, including one you named with `dir`.
+
+### `openRepo(path)` — a handle for a repo that already exists
+
+For a repo built some other way (moved with `fs.rename`, cloned, made by another tool), `openRepo` returns the same handle `createTempGitRepo` does, so atoms like `bulkCommits` and helpers like `writeFile` work on it. It doesn't change the repo: no `git init`, no config. It accepts a work tree or a bare repository, and throws `InvalidArgumentError` for anything else.
+
+```ts
+import { openRepo, bulkCommits } from '@gfargo/git-scenarios'
+
+const repo = await openRepo(join(root, 'project'))
+await bulkCommits([{ message: 'more', files: { 'b.ts': 'b\n' } }])(repo)
+```
+
+Its `cleanup()` deletes the directory, as every handle's does.
 
 ### `fromScenario(name, ...extraSteps)` — scenario + extras in one call
 

@@ -178,6 +178,8 @@ export function createTempGitRepo(options?: CreateTempGitRepoOptions): Promise<T
 export type CreateTempGitRepoOptions = {
     autoCleanup?: boolean;
     cache?: boolean;
+    dir?: string;
+    parent?: string;
 };
 
 // @public
@@ -305,6 +307,9 @@ export type HeadSnapshot = {
 // @public
 export const HERMETIC_CLEARED_ENV: readonly string[];
 
+// @public
+export const HERMETIC_SIMPLE_GIT_ENV: readonly string[];
+
 // @public (undocumented)
 export const HERMETIC_USER_EMAIL = "test@git-scenarios.dev";
 
@@ -323,6 +328,19 @@ export type HermeticGitConfigOptions = {
     clearEnv?: boolean;
     env?: NodeJS.ProcessEnv;
 };
+
+// @public
+export type HermeticSimpleGitOptions = {
+    allowEnvironment?: string[];
+};
+
+// @public
+export function hermeticSimpleGitOptions(baseDir?: string): {
+    baseDir?: string;
+} & HermeticSimpleGitOptions;
+
+// @public (undocumented)
+export function hermeticSimpleGitOptions<T extends object>(options: T): T & HermeticSimpleGitOptions;
 
 // @public
 export type InProgressOperation = 'merge' | 'rebase' | 'cherry-pick' | 'revert' | 'bisect' | null;
@@ -397,6 +415,14 @@ export const multiRemoteWithTrackingScenario: Scenario;
 
 // @public
 export function onBranch(name: string, step: Step): Step;
+
+// @public
+export function openRepo(path: string, options?: OpenRepoOptions): Promise<TempGitRepo>;
+
+// @public
+export type OpenRepoOptions = {
+    autoCleanup?: boolean;
+};
 
 // @public
 export const orphanBranchScenario: Scenario;
