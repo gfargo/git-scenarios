@@ -107,14 +107,16 @@ jobs:
           name: git-scenarios benchmarks (100 ms floor)
           tool: customSmallerIsBetter
           output-file-path: bench-results.json
-          # Fail CI when a scenario regresses more than 50% vs the stored baseline.
+          # Alert when a scenario regresses more than 50% vs the stored baseline.
           # Values under 100 ms are reported at that floor (bench/report.mjs), so
           # millisecond jitter on the fastest cases can't trip the ratio.
-          # A generous threshold avoids noise from shared runners while still
-          # catching real regressions (like the large-repo Windows timeout in #cache).
+          # On pull requests an alert is a comment only: shared-runner noise
+          # (a cached large-repo copy has read 149 ms and 322 ms on unchanged
+          # code) kept blocking PRs that touched no library code. Pushes to
+          # main still fail on an alert.
           alert-threshold: '150%'
           comment-on-alert: true
-          fail-on-alert: true
+          fail-on-alert: ${{ github.event_name != 'pull_request' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # Persist results to gh-pages so comparisons survive across runs.
           auto-push: ${{ github.ref == 'refs/heads/main' }}
